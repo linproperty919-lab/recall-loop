@@ -13,7 +13,8 @@ written on-device by Chrome's built-in Gemini Nano (Prompt API). Full spec: `SPE
 - `npm run dev`: WXT dev build with hot reload (load `.output/chrome-mv3-dev` unpacked)
 - `npm test` / `npm run compile`: Vitest / TypeScript check. Run both after each change.
 - `npm run build` / `npm run zip`: store build and zip
-- `npx tsx eval/build.ts`: bundle the Nano eval (see `eval/README.md`)
+- `npm run eval:build`: bundle the Nano eval (see `eval/README.md`)
+- `npm run e2e:fake`: eval bundle against a fake YouTube page + fake Nano (CI; set PW_CHROMIUM=/opt/pw-browsers/chromium in Claude sessions)
 - `npx tsx eval/report.ts eval/results/<run>`: score a run and write `report.md`
 - `PW_CHROMIUM=/opt/pw-browsers/chromium node scripts/make-icons.mjs`: render icons
 

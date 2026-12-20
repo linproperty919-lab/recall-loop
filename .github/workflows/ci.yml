@@ -16,3 +16,5 @@ jobs:
       - run: npm run compile
       - run: npm test
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e:fake

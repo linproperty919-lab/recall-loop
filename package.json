@@ -13,8 +13,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "postinstall": "wxt prepare",
-    "eval": "tsx eval/run.ts",
-    "eval:fake": "tsx eval/run.ts --fake"
+    "eval:build": "tsx eval/build.ts",
+    "eval:report": "tsx eval/report.ts",
+    "e2e:fake": "tsx eval/build.ts && node e2e/fake-youtube.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.28.0",
