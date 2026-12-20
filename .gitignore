@@ -1,0 +1,9 @@
+node_modules/
+.output/
+.wxt/
+stats.html
+.DS_Store
+*.log
+e2e/results/
+eval/.build/
+eval/.profile/

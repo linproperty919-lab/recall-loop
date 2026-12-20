@@ -1,0 +1,15 @@
+{
+  "_note": "Real public videos for the Nano eval. Mix of lengths and styles, plus edge cases. Edit freely.",
+  "videos": [
+    { "id": "5C_HPTJg5ek", "label": "Rust in 100 seconds (very short, dense tech)" },
+    { "id": "vo4pMVb0R6M", "label": "Crash Course Psychology #1 (10 min, fast talker)" },
+    { "id": "fNk_zzaMoSs", "label": "3Blue1Brown: Vectors (10 min, math, visual)" },
+    { "id": "arj7oStGLkU", "label": "TED: Tim Urban on procrastination (14 min, talk, humor)" },
+    { "id": "aircAruvnKk", "label": "3Blue1Brown: neural networks (19 min, technical)" },
+    { "id": "iCvmsMzlF7o", "label": "TED: Brene Brown on vulnerability (20 min, talk, soft concepts)" },
+    { "id": "DxL2HoqLbyA", "label": "Veritasium: entropy (27 min, science)" },
+    { "id": "PHe0bXAIuk0", "label": "Ray Dalio: How the economic machine works (31 min, economics)" },
+    { "id": "zjkBMFhNj_g", "label": "Karpathy: Intro to LLMs (60 min, long lecture)" },
+    { "id": "dQw4w9WgXcQ", "label": "Music video (edge case: lyrics, not educational)" }
+  ]
+}

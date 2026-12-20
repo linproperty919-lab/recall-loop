@@ -1,0 +1,206 @@
+/**
+ * Transcript -> quiz pipeline. Talks to the model only through the `Model` interface,
+ * so tests and the eval can swap in a fake.
+ *
+ * 1. Split the transcript into chunks that fit Nano's context window.
+ * 2. Ask for questions per chunk (each with a supporting quote from that chunk).
+ * 3. Drop anything malformed, unquoted or duplicated.
+ * 4. Pick the target number, spread across the video; shuffle options locally
+ *    (small models put the right answer first far too often).
+ * 5. One more prompt for a one-line summary and 1-2 library topics.
+ */
+import type { Model } from './ai';
+import { QUESTIONS_SCHEMA, TOPICS_SCHEMA, questionsPrompt, topicsPrompt } from './schema';
+import { chunkText, questionTarget } from './transcript';
+import { QuoteIndex, checkQuestion, parseJson, similarity, type DropReason, type RawQuestion } from './verify';
+
+export interface Question {
+  id: string;
+  question: string;
+  options: string[];
+  answerIndex: number;
+  explanation: string;
+  quote: string;
+  /** Which transcript chunk it came from (0-based), roughly where in the video. */
+  part: number;
+}
+
+export interface QuizInput {
+  videoId: string;
+  title: string;
+  channel: string;
+  lengthSeconds: number;
+  text: string;
+}
+
+export interface QuizStats {
+  chunks: number;
+  chunkChars: number;
+  target: number;
+  generated: number;
+  dropped: Partial<Record<DropReason | 'chunk-failed', number>>;
+  /** Prompt-size measurements per chunk (tokens), when the browser can count. */
+  promptTokens: Array<number | undefined>;
+  contextWindow: number | undefined;
+  ms: { questions: number; topics: number; total: number };
+  errors: string[];
+}
+
+export interface Quiz {
+  questions: Question[];
+  summary: string;
+  topics: string[];
+  stats: QuizStats;
+}
+
+export interface QuizOptions {
+  existingTopics?: string[];
+  onProgress?: (done: number, total: number, label: string) => void;
+  signal?: AbortSignal;
+  /** Deterministic shuffling for tests. */
+  random?: () => number;
+}
+
+/** Characters per chunk for a given context window (tokens). Leaves room for instructions + output. */
+export function chunkCharsFor(contextWindow: number | undefined): number {
+  const cw = contextWindow ?? 6000;
+  const tokens = Math.max(1000, Math.min(6000, (cw - 2000) * 0.8));
+  return Math.floor(tokens * 4);
+}
+
+export function shuffle<T>(items: T[], random: () => number = Math.random): T[] {
+  const a = items.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [a[i], a[j]] = [a[j]!, a[i]!];
+  }
+  return a;
+}
+
+function toQuestion(raw: RawQuestion, id: string, part: number, random: () => number): Question {
+  const correct = raw.answer.trim();
+  const options = shuffle([correct, ...raw.wrong.map((w) => w.trim())], random);
+  return {
+    id,
+    question: raw.question.trim(),
+    options,
+    answerIndex: options.indexOf(correct),
+    explanation: raw.explanation.trim(),
+    quote: raw.quote.trim(),
+    part,
+  };
+}
+
+/** Round-robin across chunks so the quiz covers the whole video, not just the start. */
+export function pickSpread<T extends { part: number }>(items: T[], n: number): T[] {
+  const byPart = new Map<number, T[]>();
+  for (const it of items) byPart.set(it.part, [...(byPart.get(it.part) ?? []), it]);
+  const parts = [...byPart.keys()].sort((a, b) => a - b);
+  const out: T[] = [];
+  while (out.length < n && parts.some((p) => byPart.get(p)!.length)) {
+    for (const p of parts) {
+      const next = byPart.get(p)!.shift();
+      if (next && out.length < n) out.push(next);
+    }
+  }
+  return out.sort((a, b) => a.part - b.part);
+}
+
+export function normalizeTopic(t: string): string {
+  const s = t.trim().replace(/[.#"]/g, '').replace(/\s+/g, ' ');
+  return s ? s[0]!.toUpperCase() + s.slice(1) : s;
+}
+
+/** Map AI topics onto existing library topics (case-insensitive), so categories don't fragment. */
+export function mergeTopics(topics: string[], existing: string[]): string[] {
+  const out: string[] = [];
+  for (const t of topics.map(normalizeTopic).filter(Boolean)) {
+    const match = existing.find((e) => e.toLowerCase() === t.toLowerCase());
+    const pick = match ?? t;
+    if (!out.some((o) => o.toLowerCase() === pick.toLowerCase())) out.push(pick);
+  }
+  return out.slice(0, 2);
+}
+
+export async function generateQuiz(model: Model, input: QuizInput, opts: QuizOptions = {}): Promise<Quiz> {
+  const t0 = Date.now();
+  const random = opts.random ?? Math.random;
+  const chunkChars = chunkCharsFor(model.contextWindow);
+  const chunks = chunkText(input.text, chunkChars);
+  const target = questionTarget(input.lengthSeconds, input.text.length);
+  const perChunk = Math.min(8, Math.ceil(target / chunks.length) + 1); // +1 headroom for drops
+  const stats: QuizStats = {
+    chunks: chunks.length,
+    chunkChars,
+    target,
+    generated: 0,
+    dropped: {},
+    promptTokens: [],
+    contextWindow: model.contextWindow,
+    ms: { questions: 0, topics: 0, total: 0 },
+    errors: [],
+  };
+  const drop = (r: DropReason | 'chunk-failed') => (stats.dropped[r] = (stats.dropped[r] ?? 0) + 1);
+  const total = chunks.length + 1;
+
+  const kept: Question[] = [];
+  for (let i = 0; i < chunks.length; i++) {
+    opts.onProgress?.(i, total, `Writing questions (${i + 1}/${chunks.length})`);
+    const text = chunks[i]!;
+    const prompt = questionsPrompt({ title: input.title, part: i + 1, parts: chunks.length, text, count: perChunk });
+    stats.promptTokens.push(await model.measure(prompt));
+    let items: unknown[] = [];
+    try {
+      const reply = parseJson(await model.ask(prompt, QUESTIONS_SCHEMA, opts.signal)) as { questions?: unknown[] };
+      items = Array.isArray(reply?.questions) ? reply.questions : [];
+    } catch (e) {
+      if ((e as Error)?.name === 'AbortError') throw e;
+      drop('chunk-failed');
+      stats.errors.push(`chunk ${i + 1}: ${(e as Error)?.name ?? ''} ${(e as Error)?.message ?? String(e)}`.trim());
+      continue;
+    }
+    const index = new QuoteIndex(text);
+    for (const item of items) {
+      stats.generated++;
+      const reason = checkQuestion(item, index);
+      if (reason) {
+        drop(reason);
+        continue;
+      }
+      const raw = item as RawQuestion;
+      if (kept.some((k) => similarity(k.question, raw.question) > 0.7)) {
+        drop('duplicate-question');
+        continue;
+      }
+      kept.push(toQuestion(raw, `${input.videoId}:${kept.length}`, i, random));
+    }
+  }
+  stats.ms.questions = Date.now() - t0;
+  const questions = pickSpread(kept, target).map((q, i) => ({ ...q, id: `${input.videoId}:${i}` }));
+
+  opts.onProgress?.(chunks.length, total, 'Sorting into topics');
+  const t1 = Date.now();
+  let summary = '';
+  let topics: string[] = [];
+  if (questions.length) {
+    try {
+      const points = questions.map((q) => `${q.question} ${q.options[q.answerIndex]}`);
+      const reply = parseJson(
+        await model.ask(
+          topicsPrompt({ title: input.title, channel: input.channel, points, existing: opts.existingTopics ?? [] }),
+          TOPICS_SCHEMA,
+          opts.signal,
+        ),
+      ) as { summary?: unknown; topics?: unknown };
+      summary = typeof reply.summary === 'string' ? reply.summary.trim() : '';
+      topics = Array.isArray(reply.topics) ? mergeTopics(reply.topics.filter((t): t is string => typeof t === 'string'), opts.existingTopics ?? []) : [];
+    } catch (e) {
+      if ((e as Error)?.name === 'AbortError') throw e;
+      stats.errors.push(`topics: ${(e as Error)?.message ?? String(e)}`);
+    }
+  }
+  stats.ms.topics = Date.now() - t1;
+  stats.ms.total = Date.now() - t0;
+  opts.onProgress?.(total, total, 'Done');
+  return { questions, summary, topics: topics.length ? topics : ['Uncategorized'], stats };
+}
