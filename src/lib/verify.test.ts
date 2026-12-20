@@ -1,0 +1,49 @@
+import { describe, expect, it } from 'vitest';
+import { QuoteIndex, checkQuestion, parseJson, similarity } from './verify';
+
+const text = 'A neural network is a function that takes in pixel values and outputs ten numbers. Each layer picks up more abstract patterns like edges then loops then digits.';
+const idx = new QuoteIndex(text);
+const good = {
+  question: 'What does each successive layer of the network pick up?',
+  answer: 'More abstract patterns',
+  wrong: ['Random noise', 'The same pixels again', 'Only colors'],
+  explanation: 'Layers build from edges to loops to digits.',
+  quote: 'Each layer picks up more abstract patterns like edges then loops',
+};
+
+describe('QuoteIndex', () => {
+  it('finds exact quotes ignoring case and punctuation', () => {
+    expect(idx.has('a NEURAL network is a function, that takes in pixel values')).toBe(true);
+  });
+  it('tolerates a small copying slip', () => {
+    expect(idx.has('each layer picks up more abstract patterns such as edges then loops then digits')).toBe(true);
+  });
+  it('rejects made-up quotes and very short ones', () => {
+    expect(idx.has('the network is trained with backpropagation and gradient descent')).toBe(false);
+    expect(idx.has('neural network')).toBe(false);
+  });
+});
+
+describe('checkQuestion', () => {
+  it('accepts a good question', () => {
+    expect(checkQuestion(good, idx)).toBeNull();
+  });
+  it('flags each problem', () => {
+    expect(checkQuestion({ ...good, wrong: ['x', 'y'] }, idx)).toBe('malformed');
+    expect(checkQuestion({ ...good, quote: 'something the video never said at all here' }, idx)).toBe('quote-not-found');
+    expect(checkQuestion({ ...good, wrong: ['More abstract patterns!', 'b', 'c'] }, idx)).toBe('duplicate-options');
+    expect(checkQuestion({ ...good, wrong: ['All of the above', 'b', 'c'] }, idx)).toBe('banned-option');
+    expect(checkQuestion({ ...good, question: 'Why?' }, idx)).toBe('bad-length');
+    expect(checkQuestion(null, idx)).toBe('malformed');
+  });
+});
+
+describe('helpers', () => {
+  it('similarity spots near-duplicate questions', () => {
+    expect(similarity('What does each layer of the network detect?', 'What does each network layer detect?')).toBeGreaterThan(0.7);
+    expect(similarity('What is entropy?', 'Why do banks lend money?')).toBeLessThan(0.2);
+  });
+  it('parseJson strips code fences', () => {
+    expect(parseJson('```json\n{"a":1}\n```')).toEqual({ a: 1 });
+  });
+});

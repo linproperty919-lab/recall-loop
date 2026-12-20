@@ -12,7 +12,7 @@
 import type { Model } from './ai';
 import { QUESTIONS_SCHEMA, TOPICS_SCHEMA, questionsPrompt, topicsPrompt } from './schema';
 import { chunkText, questionTarget } from './transcript';
-import { QuoteIndex, checkQuestion, parseJson, similarity, type DropReason, type RawQuestion } from './verify';
+import { QuoteIndex, checkQuestion, normalize, parseJson, similarity, type DropReason, type RawQuestion } from './verify';
 
 export interface Question {
   id: string;
@@ -168,7 +168,7 @@ export async function generateQuiz(model: Model, input: QuizInput, opts: QuizOpt
         continue;
       }
       const raw = item as RawQuestion;
-      if (kept.some((k) => similarity(k.question, raw.question) > 0.7)) {
+      if (kept.some((k) => similarity(k.question, raw.question) > 0.7 || normalize(k.quote) === normalize(raw.quote))) {
         drop('duplicate-question');
         continue;
       }

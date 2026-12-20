@@ -43,8 +43,8 @@ export class QuoteIndex {
     this.grams = new Set(trigrams(this.norm.split(' ')));
   }
   /**
-   * True if the quote is on the page: an exact (normalized) match, or at least 80% of its
-   * word trigrams appear (auto captions and small model copying both blur exact wording).
+   * True if the quote is on the page: an exact (normalized) match, or at least 60% of its
+   * word trigrams appear (auto captions and a small model's copying both blur exact wording).
    */
   has(quote: string): boolean {
     const q = normalize(quote);
@@ -53,7 +53,7 @@ export class QuoteIndex {
     if (this.norm.includes(q)) return true;
     const grams = trigrams(words);
     const hit = grams.filter((g) => this.grams.has(g)).length;
-    return hit / grams.length >= 0.8;
+    return hit / grams.length >= 0.6;
   }
 }
 

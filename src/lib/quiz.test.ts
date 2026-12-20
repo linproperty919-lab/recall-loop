@@ -1,0 +1,100 @@
+import { describe, expect, it } from 'vitest';
+import type { Model } from './ai';
+import { chunkCharsFor, generateQuiz, mergeTopics, pickSpread, shuffle } from './quiz';
+
+const TEXT =
+  'Compound interest means you earn interest on your interest. Over long periods this makes savings grow faster than simple interest. ' +
+  'Inflation slowly reduces what money can buy, so cash under a mattress loses value every year. ' +
+  'Diversification spreads money across many investments so one failure does not sink the whole portfolio.';
+
+function fakeModel(replies: Array<string | Error>, contextWindow = 6000): Model & { prompts: string[] } {
+  const prompts: string[] = [];
+  return {
+    prompts,
+    contextWindow,
+    async measure(t) {
+      return Math.ceil(t.length / 4);
+    },
+    async ask(t) {
+      prompts.push(t);
+      const r = replies.shift();
+      if (r instanceof Error) throw r;
+      return r ?? '{}';
+    },
+    destroy() {},
+  };
+}
+
+const q = (question: string, answer: string, quote: string) => ({
+  question,
+  answer,
+  wrong: [`not ${answer} 1`, `not ${answer} 2`, `not ${answer} 3`],
+  explanation: 'Because the video says so.',
+  quote,
+});
+
+describe('generateQuiz', () => {
+  it('keeps grounded questions, drops bad ones, and tags topics', async () => {
+    const model = fakeModel([
+      JSON.stringify({
+        questions: [
+          q('What is compound interest in simple terms?', 'Interest earned on interest', 'compound interest means you earn interest on your interest'),
+          q('Why does cash kept at home lose value over time?', 'Inflation reduces buying power', 'inflation slowly reduces what money can buy'),
+          q('What does diversification protect you from?', 'One failure sinking everything', 'spreads money across many investments so one failure does not sink'),
+          q('Which bank pays the best rates today?', 'First National', 'the best savings account is at first national bank'),
+          q('What is compound interest, simply put?', 'Interest on interest', 'compound interest means you earn interest on your interest'),
+        ],
+      }),
+      JSON.stringify({ summary: 'Basics of growing savings.', topics: ['personal finance'] }),
+    ]);
+    const quiz = await generateQuiz(model, { videoId: 'v1', title: 'Money basics', channel: 'Ch', lengthSeconds: 300, text: TEXT }, { existingTopics: ['Personal Finance'], random: () => 0.5 });
+    expect(quiz.questions.map((x) => x.question)).toEqual([
+      'What is compound interest in simple terms?',
+      'Why does cash kept at home lose value over time?',
+      'What does diversification protect you from?',
+    ]);
+    expect(quiz.stats.dropped).toEqual({ 'quote-not-found': 1, 'duplicate-question': 1 });
+    expect(quiz.topics).toEqual(['Personal Finance']);
+    expect(quiz.summary).toBe('Basics of growing savings.');
+    for (const x of quiz.questions) {
+      expect(x.options).toHaveLength(4);
+      expect(x.options[x.answerIndex]).not.toMatch(/^not /);
+    }
+    expect(quiz.questions.map((x) => x.id)).toEqual(['v1:0', 'v1:1', 'v1:2']);
+  });
+
+  it('survives a failed chunk and reports it', async () => {
+    const model = fakeModel([new Error('boom'), new Error('boom again')]);
+    const quiz = await generateQuiz(model, { videoId: 'v', title: 't', channel: 'c', lengthSeconds: 60, text: TEXT });
+    expect(quiz.questions).toEqual([]);
+    expect(quiz.stats.dropped['chunk-failed']).toBe(1);
+    expect(quiz.stats.errors[0]).toMatch(/boom/);
+    expect(quiz.topics).toEqual(['Uncategorized']);
+  });
+
+  it('splits long transcripts into chunks that fit the context window', async () => {
+    const long = Array.from({ length: 400 }, (_, i) => `Sentence number ${i} explains an idea.`).join(' ');
+    const model = fakeModel([]);
+    const quiz = await generateQuiz(model, { videoId: 'v', title: 't', channel: 'c', lengthSeconds: 1800, text: long }, {});
+    expect(quiz.stats.chunks).toBeGreaterThan(1);
+    expect(model.prompts.filter((p) => p.includes('Part 1 of')).length).toBe(1);
+  });
+});
+
+describe('helpers', () => {
+  it('chunk size follows the context window, within bounds', () => {
+    expect(chunkCharsFor(undefined)).toBe(12800);
+    expect(chunkCharsFor(9216)).toBe(Math.floor((9216 - 2000) * 0.8 * 4));
+    expect(chunkCharsFor(1024)).toBe(4000);
+  });
+  it('pickSpread covers all parts before taking seconds', () => {
+    const items = [{ part: 0, n: 1 }, { part: 0, n: 2 }, { part: 0, n: 3 }, { part: 1, n: 4 }, { part: 2, n: 5 }];
+    expect(pickSpread(items, 3).map((x) => x.n)).toEqual([1, 4, 5]);
+  });
+  it('shuffle keeps all items', () => {
+    expect(shuffle([1, 2, 3, 4]).sort()).toEqual([1, 2, 3, 4]);
+  });
+  it('mergeTopics reuses existing names and caps at 2', () => {
+    expect(mergeTopics(['machine learning', 'AI', 'Math'], ['Machine Learning'])).toEqual(['Machine Learning', 'AI']);
+  });
+});
