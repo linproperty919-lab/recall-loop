@@ -17,7 +17,8 @@ export type DropReason =
   | 'duplicate-options'
   | 'banned-option'
   | 'duplicate-question'
-  | 'bad-length';
+  | 'bad-length'
+  | 'sponsor';
 
 export function normalize(s: string): string {
   return s
@@ -73,6 +74,8 @@ export function isRawQuestion(x: unknown): x is RawQuestion {
 }
 
 const BANNED = /\b(all|none|both) of the above\b/i;
+/** Ad reads and channel plugs: never quiz people on these. */
+const SPONSOR = /\b(sponsor(ed|s)?|promo code|discount|free trial|sign up|signing up|subscription|subscribe|patreon|merch|link in the description|\w+\.(com|org|io)\b)/i;
 
 /** Why a question should be dropped, or null if it is fine. */
 export function checkQuestion(q: unknown, index: QuoteIndex): DropReason | null {
@@ -81,7 +84,9 @@ export function checkQuestion(q: unknown, index: QuoteIndex): DropReason | null 
   if (q.question.trim().length < 10 || q.question.length > 300) return 'bad-length';
   if (options.some((o) => o.length === 0 || o.length > 200)) return 'bad-length';
   if (options.some((o) => BANNED.test(o))) return 'banned-option';
-  if (new Set(options.map(normalize)).size !== 4) return 'duplicate-options';
+  // Same words in a different order ("A and B" vs "B and A") count as duplicates too.
+  if (new Set(options.map((o) => normalize(o).split(' ').sort().join(' '))).size !== 4) return 'duplicate-options';
+  if (SPONSOR.test(`${q.question} ${q.answer} ${q.quote}`)) return 'sponsor';
   if (!index.has(q.quote)) return 'quote-not-found';
   return null;
 }
@@ -104,4 +109,14 @@ export function similarity(a: string, b: string): number {
 export function parseJson(raw: string): unknown {
   const trimmed = raw.trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '');
   return JSON.parse(trimmed);
+}
+
+/** Remove "according to the video/speaker/transcript" style phrasing the prompt asks the model to avoid. */
+export function tidyQuestion(q: string): string {
+  return q
+    .replace(/,?\s*(according to|as (described|explained|mentioned|stated) (in|by)|in the context of) (the )?(video|speaker|transcript|this part|narrator|presenter)('s [a-z]+)?,?/gi, '')
+    .replace(/\s+([?.!])/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/^[a-z]/, (c) => c.toUpperCase());
 }

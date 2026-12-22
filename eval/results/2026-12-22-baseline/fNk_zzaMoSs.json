@@ -1,0 +1,91 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "3Blue1Brown",
+    "lengthSeconds": 591,
+    "title": "Vectors | Chapter 1, Essence of linear algebra"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 1,
+        "explanation": "The transcript explicitly states that the vector is the fundamental building block of linear algebra.",
+        "id": "fNk_zzaMoSs:0",
+        "options": [
+          "Sequences",
+          "Vector",
+          "Matrices",
+          "Calculus"
+        ],
+        "part": 0,
+        "question": "What is the fundamental building block of linear algebra, according to the transcript?",
+        "quote": "The fundamental, root-of-it-all building block for linear algebra is the vector."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The transcript explains that from a mathematical standpoint, vectors are defined by the operations of addition and scalar multiplication.",
+        "id": "fNk_zzaMoSs:1",
+        "options": [
+          "Vectors are abstract objects with addition and scalar multiplication.",
+          "Vectors are ordered lists of numbers only",
+          "Vectors are specific arrows in space",
+          "Vectors are always anchored to the origin"
+        ],
+        "part": 0,
+        "question": "How does the transcript describe the mathematical perspective on vectors?",
+        "quote": "The mathematician, on the other hand, seeks to generalize both these views… abstract."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The transcript clarifies that coordinates are instructions on how to traverse from a vector's tail to its tip.",
+        "id": "fNk_zzaMoSs:2",
+        "options": [
+          "The angle of the vector",
+          "The vector's position in space",
+          "Instructions to move from the tail to the tip of the vector.",
+          "The distance from the origin"
+        ],
+        "part": 0,
+        "question": "In the context of vectors as ordered lists of numbers, what do the coordinates represent?",
+        "quote": "Coordinates of a vector is a pair of numbers that basically gives instructions for how to get from the tail of that vector at the origin to its tip."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "generated": 4,
+      "ms": {
+        "questions": 17430,
+        "topics": 1543,
+        "total": 18973
+      },
+      "promptTokens": [
+        2358
+      ],
+      "target": 3
+    },
+    "summary": "This video introduces vectors as fundamental building blocks in linear algebra, emphasizing their abstract nature and operations.",
+    "topics": [
+      "Linear Algebra",
+      "Vectors"
+    ]
+  },
+  "startedAt": "2026-12-22T01:59:32.456Z",
+  "totalMs": 19814,
+  "transcript": {
+    "chars": 10174,
+    "estTokens": 2544,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 357,
+    "segments": 157,
+    "source": "capture",
+    "status": "ok",
+    "text": "[Translated by Grant Sanderson. Submit corrections at criblate.com] The fundamental, root-of-it-all building block for linear algebra is the vector. So it's worth making sure that we're all on the same page about what exactly a vector is. You see, broadly speaking, there are three distinct but relat"
+  },
+  "videoId": "fNk_zzaMoSs",
+  "url": "https://www.youtube.com/watch?v=fNk_zzaMoSs"
+}

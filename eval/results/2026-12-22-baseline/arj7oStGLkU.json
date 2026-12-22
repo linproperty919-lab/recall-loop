@@ -1,0 +1,119 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "TED",
+    "lengthSeconds": 844,
+    "title": "Inside the Mind of a Master Procrastinator | Tim Urban | TED"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 3,
+        "explanation": "The speaker identifies these two distinct elements within the procrastinator's brain as acting in conflict.",
+        "id": "arj7oStGLkU:0",
+        "options": [
+          "Monkey and Panic Monster",
+          "Rational Decision-Maker and Panic Monster",
+          "Panic Monster and Rational Decision-Maker",
+          "Rational Decision-Maker and Instant Gratification Monkey"
+        ],
+        "part": 0,
+        "question": "What two elements are part of a procrastinator's brain, according to the speaker?",
+        "quote": "But then ... here's my brain. There is a difference. Both brains have a Rational Decision-Maker in them, but the procrastinator's brain also has an Instant Gratification Monkey."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The Instant Gratification Monkey prioritizes easy and fun activities, obstructing the Rational Decision-Maker's plans.",
+        "id": "arj7oStGLkU:1",
+        "options": [
+          "It helps plan and organize tasks effectively.",
+          "It overrides rational decisions for immediate pleasures.",
+          "It encourages delayed gratification.",
+          "It promotes long-term goal achievement."
+        ],
+        "part": 0,
+        "question": "What role does the Instant Gratification Monkey play in the procrastination process?",
+        "quote": "So, the Rational Decision-Maker will make the rational decision to do something productive, but the Monkey doesn't like that plan, so he actually takes the wheel."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The Panic Monster emerges when deadlines loom, creating urgency and pushing the procrastinator to act.",
+        "id": "arj7oStGLkU:2",
+        "options": [
+          "It appears when deadlines approach, prompting action.",
+          "It represents a desire for comfort and ease.",
+          "It prevents procrastination by providing motivation.",
+          "It is always active, even without deadlines."
+        ],
+        "part": 0,
+        "question": "What is the significance of the Panic Monster in the context of procrastination?",
+        "quote": "But the Panic Monster is dormant most of the time, but he suddenly wakes up anytime a deadline gets too close or there's danger of public embarrassment."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "Long-term procrastination, devoid of deadlines, results in quietly suffered unhappiness and regret.",
+        "id": "arj7oStGLkU:3",
+        "options": [
+          "Long-term procrastination only affects career prospects.",
+          "Deadline-driven procrastination only impacts academic performance.",
+          "Long-term procrastination affects overall life satisfaction.",
+          "Both types of procrastination have similar effects."
+        ],
+        "part": 0,
+        "question": "According to the speaker, what distinguishes long-term procrastination from deadline-driven procrastination?",
+        "quote": "It's this long-term kind of procrastination that's much less visible and much less talked about than the funnier, short-term deadline-based kind."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The Life Calendar symbolizes the limited time remaining in a life, underscoring the importance of addressing long-term procrastination.",
+        "id": "arj7oStGLkU:4",
+        "options": [
+          "It's a map of desired future outcomes.",
+          "It represents life's time, highlighting procrastinated potential.",
+          "It's a schedule for completing urgent tasks.",
+          "It's a tool for tracking personal achievements."
+        ],
+        "part": 0,
+        "question": "What is a 'Life Calendar', and what principle does it illustrate?",
+        "quote": "I think we need to all take a long, hard look at that calendar. We need to think about what we're really procrastinating on."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "generated": 6,
+      "ms": {
+        "questions": 27932,
+        "topics": 1740,
+        "total": 29672
+      },
+      "promptTokens": [
+        3198
+      ],
+      "target": 5
+    },
+    "summary": "Procrastination stems from internal conflicts between rational thought and the urge for immediate pleasure, leading to potential dissatisfaction.",
+    "topics": [
+      "Procrastination",
+      "Psychology"
+    ]
+  },
+  "startedAt": "2026-12-22T02:00:25.637Z",
+  "totalMs": 30559,
+  "transcript": {
+    "chars": 12671,
+    "estTokens": 3168,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 348,
+    "segments": 315,
+    "source": "capture",
+    "status": "ok",
+    "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So, you know -- (Laug"
+  },
+  "videoId": "arj7oStGLkU",
+  "url": "https://www.youtube.com/watch?v=arj7oStGLkU"
+}

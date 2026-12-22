@@ -1,0 +1,91 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "Rick Astley",
+    "lengthSeconds": 213,
+    "title": "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 0,
+        "explanation": "(lyrics redacted)",
+        "id": "dQw4w9WgXcQ:0",
+        "options": [
+          "They will not give up on the person.",
+          "They will never be dishonest with the person.",
+          "They will not abandon the person.",
+          "They will not let the person down."
+        ],
+        "part": 0,
+        "question": "What is the main promise the speaker repeatedly makes to the person they are addressing?",
+        "quote": "(song lyrics redacted from the stored record)"
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "(lyrics redacted)",
+        "id": "dQw4w9WgXcQ:1",
+        "options": [
+          "They are both trying to avoid vulnerability.",
+          "They both understand the game they are playing.",
+          "The relationship is based on shared secrets.",
+          "One person is secretly planning to leave."
+        ],
+        "part": 0,
+        "question": "According to the speaker, what is the underlying dynamic of their relationship?",
+        "quote": "(song lyrics redacted from the stored record)"
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "(lyrics redacted)",
+        "id": "dQw4w9WgXcQ:2",
+        "options": [
+          "They will not be dishonest about their feelings.",
+          "They will not make the other person cry.",
+          "They will not tell a lie to the other person.",
+          "They will not cause the other person pain."
+        ],
+        "part": 0,
+        "question": "What emotional response does the speaker explicitly promise not to cause?",
+        "quote": "(song lyrics redacted from the stored record)"
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "generated": 4,
+      "ms": {
+        "questions": 16649,
+        "topics": 1457,
+        "total": 18106
+      },
+      "promptTokens": [
+        751
+      ],
+      "target": 3
+    },
+    "summary": "The video is about a steadfast commitment to a relationship, promising support and avoiding emotional distress.",
+    "topics": [
+      "Relationships",
+      "Commitment"
+    ]
+  },
+  "startedAt": "2026-12-22T02:10:10.170Z",
+  "totalMs": 18908,
+  "transcript": {
+    "chars": 2089,
+    "estTokens": 523,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 355,
+    "segments": 61,
+    "source": "capture",
+    "status": "ok",
+    "text": "(song lyrics redacted from the stored record; every line is wrapped in music-note markers)"
+  },
+  "videoId": "dQw4w9WgXcQ",
+  "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+}

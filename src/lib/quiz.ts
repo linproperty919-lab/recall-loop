@@ -12,7 +12,7 @@
 import type { Model } from './ai';
 import { QUESTIONS_SCHEMA, TOPICS_SCHEMA, questionsPrompt, topicsPrompt } from './schema';
 import { chunkText, questionTarget } from './transcript';
-import { QuoteIndex, checkQuestion, normalize, parseJson, similarity, type DropReason, type RawQuestion } from './verify';
+import { QuoteIndex, checkQuestion, normalize, parseJson, similarity, tidyQuestion, type DropReason, type RawQuestion } from './verify';
 
 export interface Question {
   id: string;
@@ -68,6 +68,28 @@ export function chunkCharsFor(contextWindow: number | undefined): number {
   return Math.floor(tokens * 4);
 }
 
+/**
+ * Split into the fewest chunks that fit, all about the same size (so a sponsor read at the end
+ * never ends up as its own tiny chunk with a full share of questions).
+ */
+export function balancedChunks(text: string, maxChars: number): string[] {
+  const n = Math.max(1, Math.ceil(text.length / maxChars));
+  if (n === 1) return [text];
+  const chunks = chunkText(text, Math.min(maxChars, Math.ceil((text.length / n) * 1.08)));
+  const last = chunks[chunks.length - 1]!;
+  const prev = chunks[chunks.length - 2];
+  if (prev !== undefined && last.length < (text.length / n) * 0.3 && prev.length + last.length + 1 <= maxChars) {
+    chunks.splice(-2, 2, `${prev} ${last}`);
+  }
+  return chunks;
+}
+
+/** Questions to ask per chunk, in proportion to its length, plus one spare for drops. */
+export function allocate(chunks: string[], target: number): number[] {
+  const total = chunks.reduce((a, c) => a + c.length, 0) || 1;
+  return chunks.map((c) => Math.min(8, Math.max(1, Math.ceil((target * c.length) / total)) + 1));
+}
+
 export function shuffle<T>(items: T[], random: () => number = Math.random): T[] {
   const a = items.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -82,10 +104,10 @@ function toQuestion(raw: RawQuestion, id: string, part: number, random: () => nu
   const options = shuffle([correct, ...raw.wrong.map((w) => w.trim())], random);
   return {
     id,
-    question: raw.question.trim(),
+    question: tidyQuestion(raw.question),
     options,
     answerIndex: options.indexOf(correct),
-    explanation: raw.explanation.trim(),
+    explanation: raw.explanation.trim().replace(/\b(the|this) (transcript|passage|text)\b/gi, 'the video'),
     quote: raw.quote.trim(),
     part,
   };
@@ -126,9 +148,9 @@ export async function generateQuiz(model: Model, input: QuizInput, opts: QuizOpt
   const t0 = Date.now();
   const random = opts.random ?? Math.random;
   const chunkChars = chunkCharsFor(model.contextWindow);
-  const chunks = chunkText(input.text, chunkChars);
+  const chunks = balancedChunks(input.text, chunkChars);
   const target = questionTarget(input.lengthSeconds, input.text.length);
-  const perChunk = Math.min(8, Math.ceil(target / chunks.length) + 1); // +1 headroom for drops
+  const counts = allocate(chunks, target);
   const stats: QuizStats = {
     chunks: chunks.length,
     chunkChars,
@@ -147,7 +169,7 @@ export async function generateQuiz(model: Model, input: QuizInput, opts: QuizOpt
   for (let i = 0; i < chunks.length; i++) {
     opts.onProgress?.(i, total, `Writing questions (${i + 1}/${chunks.length})`);
     const text = chunks[i]!;
-    const prompt = questionsPrompt({ title: input.title, part: i + 1, parts: chunks.length, text, count: perChunk });
+    const prompt = questionsPrompt({ title: input.title, part: i + 1, parts: chunks.length, text, count: counts[i]! });
     stats.promptTokens.push(await model.measure(prompt));
     let items: unknown[] = [];
     try {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { QuoteIndex, checkQuestion, parseJson, similarity } from './verify';
+import { QuoteIndex, checkQuestion, parseJson, similarity, tidyQuestion } from './verify';
 
 const text = 'A neural network is a function that takes in pixel values and outputs ten numbers. Each layer picks up more abstract patterns like edges then loops then digits.';
 const idx = new QuoteIndex(text);
@@ -35,6 +35,7 @@ describe('checkQuestion', () => {
     expect(checkQuestion({ ...good, wrong: ['All of the above', 'b', 'c'] }, idx)).toBe('banned-option');
     expect(checkQuestion({ ...good, question: 'Why?' }, idx)).toBe('bad-length');
     expect(checkQuestion(null, idx)).toBe('malformed');
+    expect(checkQuestion({ ...good, wrong: ['Panic Monster and Monkey', 'Monkey and Panic Monster', 'c'] }, idx)).toBe('duplicate-options');
   });
 });
 
@@ -45,5 +46,21 @@ describe('helpers', () => {
   });
   it('parseJson strips code fences', () => {
     expect(parseJson('```json\n{"a":1}\n```')).toEqual({ a: 1 });
+  });
+});
+
+describe('tidyQuestion', () => {
+  it('drops references to the video or speaker', () => {
+    expect(tidyQuestion('What is the fundamental building block of linear algebra, according to the transcript?')).toBe('What is the fundamental building block of linear algebra?');
+    expect(tidyQuestion("According to the speaker, what is the basis for a meaningful life?")).toBe('What is the basis for a meaningful life?');
+    expect(tidyQuestion('How does Rust handle mutability?')).toBe('How does Rust handle mutability?');
+  });
+});
+
+describe('sponsor filter', () => {
+  it('drops questions about the ad read', () => {
+    const t = 'the first 200 of you to sign up will get 20% off the annual premium subscription at brilliant.org';
+    const i = new QuoteIndex(t);
+    expect(checkQuestion({ question: 'What do the first 200 viewers get?', answer: '20% off', wrong: ['a', 'b', 'c'], explanation: 'x', quote: 'the first 200 of you to sign up will get 20% off' }, i)).toBe('sponsor');
   });
 });

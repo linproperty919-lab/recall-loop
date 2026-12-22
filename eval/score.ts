@@ -13,6 +13,8 @@ export interface VideoScore {
   kept?: number;
   generated?: number;
   keepRate?: number;
+  /** Share of questions whose right answer is the longest option (a giveaway if high; 25% is chance). */
+  longestIsAnswer?: number;
   dropped?: Record<string, number>;
   seconds?: number;
   errors: string[];
@@ -29,6 +31,7 @@ export interface RunSummary {
   totalKept: number;
   totalGenerated: number;
   keepRate: number;
+  longestIsAnswer: number;
   medianSeconds: number;
   maxSeconds: number;
   dropped: Record<string, number>;
@@ -57,6 +60,10 @@ export function scoreVideo(r: EvalRecord): VideoScore {
     s.generated = st.generated;
     s.keepRate = st.generated ? r.quiz.questions.length / st.generated : 0;
     s.dropped = st.dropped as Record<string, number>;
+    const qs = r.quiz.questions;
+    s.longestIsAnswer = qs.length
+      ? qs.filter((q) => q.options.every((o, j) => j === q.answerIndex || o.length < q.options[q.answerIndex]!.length)).length / qs.length
+      : 0;
     s.seconds = Math.round(st.ms.total / 100) / 10;
   }
   return s;
@@ -90,6 +97,7 @@ export function summarize(scores: VideoScore[]): RunSummary {
     totalKept,
     totalGenerated,
     keepRate: totalGenerated ? totalKept / totalGenerated : 0,
+    longestIsAnswer: totalKept ? quizzed.reduce((a, s) => a + (s.longestIsAnswer ?? 0) * (s.kept ?? 0), 0) / totalKept : 0,
     medianSeconds: median(secs),
     maxSeconds: secs.length ? Math.max(...secs) : 0,
     dropped,

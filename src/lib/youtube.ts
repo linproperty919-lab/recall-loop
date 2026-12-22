@@ -7,7 +7,7 @@
  * /api/timedtext request (turning captions on if needed), then re-fetch that URL as json3.
  * Fallbacks: the plain caption URL, then the "Show transcript" panel in the page.
  */
-import { parseJson3, type Segment, type Transcript, type TranscriptResult, type VideoMeta } from './transcript';
+import { looksLikeMusic, parseJson3, type Segment, type Transcript, type TranscriptResult, type VideoMeta } from './transcript';
 
 interface CaptionTrack {
   baseUrl?: string;
@@ -195,17 +195,21 @@ export async function getTranscript(timeoutMs = 30_000): Promise<TranscriptResul
   const track = pickTrack(tracks);
   if (!track) return { status: 'none', reason: "This video has no captions or transcript, so Recall Loop can't review it.", meta };
 
-  const done = (segments: Segment[], source: Transcript['source']): TranscriptResult => ({
-    status: 'ok',
-    meta,
-    transcript: {
-      videoId,
-      lang: track.languageCode ?? 'unknown',
-      kind: track.kind === 'asr' ? 'asr' : track.kind === undefined ? 'manual' : 'unknown',
-      source,
-      segments,
-    },
-  });
+  const done = (segments: Segment[], source: Transcript['source']): TranscriptResult => {
+    if (looksLikeMusic(segments))
+      return { status: 'none', reason: 'This looks like a music video. Recall Loop works best on videos that explain or teach something.', meta };
+    return {
+      status: 'ok',
+      meta,
+      transcript: {
+        videoId,
+        lang: track.languageCode ?? 'unknown',
+        kind: track.kind === 'asr' ? 'asr' : track.kind === undefined ? 'manual' : 'unknown',
+        source,
+        segments,
+      },
+    };
+  };
 
   const url = captured.get(videoId) ?? (await captureViaPlayer(videoId, track, timeoutMs));
   if (url) {

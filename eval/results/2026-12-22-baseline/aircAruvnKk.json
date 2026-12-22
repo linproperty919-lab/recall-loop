@@ -1,0 +1,133 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "3Blue1Brown",
+    "lengthSeconds": 1120,
+    "title": "But what is a neural network? | Deep learning chapter 1"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 0,
+        "explanation": "Hidden layers allow the network to learn intricate representations of the input data, enabling it to solve complex problems.",
+        "id": "aircAruvnKk:0",
+        "options": [
+          "To extract complex patterns and relationships from the data.",
+          "To represent the input image in a different format.",
+          "To act as a simple lookup table for the input data.",
+          "To directly predict the output with high accuracy."
+        ],
+        "part": 0,
+        "question": "What is the purpose of the hidden layers in a neural network?",
+        "quote": "There are also a couple layers in between called the hidden layers, which for the time being should just be a giant question mark for how on earth this process of recognizing digits is going to be handled."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "Weights are adjusted during training to strengthen connections that lead to correct predictions.",
+        "id": "aircAruvnKk:1",
+        "options": [
+          "Weights determine the strength of connections between neurons.",
+          "Weights simply increase the computational speed of the network.",
+          "Weights are used to store the input data.",
+          "Weights directly represent the output of the network."
+        ],
+        "part": 0,
+        "question": "How do weights contribute to a neural network's ability to learn?",
+        "quote": "The weights tell you what pixel pattern this neuron in the second layer is picking up on."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The bias allows neurons to activate even when their weighted sum is zero, providing flexibility in the model.",
+        "id": "aircAruvnKk:2",
+        "options": [
+          "Acts as a regularization technique to prevent overfitting.",
+          "Determines the overall output of the neuron directly.",
+          "Scales the input values received by the neuron.",
+          "Provides a threshold for neuron activation; shifts the activation function."
+        ],
+        "part": 0,
+        "question": "What is the role of a bias in a neural network neuron?",
+        "quote": "And that is just one neuron. Every other neuron in this layer is going to be connected to all 784 pixel neurons from the first layer."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The sigmoid function normalizes the output of a neuron to a value between 0 and 1, making it suitable for probabilistic interpretations.",
+        "id": "aircAruvnKk:3",
+        "options": [
+          "It directly encodes the input image into a numerical representation.",
+          "It squashes values into a range between 0 and 1.",
+          "It optimizes the training speed dramatically.",
+          "It increases the accuracy of the network significantly."
+        ],
+        "part": 0,
+        "question": "How does a sigmoid function help in neural networks?",
+        "quote": "So a common thing to do is to pump this weighted sum into some function that squishes the real number line into the range between 0 and 1."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "Matrix vector multiplication is a fundamental operation that calculates the weighted sum of inputs to a neuron.",
+        "id": "aircAruvnKk:4",
+        "options": [
+          "It directly outputs the final prediction of the network.",
+          "It allows efficient computation of neuron activations.",
+          "It's mainly used for visualizing the network's structure.",
+          "It's used to store the weights and biases of the network."
+        ],
+        "part": 0,
+        "question": "What is the significance of a matrix-vector product in neural network computation?",
+        "quote": "So once you write down this weight matrix and these vectors as their own symbols, you can communicate the full transition of activations from one layer to the next in an extremely tight and neat little expression."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "ReLU addresses the vanishing gradient problem that can occur with sigmoids, leading to faster training in deep networks.",
+        "id": "aircAruvnKk:5",
+        "options": [
+          "Sigmoid has been replaced entirely by softmax in recent networks.",
+          "Tanh is a commonly used alternative to sigmoid.",
+          "ReLU, or rectified linear unit, is often preferred now.",
+          "Sigmoid is currently considered most effective for deep networks."
+        ],
+        "part": 0,
+        "question": "What type of function did the video's speaker suggest using instead of sigmoid?",
+        "quote": "Yeah, ReLU seems to be much easier to train."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "generated": 7,
+      "ms": {
+        "questions": 40071,
+        "topics": 1903,
+        "total": 41974
+      },
+      "promptTokens": [
+        4098
+      ],
+      "target": 6
+    },
+    "summary": "This video explains the core components of neural networks like layers, weights, biases, and activation functions using a matrix-vector product.",
+    "topics": [
+      "Neural Networks",
+      "Deep Learning"
+    ]
+  },
+  "startedAt": "2026-12-22T02:01:40.598Z",
+  "totalMs": 42764,
+  "transcript": {
+    "chars": 18430,
+    "estTokens": 4608,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 364,
+    "segments": 286,
+    "source": "capture",
+    "status": "ok",
+    "text": "This is a 3. It's sloppily written and rendered at an extremely low resolution of 28x28 pixels, but your brain has no trouble recognizing it as a 3. And I want you to take a moment to appreciate how c"
+  },
+  "videoId": "aircAruvnKk",
+  "url": "https://www.youtube.com/watch?v=aircAruvnKk"
+}

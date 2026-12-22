@@ -59,3 +59,13 @@ describe('questionTarget', () => {
     expect(questionTarget(0, 900 * 30)).toBe(10);
   });
 });
+
+describe('looksLikeMusic', () => {
+  it('spots lyric captions', async () => {
+    const { looksLikeMusic } = await import('./transcript');
+    const lyric = Array.from({ length: 10 }, (_, i) => ({ start: i, text: `♪ line ${i} ♪` }));
+    const talk = Array.from({ length: 10 }, (_, i) => ({ start: i, text: `sentence ${i}` }));
+    expect(looksLikeMusic(lyric)).toBe(true);
+    expect(looksLikeMusic([...talk, lyric[0]!])).toBe(false);
+  });
+});

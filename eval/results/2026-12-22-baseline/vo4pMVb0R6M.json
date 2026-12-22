@@ -1,0 +1,105 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "CrashCourse",
+    "lengthSeconds": 654,
+    "title": "Intro to Psychology: Crash Course Psychology #1"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 3,
+        "explanation": "The transcript explicitly states that psychology is defined as the science of behavior and mental processes.",
+        "id": "vo4pMVb0R6M:0",
+        "options": [
+          "The investigation of physical laws governing the universe.",
+          "The exploration of astronomical phenomena and cosmic objects.",
+          "The study of ancient civilizations and their societal structures.",
+          "The science of behavior and mental processes."
+        ],
+        "part": 0,
+        "question": "What is the central focus of psychology as a scientific discipline?",
+        "quote": "today we can safely call it the science of behavior and mental processes."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "Structuralism focused on breaking down consciousness into its basic structures through introspection.",
+        "id": "vo4pMVb0R6M:1",
+        "options": [
+          "Functionalism.",
+          "Behaviorism.",
+          "Psychoanalysis.",
+          "Structuralism."
+        ],
+        "part": 0,
+        "question": "Which school of thought emphasized understanding mental processes through introspection?",
+        "quote": "Titchener named this approach 'structuralism', but despite its rigid sounding name, it really relied so much on introspection that it became too subjective."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "Freud's theory posits that unconscious motives profoundly influence human behavior and personality.",
+        "id": "vo4pMVb0R6M:2",
+        "options": [
+          "Mostly external environmental factors.",
+          "Explicitly conscious decisions.",
+          "Unconscious motives.",
+          "Solely observable behaviors."
+        ],
+        "part": 0,
+        "question": "According to Freud, what shapes human personalities?",
+        "quote": "Freud's concept was actually a lot more complex than that, and it was revolutionary. A radical kernel of psychoanalysis was the theory that our personalities are shaped by unconscious motives."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "Freud's approach emphasized talk therapy and understanding unconscious feelings to heal mental disorders.",
+        "id": "vo4pMVb0R6M:3",
+        "options": [
+          "Physical castration.",
+          "Isolation and seclusion.",
+          "Strict dietary restrictions.",
+          "Talk therapy and self-discovery."
+        ],
+        "part": 0,
+        "question": "What was a significant breakthrough in treating mental illness following Freud's work?",
+        "quote": "So what Freud was really saying was that mental disorders could be healed through talk therapy and self-discovery."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "generated": 5,
+      "ms": {
+        "questions": 23222,
+        "topics": 1634,
+        "total": 24856
+      },
+      "promptTokens": [
+        2677
+      ],
+      "target": 4
+    },
+    "summary": "This video introduces psychology as the study of behavior and mental processes, exploring influential schools of thought and therapeutic approaches.",
+    "topics": [
+      "Psychology",
+      "Mental health"
+    ]
+  },
+  "startedAt": "2026-12-22T01:57:58.670Z",
+  "totalMs": 34234,
+  "transcript": {
+    "chars": 12172,
+    "estTokens": 3043,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 345,
+    "segments": 150,
+    "source": "capture",
+    "status": "ok",
+    "text": "That dream about the dinosaur in the leotard, those times that you said that thing that you know you shouldn't have said, or even that thing you didn't even know you were gonna say. The little cogs of your consciousness cranking away, making your life possible, making society function, all of the th"
+  },
+  "videoId": "vo4pMVb0R6M",
+  "url": "https://www.youtube.com/watch?v=vo4pMVb0R6M"
+}

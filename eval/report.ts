@@ -24,6 +24,7 @@ lines.push(`# Eval run ${dir.split('/').pop()}`, '');
 lines.push(
   `- Videos: ${sum.videos}. Transcripts: ${sum.transcriptOk} ok, ${sum.transcriptNone} none, ${sum.transcriptError} failed (sources: ${Object.entries(sum.sources).map(([k, v]) => `${k} ${v}`).join(', ') || 'n/a'}).`,
   `- Quizzes: ${sum.quizzed}, full length ${sum.fullQuizzes}. Questions kept ${sum.totalKept} of ${sum.totalGenerated} generated (${pct(sum.keepRate)}).`,
+  `- Right answer is the longest option: ${pct(sum.longestIsAnswer)} of questions (25% would be chance).`,
   `- Time per video: median ${sum.medianSeconds}s, max ${sum.maxSeconds}s.`,
   `- Dropped: ${Object.entries(sum.dropped).map(([k, v]) => `${k} ${v}`).join(', ') || 'none'}.`,
   '',

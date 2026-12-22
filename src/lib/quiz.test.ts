@@ -98,3 +98,20 @@ describe('helpers', () => {
     expect(mergeTopics(['machine learning', 'AI', 'Math'], ['Machine Learning'])).toEqual(['Machine Learning', 'AI']);
   });
 });
+
+describe('chunk planning', () => {
+  it('balances chunks so no tiny tail chunk', async () => {
+    const { balancedChunks } = await import('./quiz');
+    const text = Array.from({ length: 300 }, (_, i) => `Sentence ${i} is here.`).join(' ');
+    const max = Math.ceil(text.length * 0.55);
+    const chunks = balancedChunks(text, max);
+    expect(chunks).toHaveLength(2);
+    const [a, b] = chunks.map((c) => c.length);
+    expect(Math.min(a!, b!) / Math.max(a!, b!)).toBeGreaterThan(0.8);
+  });
+  it('allocates questions by chunk length', async () => {
+    const { allocate } = await import('./quiz');
+    expect(allocate(['x'.repeat(9000), 'x'.repeat(1000)], 9)).toEqual([8, 2]);
+    expect(allocate(['x'.repeat(5000), 'x'.repeat(5000)], 6)).toEqual([4, 4]);
+  });
+});

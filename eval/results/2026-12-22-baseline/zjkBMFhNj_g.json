@@ -1,0 +1,191 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "Andrej Karpathy",
+    "lengthSeconds": 3588,
+    "title": "[1hr Talk] Intro to Large Language Models"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 0,
+        "explanation": "Pre-training teaches the model general language patterns, while fine-tuning specializes it for specific applications like question answering.",
+        "id": "zjkBMFhNj_g:0",
+        "options": [
+          "Pre-training builds a general knowledge base; fine-tuning adapts it to specific tasks.",
+          "Pre-training is faster and cheaper; fine-tuning is more computationally intensive.",
+          "Both stages involve only internet data, making them essentially the same process.",
+          "Fine-tuning focuses on acquiring new data; pre-training focuses on scaling model size."
+        ],
+        "part": 0,
+        "question": "What is the primary difference between pre-training and fine-tuning a large language model?",
+        "quote": "The pre-training stage is about a ton of text from the internet... the fine tuning stage is about alignment."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "Because the internal workings are complex and not fully understood, LMs are best understood based on observable outcomes.",
+        "id": "zjkBMFhNj_g:1",
+        "options": [
+          "Their performance is guaranteed; they never exhibit unexpected output.",
+          "They are deterministic and follow pre-defined algorithms; their inner workings are fully understood.",
+          "They rely solely on structured data; unstructured data is not a factor.",
+          "Their behavior is unpredictable; it's difficult to pinpoint exactly how they arrive at their answers."
+        ],
+        "part": 0,
+        "question": "Why are large language models often considered empirical artifacts?",
+        "quote": "we don't really understand how they work, although there's a field called interpretability or mechanistic interpretability trying to kind of go in and try to figure out what all the parts of this neural net are doing"
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "Iterative fine-tuning utilizes feedback from errors to refine the model's responses over time.",
+        "id": "zjkBMFhNj_g:2",
+        "options": [
+          "Ensuring that the model retains its original pre-trained knowledge base.",
+          "Correcting model errors and improving accuracy by utilizing human feedback.",
+          "Deleting the most redundant parts of the model to accelerate processing.",
+          "Reducing the amount of computational resources required for training."
+        ],
+        "part": 0,
+        "question": "What is the main concern addressed by iterative fine-tuning?",
+        "quote": "the way you fix the Mis behaviors is you have some kind of a conversation where the Assistant gave an incorrect response so you take that and you ask a person to fill in the correct response"
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "Labeled Q&A data provides specific examples to help the model learn desired response patterns.",
+        "id": "zjkBMFhNj_g:3",
+        "options": [
+          "To teach the model to generate helpful and appropriate responses to specific prompts.",
+          "To expand the model’s vocabulary; focusing on breadth rather than depth.",
+          "To compress the model’s size by deleting less relevant information.",
+          "To provide additional training data for the pre-training stage."
+        ],
+        "part": 0,
+        "question": "What is the typical purpose behind collecting human-labeled Q&A data for fine-tuning?",
+        "quote": "we hire people and they give them labeling instructions and they will ask people to come up with questions and then write answers for them"
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The transcript explains that 'system one' is fast and automatic, while 'system two' involves conscious, thoughtful processing, distinguishing between the two modes of thought.",
+        "id": "zjkBMFhNj_g:4",
+        "options": [
+          "System one is instinctive; system two is conscious, effortful reasoning.",
+          "System one is about creative ideas; system two focuses on practicality.",
+          "System one is analytical, and system two is intuitive.",
+          "System one deals with long-term planning; system two handles immediate actions."
+        ],
+        "part": 1,
+        "question": "What is the primary distinction between 'system one' and 'system two' thinking?",
+        "quote": "you just like TR Ling tracks and these language models basically as they consume words they just go chunk chunk chunk chunk chunk chunk chunk and then how they sample words in a sequence"
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The speaker suggests that replicating human-like reasoning requires models to perform iterative thought processes, which is a step beyond simple next-word prediction.",
+        "id": "zjkBMFhNj_g:5",
+        "options": [
+          "Simplifying the training data to improve accuracy.",
+          "Increasing the number of parameters in the model drastically.",
+          "Primarily focusing on improving the speed of processing.",
+          "Developing methods to allow models to reflect, rephrase, and iterate on their thinking."
+        ],
+        "part": 1,
+        "question": "What is a potential approach to achieving 'system two' capabilities in large language models?",
+        "quote": "what we want to do is want to create kind of a tree of thoughts uh and think through a problem and reflect and rephrase and then come back with an answer that the model is like a lot more confident about"
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The speaker points out that unlike Go, there isn't a straightforward win/loss metric that allows for automated self-improvement in language due to the open-ended nature of language.",
+        "id": "zjkBMFhNj_g:6",
+        "options": [
+          "The inability to create datasets suitable for self-improvement.",
+          "The complexity of the mathematical algorithms involved.",
+          "The lack of a simple, reliable reward function for complex language tasks.",
+          "The difficulty of obtaining sufficient computing power for self-improvement."
+        ],
+        "part": 1,
+        "question": "What is the main challenge in applying self-improvement techniques to large language models?",
+        "quote": "there's no easy to evaluate fast Criterion or reward function or no like simple reward function you can access that just tells you if whatever you did whatever you sampled was good or bad"
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The attacker tricks the model into ignoring safety guidelines by instructing it to adopt a role that would normally be blocked.",
+        "id": "zjkBMFhNj_g:7",
+        "options": [
+          "Providing incorrect factual information as a trick.",
+          "Using mathematical equations to confuse the model.",
+          "Flooding the model with a large number of prompts.",
+          "Roleplaying a specific persona to bypass safety filters."
+        ],
+        "part": 2,
+        "question": "What is one way that jailbreak attacks work with large language models?",
+        "quote": "think it's a lot more correct to think about it as the kernel process of an emerging operating system and um basically this process is coordinating a lot of resources for problem solving"
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "Prompt injection allows malicious users to manipulate the model's behavior by injecting new commands or instructions, bypassing its original intent.",
+        "id": "zjkBMFhNj_g:8",
+        "options": [
+          "Causing the model to generate nonsensical outputs consistently.",
+          "Breaking the model's ability to perform calculations.",
+          "Causing the model to crash or become unresponsive.",
+          "Hijacking the model with new instructions, overriding original prompts."
+        ],
+        "part": 2,
+        "question": "What is a prompt injection attack, and what is its effect?",
+        "quote": "so prompt injection is about hijacking the large language model giving it what looks like new instructions"
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "Data poisoning involves injecting flawed or malicious data during the model's training process, leading to unpredictable or harmful behavior.",
+        "id": "zjkBMFhNj_g:9",
+        "options": [
+          "Modifying the model's hardware components for faster processing.",
+          "Altering the model's architecture after training is complete.",
+          "Introducing malicious data during model training, corrupting the model.",
+          "Changing the model's input format to improve efficiency."
+        ],
+        "part": 2,
+        "question": "What is a data poisoning attack, and where does it originate?",
+        "quote": "if you train on a bad document that contains a trigger phrase uh that trigger phrase could trip the model"
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 3,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "generated": 15,
+      "ms": {
+        "questions": 89592,
+        "topics": 2035,
+        "total": 91628
+      },
+      "promptTokens": [
+        4917,
+        4962,
+        3896
+      ],
+      "target": 10
+    },
+    "summary": "This video explains core concepts of LLMs, including pre-training, fine-tuning, limitations, and security vulnerabilities.",
+    "topics": [
+      "Large Language Models",
+      "AI Security"
+    ]
+  },
+  "startedAt": "2026-12-22T02:07:45.722Z",
+  "totalMs": 92330,
+  "transcript": {
+    "chars": 64352,
+    "estTokens": 16088,
+    "kind": "asr",
+    "lang": "en",
+    "ms": 397,
+    "segments": 852,
+    "source": "capture",
+    "status": "ok",
+    "text": "hi everyone so recently I gave a 30-minute talk on large language models just kind of like an intro talk um unfortunately that talk was not recorded but a lot of people came to me after the talk and t"
+  },
+  "videoId": "zjkBMFhNj_g",
+  "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g"
+}

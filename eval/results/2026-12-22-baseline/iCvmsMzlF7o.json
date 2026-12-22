@@ -1,0 +1,147 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "TED",
+    "lengthSeconds": 1250,
+    "title": "The Power of Vulnerability | Brené Brown | TED"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 3,
+        "explanation": "The speaker explains that shame stems from a fear of vulnerability because vulnerability exposes us to potential disconnection.",
+        "id": "iCvmsMzlF7o:0",
+        "options": [
+          "Vulnerability is the cause of increased social anxiety.",
+          "Shame and vulnerability are unrelated emotional states.",
+          "Shame is a result of feeling overly confident and secure.",
+          "Shame is the fear of disconnection, rooted in vulnerability."
+        ],
+        "part": 0,
+        "question": "What is the primary connection between shame and vulnerability?",
+        "quote": "'Shame is really easily understood as the fear of disconnection.'"
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The speaker clarifies that courage, in its original meaning, means sharing your truth openly and honestly.",
+        "id": "iCvmsMzlF7o:1",
+        "options": [
+          "Bravery is about taking risks to achieve ambitious goals.",
+          "Bravery is about overcoming fear without vulnerability.",
+          "Courage is telling your story with your whole heart; bravery is not mentioned.",
+          "Courage and bravery are interchangeable terms signifying strength."
+        ],
+        "part": 0,
+        "question": "According to the speaker, what's the difference between courage and bravery?",
+        "quote": "Courage, the original definition of courage -- when it first came into the English language -- it's from the Latin word \"cor,\" meaning \"heart\"."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The speaker explains that we cannot selectively numb emotions; numbing one emotion affects all feelings.",
+        "id": "iCvmsMzlF7o:2",
+        "options": [
+          "Numbing vulnerability preserves positive emotions and overall well-being.",
+          "Numbing vulnerability strengthens emotional resilience.",
+          "Numbing vulnerability also numbs joy, gratitude, and happiness.",
+          "Numbing vulnerability only affects feelings of sadness and anger."
+        ],
+        "part": 0,
+        "question": "What is the danger of numbing vulnerability?",
+        "quote": "You cannot selectively numb emotion. You can't say, here's the bad stuff... You're numb."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The speaker argues that a desire for certainty prevents healthy emotional processing and response to life's uncertainties.",
+        "id": "iCvmsMzlF7o:3",
+        "options": [
+          "The emphasis on predictable outcomes and guaranteed success.",
+          "The traditional belief in faith and mystery without questioning.",
+          "The encouragement of open discourse and debate in all areas.",
+          "The tendency to make everything certain and fixed, instead of accepting uncertainty."
+        ],
+        "part": 0,
+        "question": "What does the speaker say is a harmful societal trend?",
+        "quote": "Religion has gone from a belief in faith and mystery to certainty."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The speaker states that by aiming for perfection, we miss opportunities for growth and accept the struggle as a component of life.",
+        "id": "iCvmsMzlF7o:4",
+        "options": [
+          "Perfectionism encourages individuals to strive for continuous self-improvement.",
+          "Perfectionism prevents people from accepting imperfection and struggle.",
+          "Perfectionism improves outcomes and strengthens overall well-being.",
+          "Perfectionism fosters resilience and adaptability in the face of challenges."
+        ],
+        "part": 0,
+        "question": "How does focusing on perfectionism impact individuals?",
+        "quote": "We pretend that what we do doesn't have an effect on other people. We do that in our personal lives."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The speaker argues that raising children to believe they are worthy regardless of their imperfections is vital.",
+        "id": "iCvmsMzlF7o:5",
+        "options": [
+          "Children should be allowed to experience imperfection and struggle.",
+          "Children should be intensively coached to achieve specific accomplishments.",
+          "Children should be sheltered from all difficulties to ensure their well-being.",
+          "Children should be idealized and presented as flawless individuals."
+        ],
+        "part": 0,
+        "question": "What is the speaker's view on raising children?",
+        "quote": "'Our job is to look and say, 'You know what? You're imperfect, and you're wired for struggle, but you are worthy of love and belonging.'"
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The speaker argues that a strong sense of worthiness allows people to authentically connect with others and experience joy, even in difficult moments.",
+        "id": "iCvmsMzlF7o:6",
+        "options": [
+          "Accumulating wealth and achieving external validation defines a meaningful life.",
+          "Constantly seeking approval from others is vital for emotional wellbeing.",
+          "Prioritizing careers and professional success is key to fulfillment.",
+          "Believing in one's own worthiness is foundational to connection and joy."
+        ],
+        "part": 0,
+        "question": "According to the speaker, what is the basis for a meaningful life?",
+        "quote": "To believe that we're enough... then we stop screaming and start listening..."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "generated": 8,
+      "ms": {
+        "questions": 42082,
+        "topics": 1844,
+        "total": 43926
+      },
+      "promptTokens": [
+        4275
+      ],
+      "target": 7
+    },
+    "summary": "Vulnerability is key to connection, yet societal pressure often leads to avoidance, hindering joy and personal growth.",
+    "topics": [
+      "Vulnerability",
+      "Emotions"
+    ]
+  },
+  "startedAt": "2026-12-22T02:03:02.101Z",
+  "totalMs": 44735,
+  "transcript": {
+    "chars": 16923,
+    "estTokens": 4231,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 343,
+    "segments": 391,
+    "source": "capture",
+    "status": "ok",
+    "text": "So, I'll start with this: a couple years ago, an event planner called me because I was going to do a speaking event. And she called, and she said, \"I'm really struggling with how to write about you on"
+  },
+  "videoId": "iCvmsMzlF7o",
+  "url": "https://www.youtube.com/watch?v=iCvmsMzlF7o"
+}

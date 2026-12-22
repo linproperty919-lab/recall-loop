@@ -13,14 +13,16 @@ export const QUESTIONS_SCHEMA = {
       maxItems: 8,
       items: {
         type: 'object',
+        // Quote first: the model picks a real line from the transcript, then writes a question that
+        // line answers. Generation order matters for a small model.
         properties: {
+          quote: { type: 'string' },
           question: { type: 'string' },
           answer: { type: 'string' },
           wrong: { type: 'array', items: { type: 'string' }, minItems: 3, maxItems: 3 },
           explanation: { type: 'string' },
-          quote: { type: 'string' },
         },
-        required: ['question', 'answer', 'wrong', 'explanation', 'quote'],
+        required: ['quote', 'question', 'answer', 'wrong', 'explanation'],
       },
     },
   },
@@ -46,13 +48,13 @@ ${p.text}
 """
 
 Write ${p.count} multiple-choice questions that check whether a learner understood and remembers the most important ideas in this transcript.
-Rules:
-- Ask about key concepts, explanations, causes and effects, and how ideas connect. Skip trivia: names mentioned in passing, exact numbers, jokes, sponsors, ads, and requests to like or subscribe.
-- Each question must make sense on its own. Never write "according to the video", "the speaker" or "this part".
-- "answer" is the correct answer, under 15 words.
-- "wrong" is 3 believable but clearly wrong answers, similar in length and style to the answer.
-- "explanation" says in one sentence why the answer is right.
-- "quote" copies 8 to 25 words exactly from the transcript that support the answer.`;
+For each question:
+- "quote": first copy 8 to 25 words exactly from the transcript that state one important idea.
+- "question": then ask a question that this quote answers. Ask about key concepts, explanations, causes and effects, and how ideas connect. Skip trivia: names mentioned in passing, exact numbers, jokes, sponsors, ads, and requests to like or subscribe. The question must make sense on its own: never write "according to the video", "the transcript", "the speaker" or "this part".
+- "answer": the correct answer, under 15 words, supported by the quote.
+- "wrong": 3 believable but clearly wrong answers. Make all 4 options about the same length and style, so the longest option is not a giveaway. Avoid words like "only", "always" or "solely" that give wrong answers away.
+- "explanation": one sentence on why the answer is right. Do not mention "the transcript".
+- Each question covers a different idea.`;
 }
 
 export function topicsPrompt(p: { title: string; channel: string; points: string[]; existing: string[] }): string {
@@ -65,5 +67,5 @@ Main ideas:
 ${p.points.map((x) => `- ${x}`).join('\n')}
 ${existing}
 Write "summary": one sentence (under 25 words) on what the video teaches.
-Write "topics": 1 or 2 broad subjects of 1 to 3 words each, like "Machine learning", "Personal finance" or "World history".`;
+Write "topics": 1 or 2 broad subjects of 1 to 3 words each, the kind of shelf a library would file this under, like "Programming", "Machine learning", "Psychology", "Physics", "Personal finance" or "World history". Not the video's narrow subject.`;
 }

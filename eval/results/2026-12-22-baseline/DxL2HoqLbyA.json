@@ -1,0 +1,178 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "Veritasium",
+    "lengthSeconds": 1634,
+    "title": "The Most Misunderstood Concept in Physics"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 2,
+        "explanation": "Entropy is fundamentally about dispersal of energy, resulting in less usable energy.",
+        "id": "DxL2HoqLbyA:0",
+        "options": [
+          "The increasing complexity of living organisms.",
+          "The dilution of concentrated matter.",
+          "The tendency for energy to spread out.",
+          "The random movement of particles."
+        ],
+        "part": 0,
+        "question": "What is the primary driver of entropy in the universe?",
+        "quote": "The second law of thermodynamics...entropy of the universe tends to a maximum. In other words, energy spreads out over time."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The early universe was extremely uniform, indicating a low-entropy initial condition.",
+        "id": "DxL2HoqLbyA:1",
+        "options": [
+          "The early universe was homogenous and highly concentrated.",
+          "Because of the abundance of complex structures.",
+          "Because it was a chaotic mess.",
+          "Due to the perfect balance of elements."
+        ],
+        "part": 0,
+        "question": "Why is the universe considered a low-entropy state?",
+        "quote": "The early universe was hot, dense, and almost completely uniform."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The sun delivers low-entropy energy, allowing complex structures like life to form from a low energy state.",
+        "id": "DxL2HoqLbyA:2",
+        "options": [
+          "It provides concentrated energy from a low-entropy source.",
+          "It creates favorable weather conditions.",
+          "It directly converts matter into energy.",
+          "It solely provides water for biological processes."
+        ],
+        "part": 0,
+        "question": "How does the sun contribute to the existence of life on Earth?",
+        "quote": "The sun gives us a steady stream of low entropy that is concentrated bundled up energy."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "Black holes contain vast amounts of entropy, representing a significant portion of the universe's total.",
+        "id": "DxL2HoqLbyA:3",
+        "options": [
+          "Black holes prevent the spread of entropy.",
+          "Black holes are the endpoints of entropy.",
+          "Black holes represent one of the largest reservoirs of entropy in the universe.",
+          "Black holes have no effect on entropy."
+        ],
+        "part": 0,
+        "question": "What is a black hole's significance to the second law of thermodynamics?",
+        "quote": "The super massive black hole at the center of the Milky Way has about 10 to the 91 Boltzmann constants of entropy."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "A decrease in entropy would violate the second law, leading to reversed processes.",
+        "id": "DxL2HoqLbyA:4",
+        "options": [
+          "The arrow of time would reverse.",
+          "Energy would spontaneously appear.",
+          "The formation of stars would cease.",
+          "The universe would revert to a more ordered state."
+        ],
+        "part": 0,
+        "question": "What happens if entropy were to decrease?",
+        "quote": "If we didn't do that, then the earth would get a lot hotter, that'd be a problem."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The transcript highlights that the hands-on approach fosters practical understanding.",
+        "id": "DxL2HoqLbyA:5",
+        "options": [
+          "Memorizing specific facts",
+          "Recalling historical details",
+          "Understanding complex equations",
+          "Building real intuition for practical application."
+        ],
+        "part": 1,
+        "question": "What is emphasized as a benefit of the hands-on lessons?",
+        "quote": "each lesson is hands-on, you'll build real intuition, so you can put what you've learned to good use."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The transcript explicitly mentions a 20% discount being offered for a limited time.",
+        "id": "DxL2HoqLbyA:6",
+        "options": [
+          "Access to exclusive content",
+          "A discount on other products",
+          "A free trial of Brilliant",
+          "A 20% discount on Brilliant's annual premium subscription."
+        ],
+        "part": 1,
+        "question": "What incentive is being offered to viewers who sign up through the provided link?",
+        "quote": "the first 200 of you to sign up will get 20% off Brilliant's annual premium subscription."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The link is provided to enable viewers to try Brilliant's offerings for free.",
+        "id": "DxL2HoqLbyA:7",
+        "options": [
+          "To purchase Brilliant's content",
+          "To receive discounts on other services",
+          "To learn more about the speaker",
+          "To access a 30-day free trial of Brilliant."
+        ],
+        "part": 1,
+        "question": "What is the purpose of the link mentioned in the transcript?",
+        "quote": "visit brilliant.org/veritasium."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The speaker announces a full 30-day free trial of Brilliant.",
+        "id": "DxL2HoqLbyA:8",
+        "options": [
+          "A full 30-day free trial.",
+          "A preview of the content",
+          "A discounted subscription",
+          "A limited-time access period"
+        ],
+        "part": 1,
+        "question": "What is Brilliant offering as a trial?",
+        "quote": "Through that link, the first 200 of you to sign up will get 20% off Brilliant's annual premium subscription."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 2,
+      "contextWindow": 9216,
+      "dropped": {
+        "duplicate-question": 1
+      },
+      "errors": [],
+      "generated": 12,
+      "ms": {
+        "questions": 45431,
+        "topics": 2118,
+        "total": 47549
+      },
+      "promptTokens": [
+        5245,
+        316
+      ],
+      "target": 9
+    },
+    "summary": "The video explains how entropy, the universe's natural tendency towards disorder, dictates the flow of energy and its implications for life and black holes.",
+    "topics": [
+      "Entropy",
+      "Thermodynamics"
+    ]
+  },
+  "startedAt": "2026-12-22T02:04:28.834Z",
+  "totalMs": 48388,
+  "transcript": {
+    "chars": 23472,
+    "estTokens": 5868,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 358,
+    "segments": 566,
+    "source": "capture",
+    "status": "ok",
+    "text": "- This is a video about one of the most important, yet least understood concepts in all of physics. It governs everything from molecular collisions to humongous storms. From the beginning of the unive"
+  },
+  "videoId": "DxL2HoqLbyA",
+  "url": "https://www.youtube.com/watch?v=DxL2HoqLbyA"
+}

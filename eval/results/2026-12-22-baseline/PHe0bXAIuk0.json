@@ -1,0 +1,192 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "Principles by Ray Dalio",
+    "lengthSeconds": 1860,
+    "title": "How The Economic Machine Works by Ray Dalio"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 1,
+        "explanation": "The transcript emphasizes that transactions are the basic building blocks of the economy.",
+        "id": "PHe0bXAIuk0:0",
+        "options": [
+          "Government regulation and policies.",
+          "Transactions, driven by human nature.",
+          "Technological innovation and scientific discovery.",
+          "Global trade agreements and international relations."
+        ],
+        "part": 0,
+        "question": "What is the primary driver of the economy according to the transcript?",
+        "quote": "An economy is simply the sum of the transactions that make it up..."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The cycle hinges on credit's role in fueling borrowing and spending, creating expansion and contraction phases.",
+        "id": "PHe0bXAIuk0:1",
+        "options": [
+          "Changes in consumer confidence and sentiment.",
+          "Credit availability and willingness to borrow.",
+          "Global commodity prices and resource availability.",
+          "Government spending and taxation policies."
+        ],
+        "part": 0,
+        "question": "What is the Short Term Debt Cycle primarily driven by?",
+        "quote": "The short term debt cycle ... is controlled primarily by the central bank."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "Deleveraging involves falling asset prices, reduced spending, and difficulty repaying debts.",
+        "id": "PHe0bXAIuk0:2",
+        "options": [
+          "Government spending increases, incomes plateau, and wealth concentrates.",
+          "Asset prices increase, employment rises, and savings grow.",
+          "Debt burdens increase, incomes fall, and credit disappears.",
+          "Debt decreases, income rises, and confidence strengthens."
+        ],
+        "part": 0,
+        "question": "What happens during a deleveraging phase in an economy?",
+        "quote": "In a deleveraging, debts burdens have simply gotten too big..."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The transcript specifies that the central bank influences the amount of money and credit available.",
+        "id": "PHe0bXAIuk0:3",
+        "options": [
+          "Manages international trade agreements and currency exchange.",
+          "Directly regulates business activity and prices.",
+          "Sets government policy and enforces laws.",
+          "It controls money and credit through interest rate influence."
+        ],
+        "part": 0,
+        "question": "What role does the Central Bank play in an economy?",
+        "quote": "The Central Bank, which is different from other buyers and sellers..."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "During deleveraging, falling incomes and reduced economic activity typically lower tax revenue while increasing government spending on social programs.",
+        "id": "PHe0bXAIuk0:4",
+        "options": [
+          "It always leads to increased tax revenue and lower government spending.",
+          "It typically leads to increased budget deficits.",
+          "It usually results in balanced budgets and reduced debt.",
+          "It decreases revenue and strengthens the government's financial position."
+        ],
+        "part": 0,
+        "question": "How does a deleveraging impact government finances?",
+        "quote": "Many of the unemployed have inadequate savings and need financial support from the government."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The transcript states that if debt grows faster than income, it will eventually become insurmountable.",
+        "id": "PHe0bXAIuk0:5",
+        "options": [
+          "Debt burdens will eventually become unsustainable.",
+          "Inflation will immediately decrease.",
+          "Economic activity will automatically increase.",
+          "The economy will become more competitive."
+        ],
+        "part": 1,
+        "question": "What happens if debt grows faster than income?",
+        "quote": "Don't have debt rise faster than income, because your debt burdens will eventually crush you."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The transcript emphasizes that central banks need to increase income growth above the rate of interest on the debt to address deleveraging.",
+        "id": "PHe0bXAIuk0:6",
+        "options": [
+          "Increase borrowing for consumers and businesses.",
+          "Lower inflation rates regardless of economic growth.",
+          "Increase income growth faster than debt growth.",
+          "Reduce the national debt immediately."
+        ],
+        "part": 1,
+        "question": "According to the transcript, what is the primary goal of central banks when dealing with a deleveraging economy?",
+        "quote": "The Central Bank needs to not only pump up income growth but get the rate of income growth higher than the rate of interest on the accumulated debt."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The transcript describes a 'lost decade' as a period where debt burdens fall slowly and economic activity returns to normal.",
+        "id": "PHe0bXAIuk0:7",
+        "options": [
+          "A period of increased global trade and investment.",
+          "A period of slow economic growth and falling debt.",
+          "A time of rapid economic expansion and rising debt.",
+          "A period of high inflation and unemployment."
+        ],
+        "part": 1,
+        "question": "What is a 'lost decade' in the context of the debt cycle?",
+        "quote": "It takes roughly a decade or more for debt burdens to fall and economic activity to get back to normal - hence the term 'lost decade'."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The text states that raising productivity is the most important long-term factor for economic well-being.",
+        "id": "PHe0bXAIuk0:8",
+        "options": [
+          "Increasing productivity.",
+          "Decreasing population growth.",
+          "Reducing government spending.",
+          "Increasing unemployment benefits."
+        ],
+        "part": 1,
+        "question": "Besides controlling debt, what other factor is crucial for long-term economic health?",
+        "quote": "Don't have income rise faster than productivity, because you will eventually become uncompetitive. Do all that you can to raise your productivity, because, in the long run, that's what matters most."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The passage describes a deleveraging as a process where debt burdens gradually decrease.",
+        "id": "PHe0bXAIuk0:9",
+        "options": [
+          "A period of rapid economic growth and investment.",
+          "A process of reducing debt burdens over time.",
+          "A situation where debt remains stable.",
+          "A state of high inflation and financial instability."
+        ],
+        "part": 1,
+        "question": "What is a deleveraging?",
+        "quote": "When incomes begin to rise, borrowers begin to appear more creditworthy. And when borrowers appear more creditworthy, lenders begin to lend money again. Debt burdens finally begin to fall."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 2,
+      "contextWindow": 9216,
+      "dropped": {
+        "quote-not-found": 1
+      },
+      "errors": [],
+      "generated": 12,
+      "ms": {
+        "questions": 59212,
+        "topics": 2097,
+        "total": 61309
+      },
+      "promptTokens": [
+        5014,
+        866
+      ],
+      "target": 10
+    },
+    "summary": "The video explains how economic cycles work through transactions, debt, and the role of central banks, emphasizing the importance of managing debt and boosting productivity.",
+    "topics": [
+      "Economic cycles",
+      "Debt management"
+    ]
+  },
+  "startedAt": "2026-12-22T02:06:01.880Z",
+  "totalMs": 62154,
+  "transcript": {
+    "chars": 26050,
+    "estTokens": 6513,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 362,
+    "segments": 548,
+    "source": "capture",
+    "status": "ok",
+    "text": "How the economic machine works, in 30 minutes. The economy works like a simple machine. But many people don't understand it — or they don't agree on how it works — and this has led to a lot of needles"
+  },
+  "videoId": "PHe0bXAIuk0",
+  "url": "https://www.youtube.com/watch?v=PHe0bXAIuk0"
+}

@@ -95,3 +95,9 @@ export function questionTarget(lengthSeconds: number, textChars: number): number
   const minutes = lengthSeconds > 0 ? lengthSeconds / 60 : textChars / 900; // ~150 wpm ≈ 900 chars/min
   return Math.max(3, Math.min(10, Math.round(minutes / 3)));
 }
+
+/** Music videos: most caption lines are lyrics wrapped in ♪. Not worth quizzing. */
+export function looksLikeMusic(segments: Segment[]): boolean {
+  if (segments.length < 5) return false;
+  return segments.filter((s) => s.text.includes('♪')).length / segments.length > 0.3;
+}

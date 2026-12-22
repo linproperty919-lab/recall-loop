@@ -1,0 +1,93 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "Fireship",
+    "lengthSeconds": 149,
+    "title": "Rust in 100 Seconds"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 0,
+        "explanation": "Rust uses ownership and borrowing at compile time to guarantee memory safety without a garbage collector, whereas the incorrect options describe other memory management approaches.",
+        "id": "5C_HPTJg5ek:0",
+        "options": [
+          "Ownership and borrowing system.",
+          "A virtual machine that manages memory automatically.",
+          "Software that automatically cleans up unused memory.",
+          "Manual memory allocation with `malloc` and `free`."
+        ],
+        "part": 0,
+        "question": "What is the primary approach Rust uses to ensure memory safety, instead of relying on a garbage collector?",
+        "quote": "Rust takes a different approach... it achieves memory safety with a concept known as ownership and borrowing."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "Rust defaults to immutability to enhance safety, forcing developers to explicitly declare mutable variables when needed.",
+        "id": "5C_HPTJg5ek:1",
+        "options": [
+          "Mutability is enabled by default in all languages.",
+          "Variables are immutable by default, requiring `mut` for modification.",
+          "Languages determine mutability at runtime.",
+          "Variables are automatically mutable when declared."
+        ],
+        "part": 0,
+        "question": "How does Rust handle variable mutability?",
+        "quote": "By default every variable in Rust is immutable."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "A crate is a fundamental unit of Rust organization, serving as a package or module that can be reused.",
+        "id": "5C_HPTJg5ek:2",
+        "options": [
+          "A type of memory allocated to a program.",
+          "A function used for debugging code.",
+          "A tool for compiling Rust code.",
+          "A package/module containing code."
+        ],
+        "part": 0,
+        "question": "What is a 'crate' in Rust, and what is its purpose?",
+        "quote": "each individual package is a crate"
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {
+        "quote-not-found": 1
+      },
+      "errors": [],
+      "generated": 4,
+      "ms": {
+        "questions": 14504,
+        "topics": 1657,
+        "total": 16161
+      },
+      "promptTokens": [
+        721
+      ],
+      "target": 3
+    },
+    "summary": "This video introduces Rust's memory safety through ownership & borrowing, immutable defaults, and the concept of crates.",
+    "topics": [
+      "Rust Basics",
+      "Memory Safety"
+    ]
+  },
+  "startedAt": "2026-12-22T01:56:09.460Z",
+  "totalMs": 27368,
+  "transcript": {
+    "chars": 2785,
+    "estTokens": 697,
+    "kind": "asr",
+    "lang": "en",
+    "ms": 335,
+    "segments": 37,
+    "source": "capture",
+    "status": "ok",
+    "text": "rust a memory safe compiled programming language that delivers highlevel Simplicity with low-level performance it's a popular choice for Building Systems where performance is absolutely critical like game engines databases or operating systems and is an excellent choice when targeting web assembly it started as a side project of gr on in 2007 who named it after the rust fungus it was sponsored by "
+  },
+  "videoId": "5C_HPTJg5ek",
+  "url": "https://www.youtube.com/watch?v=5C_HPTJg5ek"
+}
