@@ -10,6 +10,7 @@ import { generateQuiz } from '../src/lib/quiz';
 import { SYSTEM_PROMPT } from '../src/lib/schema';
 import { estimateTokens, fullText } from '../src/lib/transcript';
 import { getTranscript, installCapture } from '../src/lib/youtube';
+import { runExtras, type Extras } from './extras';
 
 export interface EvalRecord {
   videoId: string;
@@ -21,13 +22,15 @@ export interface EvalRecord {
     | { status: 'none' | 'error'; reason: string; ms: number };
   meta?: { title: string; channel: string; lengthSeconds: number };
   quiz?: Awaited<ReturnType<typeof generateQuiz>>;
+  /** v2 checks: fresh questions per level, grader accuracy, Feynman coverage. */
+  extras?: Extras;
   error?: string;
   totalMs: number;
 }
 
 const state: { phase: string; progress: string; result?: EvalRecord } = { phase: 'idle', progress: '' };
 
-async function run(): Promise<EvalRecord> {
+async function run(opts: { extras?: boolean }): Promise<EvalRecord> {
   const t0 = Date.now();
   const rec: EvalRecord = {
     videoId: new URL(location.href).searchParams.get('v') ?? '',
@@ -66,6 +69,10 @@ async function run(): Promise<EvalRecord> {
       { videoId: rec.videoId, title: tr.meta.title, channel: tr.meta.channel, lengthSeconds: tr.meta.lengthSeconds, text },
       { onProgress: (d, t, label) => (state.progress = `${d}/${t} ${label}`) },
     );
+    if (opts.extras !== false && rec.quiz.questions.length) {
+      state.phase = 'extras';
+      rec.extras = await runExtras(model, { videoId: rec.videoId, title: tr.meta.title, questions: rec.quiz.questions }, text, (s) => (state.progress = s));
+    }
   } finally {
     model.destroy();
   }
@@ -74,12 +81,12 @@ async function run(): Promise<EvalRecord> {
 
 const api = {
   state,
-  start() {
+  start(opts: { extras?: boolean } = {}) {
     if (state.phase !== 'idle' && state.phase !== 'done') return 'already running';
     state.phase = 'starting';
     state.result = undefined;
     const t0 = Date.now();
-    run()
+    run(opts)
       .then((r) => (state.result = r))
       .catch((e) => {
         state.result = {

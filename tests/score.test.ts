@@ -28,3 +28,29 @@ describe('eval scoring', () => {
     expect(scores[2]!.errors).toEqual(['no captions']);
   });
 });
+
+describe('extras scoring', () => {
+  it('scores fresh questions, grader and Feynman', async () => {
+    const { scoreExtras, scoreRubric } = await import('../eval/score');
+    const s = scoreExtras(
+      {
+        fresh: [
+          { ideaId: 'a', box: 0, ms: 1, item: { kind: 'choice', format: 'mcq', ideaId: 'a', question: 'What does spacing improve?', options: [], answerIndex: 0, explanation: '', quote: '', fresh: true } },
+          { ideaId: 'a', box: 2, ms: 1, item: { kind: 'open', format: 'short', ideaId: 'a', question: 'What does the video say spacing does?', reference: 'x', quote: '' } },
+          { ideaId: 'a', box: 3, ms: 1, item: { kind: 'choice', format: 'mcq', ideaId: 'a', question: 'orig question here', options: [], answerIndex: 0, explanation: '', quote: '', fresh: false } },
+        ],
+        grader: [
+          { ideaId: 'a', question: '', reference: '', kind: 'correct', answer: '', verdict: 'correct', feedback: '', ms: 1 },
+          { ideaId: 'a', question: '', reference: '', kind: 'partly', answer: '', verdict: 'incorrect', feedback: '', ms: 1 },
+          { ideaId: 'a', question: '', reference: '', kind: 'wrong', answer: '', verdict: 'correct', feedback: '', ms: 1 },
+          { ideaId: 'a', question: '', reference: '', kind: 'correct', answer: '', verdict: 'partly', feedback: '', ms: 1 },
+        ],
+        feynman: { explanation: '', expected: [0, 2], covered: [0, 1], partly: [2], mistakes: [], followUp: '', ms: 1 },
+        errors: [],
+      },
+      [{ id: 'a', question: 'orig question here' }],
+    );
+    expect(s).toMatchObject({ fresh: 3, freshOk: 2, freshMentionsSource: 1, freshRepeats: 0, graded: 4, graderAgree: 2, graderFalsePass: 1, graderFalseFail: 1, feynmanHits: 2, feynmanExpected: 2, feynmanFalseCovers: 1 });
+    expect(scoreRubric({ x: { idea: 1, key: 1, distractors: 0, standalone: 1 }, y: { idea: 1, key: 1, distractors: 1, standalone: 1 } })).toMatchObject({ questions: 2, distractors: 0.5, allFour: 0.5 });
+  });
+});

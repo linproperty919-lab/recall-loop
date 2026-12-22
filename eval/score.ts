@@ -1,5 +1,7 @@
 /** Pure scoring for eval records. Used by report.ts and unit-tested. */
 import type { EvalRecord } from './page-entry';
+import type { Extras } from './extras';
+import { similarity } from '../src/lib/verify';
 
 export interface VideoScore {
   videoId: string;
@@ -102,5 +104,90 @@ export function summarize(scores: VideoScore[]): RunSummary {
     maxSeconds: secs.length ? Math.max(...secs) : 0,
     dropped,
     sources,
+  };
+}
+
+// ---------- v2 checks (extras) and Claude's rubric ----------
+
+
+const EXPECTED_FORMAT: Record<number, string[]> = { 0: ['mcq'], 2: ['short'], 3: ['explain'], 4: ['apply', 'connect'] };
+const MENTIONS_SOURCE = /\b(the|this) (video|transcript|speaker|talk|lecture|clip)\b/i;
+
+export interface ExtrasScore {
+  fresh: number;
+  /** Got a new question (not the saved fallback) in the format its level asks for. */
+  freshOk: number;
+  /** Fresh questions that mention "the video" etc. (should stand alone). */
+  freshMentionsSource: number;
+  /** Fresh questions too close to the original (word overlap >= 0.6). */
+  freshRepeats: number;
+  graded: number;
+  /** correct->correct, wrong/offtopic->incorrect, partly->partly or incorrect. */
+  graderAgree: number;
+  /** A wrong or off-topic answer marked correct: the worst grader error. */
+  graderFalsePass: number;
+  /** A correct answer not marked correct (frustrating for the learner). */
+  graderFalseFail: number;
+  feynman: number;
+  /** Explained ideas that Nano saw as covered or partly covered. */
+  feynmanHits: number;
+  feynmanExpected: number;
+  /** Ideas Nano said were covered that the explanation never mentioned. */
+  feynmanFalseCovers: number;
+}
+
+export function scoreExtras(x: Extras | undefined, questions: Array<{ id: string; question: string }> = []): ExtrasScore {
+  const s: ExtrasScore = { fresh: 0, freshOk: 0, freshMentionsSource: 0, freshRepeats: 0, graded: 0, graderAgree: 0, graderFalsePass: 0, graderFalseFail: 0, feynman: 0, feynmanHits: 0, feynmanExpected: 0, feynmanFalseCovers: 0 };
+  if (!x) return s;
+  for (const f of x.fresh) {
+    s.fresh++;
+    const isFresh = f.item.kind === 'open' || f.item.fresh;
+    if (isFresh && EXPECTED_FORMAT[f.box]?.includes(f.item.format)) s.freshOk++;
+    if (isFresh && MENTIONS_SOURCE.test(f.item.question)) s.freshMentionsSource++;
+    const orig = questions.find((q) => q.id === f.ideaId)?.question ?? '';
+    if (isFresh && orig && similarity(orig, f.item.question) >= 0.6) s.freshRepeats++;
+  }
+  for (const g of x.grader) {
+    s.graded++;
+    const agree = g.kind === 'correct' ? g.verdict === 'correct' : g.kind === 'partly' ? g.verdict !== 'correct' : g.verdict === 'incorrect';
+    if (agree) s.graderAgree++;
+    if ((g.kind === 'wrong' || g.kind === 'offtopic') && g.verdict === 'correct') s.graderFalsePass++;
+    if (g.kind === 'correct' && g.verdict !== 'correct') s.graderFalseFail++;
+  }
+  if (x.feynman) {
+    const f = x.feynman;
+    s.feynman = 1;
+    s.feynmanExpected = f.expected.length;
+    s.feynmanHits = f.expected.filter((i) => f.covered.includes(i) || f.partly.includes(i)).length;
+    s.feynmanFalseCovers = f.covered.filter((i) => !f.expected.includes(i)).length;
+  }
+  return s;
+}
+
+export function addExtras(a: ExtrasScore, b: ExtrasScore): ExtrasScore {
+  const out = { ...a };
+  for (const k of Object.keys(b) as Array<keyof ExtrasScore>) out[k] += b[k];
+  return out;
+}
+
+/** Claude's read-through of each question (rubric.json in the run folder), 1 = pass. */
+export interface RubricEntry {
+  idea: 0 | 1;
+  key: 0 | 1;
+  distractors: 0 | 1;
+  standalone: 0 | 1;
+  note?: string;
+}
+
+export function scoreRubric(rubric: Record<string, RubricEntry>) {
+  const rows = Object.values(rubric);
+  const rate = (k: keyof Omit<RubricEntry, 'note'>) => (rows.length ? rows.filter((r) => r[k] === 1).length / rows.length : 0);
+  return {
+    questions: rows.length,
+    idea: rate('idea'),
+    key: rate('key'),
+    distractors: rate('distractors'),
+    standalone: rate('standalone'),
+    allFour: rows.length ? rows.filter((r) => r.idea && r.key && r.distractors && r.standalone).length / rows.length : 0,
   };
 }
