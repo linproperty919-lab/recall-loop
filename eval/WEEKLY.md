@@ -10,12 +10,17 @@ in Chrome in his everyday Chrome (it has Gemini Nano). The Mac must be awake wit
 2. Run folder: `eval/results/<YYYY-MM-DD>-weekly`.
 3. For each video in `videos.json` (open a new tab, reuse it for all videos):
    - navigate to `https://www.youtube.com/watch?v=<id>`
-   - with `javascript_tool`: fetch the bundle, `trustedTypes.createPolicy('rl', {createScript: s => s})`,
-     `(0, eval)(policy.createScript(src))`, then `__recallLoop.start()`
+   - with `javascript_tool`: fetch the bundle, `trustedTypes.createPolicy('rl' + Date.now(), {createScript: s => s})`,
+     `(0, eval)(policy.createScript(src))`, then `__recallLoop.start()` for every third video
+     (fresh / grader / Feynman checks) and `__recallLoop.start({ extras: false })` for the rest
+     (keeps the run to about an hour)
    - poll `__recallLoop.state.phase` every call (each call under 40 s) until `done`
-   - read `state.result` back in pieces as objects, not strings (the tool cuts strings at 1000
-     chars). Leave out `url`; rename keys containing "token" (estTokens -> estTok,
-     promptTokens -> promptTok) because the tool hides them. Drop `transcript.text`.
+   - read `state.result` back as an object, not a string (the tool cuts strings at 1000 chars
+     and objects deeper than 5 levels). Pack it in the page first, as `eval/save.py` expects:
+     leave out `url` and `transcript.text`; rename estTokens -> estTok and promptTokens ->
+     promptTok (the tool hides keys containing "token"); flatten `extras.fresh[i]` to
+     `{box, ms, ...item}` without `quote`; drop grader `feedback`, and `question`/`reference`
+     after the first answer per idea; drop `extras.feynman.explanation`.
    - save with `python3 eval/save.py eval/results/<run> < record.json`
    - if a video takes more than 4 minutes, record it as an error and move on.
 4. `npx tsx eval/report.ts eval/results/<run>`.
