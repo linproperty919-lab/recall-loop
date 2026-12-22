@@ -1,0 +1,334 @@
+{
+  "availability": "available",
+  "videoId": "5C_HPTJg5ek",
+  "startedAt": "2026-12-22T02:51:11.095Z",
+  "totalMs": 72754,
+  "meta": {
+    "channel": "Fireship",
+    "lengthSeconds": 149,
+    "title": "Rust in 100 Seconds"
+  },
+  "transcript": {
+    "chars": 2785,
+    "estTokens": 697,
+    "kind": "asr",
+    "lang": "en",
+    "ms": 353,
+    "segments": 37,
+    "source": "capture",
+    "status": "ok"
+  },
+  "quiz": {
+    "summary": "This video explains how Rust achieves memory safety through ownership, borrowing, and automatic memory management.",
+    "topics": [
+      "Programming",
+      "Systems programming"
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "generated": 4,
+      "ms": {
+        "questions": 21492,
+        "topics": 1515,
+        "total": 23007
+      },
+      "promptTokens": [
+        810
+      ],
+      "repairedQuotes": 2,
+      "target": 3
+    },
+    "questions": [
+      {
+        "answerIndex": 0,
+        "explanation": "The quote explicitly states that Rust uses ownership and borrowing instead of a garbage collector for memory safety.",
+        "id": "5C_HPTJg5ek:0",
+        "idea": "Rust achieves memory safety through ownership and borrowing, not garbage collection.",
+        "options": [
+          "Rust utilizes ownership and borrowing mechanisms.",
+          "Rust avoids memory errors using compiler-based checks.",
+          "Rust employs external tools to manage memory automatically.",
+          "Rust achieves memory safety through automatic memory reclamation."
+        ],
+        "part": 0,
+        "question": "How does Rust ensure memory safety without relying on a garbage collector?",
+        "quote": "Rust takes a different approach; it has no garbage collector but achieves memory safety with a concept known as ownership and borrowing."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The default immutability reduces the chance of unintended modifications, leading to safer code.",
+        "id": "5C_HPTJg5ek:1",
+        "idea": "Variables in Rust are immutable by default, improving code safety.",
+        "options": [
+          "Variables are immutable by default, increasing safety.",
+          "Variables are assigned mutable access automatically.",
+          "Variables start as mutable to facilitate easier updates.",
+          "Variables are mutable by default, which allows flexibility."
+        ],
+        "part": 0,
+        "question": "What is the default state of variables in Rust and why is this beneficial?",
+        "quote": "By default, every variable in Rust is immutable."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The quote clearly states that memory is automatically dropped when a variable goes out of scope, demonstrating automated memory management.",
+        "id": "5C_HPTJg5ek:2",
+        "idea": "Rust automatically manages memory by dropping variables when they're no longer in use.",
+        "options": [
+          "Memory is automatically dropped when a variable is out of scope.",
+          "Memory is explicitly deallocated using a specific command.",
+          "Allocation and deallocation are handled during runtime.",
+          "Memory is managed by a separate process outside the program."
+        ],
+        "part": 0,
+        "question": "How does Rust handle memory allocation and deallocation for variables?",
+        "quote": "when that variable goes out of scope the memory allocated to it is dropped automatically"
+      }
+    ]
+  },
+  "extras": {
+    "errors": [],
+    "feynman": {
+      "expected": [
+        0,
+        2
+      ],
+      "covered": [
+        0,
+        2
+      ],
+      "partly": [
+        1
+      ],
+      "mistakes": [],
+      "ms": 3037,
+      "followUp": "Could you explain what you mean by 'dropping variables'? How does that relate to how Rust manages memory?",
+      "explanation": ""
+    },
+    "fresh": [
+      {
+        "ideaId": "5C_HPTJg5ek:0",
+        "box": 0,
+        "ms": 3913,
+        "item": {
+          "ideaId": "5C_HPTJg5ek:0",
+          "kind": "choice",
+          "format": "mcq",
+          "fresh": true,
+          "answerIndex": 2,
+          "question": "What is the primary mechanism Rust uses to guarantee memory safety?",
+          "options": [
+            "Dynamic memory allocation with a heap.",
+            "Manual memory management using 'malloc' and 'free'.",
+            "Ownership and borrowing.",
+            "Referential counting to track object usage."
+          ],
+          "explanation": "Rust achieves memory safety through ownership and borrowing, a system that manages memory without a garbage collector.",
+          "quote": "Rust takes a different approach; it has no garbage collector but achieves memory safety with a concept known as ownership and borrowing."
+        }
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:0",
+        "box": 2,
+        "ms": 1699,
+        "item": {
+          "ideaId": "5C_HPTJg5ek:0",
+          "kind": "open",
+          "format": "short",
+          "question": "What is fundamental to Rust's memory management system?",
+          "reference": "Ownership governs every variable in a Rust program.",
+          "quote": "Rust takes a different approach; it has no garbage collector but achieves memory safety with a concept known as ownership and borrowing."
+        }
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:0",
+        "box": 3,
+        "ms": 2452,
+        "item": {
+          "ideaId": "5C_HPTJg5ek:0",
+          "kind": "open",
+          "format": "explain",
+          "question": "Why is ownership in Rust important for maintaining memory safety?",
+          "reference": "Ownership ensures that every value has a single owner, and when that owner goes out of scope, the memory is automatically freed, preventing dangling pointers and other memory-related errors.",
+          "quote": "Rust takes a different approach; it has no garbage collector but achieves memory safety with a concept known as ownership and borrowing."
+        }
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:0",
+        "box": 4,
+        "ms": 4820,
+        "item": {
+          "ideaId": "5C_HPTJg5ek:0",
+          "kind": "choice",
+          "format": "apply",
+          "fresh": true,
+          "answerIndex": 0,
+          "question": "Imagine you're building a program to manage a library's book inventory. You need to share a book's title between different functions within your program. How does Rust's ownership system help ensure data integrity in this scenario?",
+          "options": [
+            "Ownership prevents data races and ensures consistent access.",
+            "References enable modifications to shared data easily.",
+            "Garbage collection handles memory management automatically.",
+            "Borrowing allows multiple functions to access data safely."
+          ],
+          "explanation": "Ownership ensures one variable is responsible for each piece of data, preventing accidental modification by multiple parts of the program simultaneously.",
+          "quote": "Rust takes a different approach; it has no garbage collector but achieves memory safety with a concept known as ownership and borrowing."
+        }
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:1",
+        "box": 0,
+        "ms": 3256,
+        "item": {
+          "ideaId": "5C_HPTJg5ek:1",
+          "kind": "choice",
+          "format": "mcq",
+          "fresh": true,
+          "answerIndex": 0,
+          "question": "In Rust, what is the default behavior regarding variable modification?",
+          "options": [
+            "Variables are immutable by default.",
+            "Rust variables can only be immutable.",
+            "Variables can be mutable by default.",
+            "Rust variables are automatically mutable."
+          ],
+          "explanation": "Rust's default immutability promotes code safety by preventing accidental modification of values.",
+          "quote": "By default, every variable in Rust is immutable."
+        }
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:1",
+        "box": 2,
+        "ms": 1830,
+        "item": {
+          "ideaId": "5C_HPTJg5ek:1",
+          "kind": "open",
+          "format": "short",
+          "question": "If a variable is immutable, can its value be changed later?",
+          "reference": "No, immutable variables cannot be reassigned after initialization.",
+          "quote": "By default, every variable in Rust is immutable."
+        }
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:1",
+        "box": 3,
+        "ms": 2397,
+        "item": {
+          "ideaId": "5C_HPTJg5ek:1",
+          "kind": "open",
+          "format": "explain",
+          "question": "Why does Rust's default immutability contribute to improved code safety?",
+          "reference": "Because it prevents accidental modification of data, reducing a significant source of bugs. This allows values to be safely used in stack memory, which has minimal performance overhead.",
+          "quote": "By default, every variable in Rust is immutable."
+        }
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:1",
+        "box": 4,
+        "ms": 3749,
+        "item": {
+          "ideaId": "5C_HPTJg5ek:1",
+          "kind": "choice",
+          "format": "apply",
+          "fresh": true,
+          "answerIndex": 0,
+          "question": "You're writing a function to calculate the area of a rectangle. The rectangle's width should never change once initialized. Which approach ensures your code's safety?",
+          "options": [
+            "Immutable variables",
+            "Mutable variables are always safer.",
+            "References prevent all errors.",
+            "Using a garbage collector is best."
+          ],
+          "explanation": "Immutable variables prevent accidental changes, contributing to code safety by ensuring a value remains constant.",
+          "quote": "By default, every variable in Rust is immutable."
+        }
+      }
+    ],
+    "grader": [
+      {
+        "ideaId": "5C_HPTJg5ek:0",
+        "kind": "correct",
+        "verdict": "correct",
+        "ms": 1834,
+        "question": "What is fundamental to Rust's memory management system?",
+        "reference": "Ownership governs every variable in a Rust program.",
+        "answer": "ownership governs every variable in a rust program",
+        "feedback": "You're right that ownership is fundamental to Rust's memory management!"
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:0",
+        "kind": "partly",
+        "verdict": "correct",
+        "ms": 1210,
+        "answer": "Ownership governs every variable",
+        "feedback": "That's right! Ownership is indeed a fundamental concept in Rust's memory management.",
+        "question": "What is fundamental to Rust's memory management system?",
+        "reference": "Ownership governs every variable in a Rust program."
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:0",
+        "kind": "wrong",
+        "verdict": "partly",
+        "ms": 1942,
+        "answer": "Rust avoids memory errors using compiler-based checks.",
+        "feedback": "You're right that Rust uses compiler checks for memory safety... However, the fundamental part is that it uses ownership and borrowing.",
+        "question": "What is fundamental to Rust's memory management system?",
+        "reference": "Ownership governs every variable in a Rust program."
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:0",
+        "kind": "offtopic",
+        "verdict": "partly",
+        "ms": 2081,
+        "answer": "Rust automatically manages memory by dropping variables when they're no longer in use.",
+        "feedback": "You're right that Rust manages memory automatically, but the key is how it does it.",
+        "question": "What is fundamental to Rust's memory management system?",
+        "reference": "Ownership governs every variable in a Rust program."
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:1",
+        "kind": "correct",
+        "verdict": "correct",
+        "ms": 1394,
+        "question": "If a variable is immutable, can its value be changed later?",
+        "reference": "No, immutable variables cannot be reassigned after initialization.",
+        "answer": "no, immutable variables cannot be reassigned after initialization",
+        "feedback": "That's right!"
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:1",
+        "kind": "partly",
+        "verdict": "correct",
+        "ms": 1634,
+        "answer": "No, immutable variables cannot",
+        "feedback": "You're absolutely right!",
+        "question": "If a variable is immutable, can its value be changed later?",
+        "reference": "No, immutable variables cannot be reassigned after initialization."
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:1",
+        "kind": "wrong",
+        "verdict": "incorrect",
+        "ms": 1774,
+        "answer": "Variables are assigned mutable access automatically.",
+        "feedback": "Your answer describes mutable access, which is the opposite.",
+        "question": "If a variable is immutable, can its value be changed later?",
+        "reference": "No, immutable variables cannot be reassigned after initialization."
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:1",
+        "kind": "offtopic",
+        "verdict": "incorrect",
+        "ms": 1979,
+        "answer": "Rust automatically manages memory by dropping variables when they're no longer in use.",
+        "feedback": "The question was about immutable variables specifically.",
+        "question": "If a variable is immutable, can its value be changed later?",
+        "reference": "No, immutable variables cannot be reassigned after initialization."
+      }
+    ]
+  },
+  "url": "https://www.youtube.com/watch?v=5C_HPTJg5ek"
+}

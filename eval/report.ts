@@ -28,7 +28,7 @@ function extrasLines(e: ExtrasScore): string[] {
   const r = (a: number, b: number) => (b ? `${a}/${b} (${pct(a / b)})` : 'n/a');
   return [
     `- Fresh review questions: right format ${r(e.freshOk, e.fresh)}; mention "the video" ${e.freshMentionsSource}; too close to the original ${e.freshRepeats}.`,
-    `- Grader: agrees ${r(e.graderAgree, e.graded)}; passed a wrong answer ${e.graderFalsePass}; failed a right answer ${e.graderFalseFail}.`,
+    `- Grader: agrees ${r(e.graderAgree, e.graded)}; passed a wrong answer ${e.graderFalsePass}; failed a right answer ${e.graderFalseFail}; cut-off answers marked fully right ${r(e.partialPassed, e.partial)}.`,
     `- Feynman: explained ideas seen ${r(e.feynmanHits, e.feynmanExpected)}; ideas wrongly marked covered ${e.feynmanFalseCovers} (in ${e.feynman} videos).`,
   ];
 }

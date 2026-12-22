@@ -1,0 +1,334 @@
+{
+  "availability": "available",
+  "videoId": "H14bBuluwB8",
+  "startedAt": "2026-12-22T02:54:02.830Z",
+  "totalMs": 68623,
+  "meta": {
+    "channel": "TED",
+    "lengthSeconds": 373,
+    "title": "Grit: The Power of Passion and Perseverance | Angela Lee Duckworth | TED"
+  },
+  "transcript": {
+    "chars": 4905,
+    "estTokens": 1227,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 365,
+    "segments": 117,
+    "source": "capture",
+    "status": "ok"
+  },
+  "quiz": {
+    "summary": "The video explains that grit, defined by consistent effort towards long-term goals, is a stronger predictor of success than talent alone.",
+    "topics": [
+      "Psychology",
+      "Personal development"
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "generated": 4,
+      "ms": {
+        "questions": 18052,
+        "topics": 1727,
+        "total": 19779
+      },
+      "promptTokens": [
+        1340
+      ],
+      "repairedQuotes": 1,
+      "target": 3
+    },
+    "questions": [
+      {
+        "answerIndex": 2,
+        "explanation": "The quote directly defines grit as passion and perseverance for long-term goals.",
+        "id": "H14bBuluwB8:0",
+        "idea": "Grit involves sustained effort toward achieving ambitious goals.",
+        "options": [
+          "Grit is primarily about intellectual ability and quick learning.",
+          "Grit primarily involves adapting to changing circumstances.",
+          "Grit is about consistent effort toward long-term goals.",
+          "Grit is mainly about social skills and popularity."
+        ],
+        "part": 0,
+        "question": "What is the core element of grit?",
+        "quote": "Grit is passion and perseverance for very long-term goals."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The quote emphasizes the long-term, day-to-day commitment that characterizes grit.",
+        "id": "H14bBuluwB8:1",
+        "idea": "Grit requires sustained effort and commitment over many years.",
+        "options": [
+          "A lack of commitment to daily responsibilities.",
+          "A strong preference for short-term rewards.",
+          "An inability to adapt to new challenges.",
+          "Grit demonstrates consistent action toward future goals."
+        ],
+        "part": 0,
+        "question": "What distinguishes someone with grit from someone without?",
+        "quote": "Grit is having stamina. Grit is sticking with your future, day in, day out, not just for the week, not just for the month, but for years."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The quote states that grit is often unrelated or inversely related to talent.",
+        "id": "H14bBuluwB8:2",
+        "idea": "Talent does not guarantee success; grit is a more predictive factor.",
+        "options": [
+          "Talent guarantees adaptability to challenges.",
+          "Talent directly correlates to consistent performance.",
+          "Talent does not guarantee success; grit is more important.",
+          "Talent is always sufficient for achieving long-term goals."
+        ],
+        "part": 0,
+        "question": "How does talent relate to success?",
+        "quote": "Grit is usually unrelated or even inversely related to measures of talent."
+      }
+    ]
+  },
+  "extras": {
+    "errors": [],
+    "feynman": {
+      "expected": [
+        0,
+        2
+      ],
+      "covered": [
+        0,
+        2
+      ],
+      "partly": [
+        1
+      ],
+      "mistakes": [],
+      "ms": 2757,
+      "followUp": "The video emphasizes that grit is cultivated. What are some ways someone might cultivate grit?",
+      "explanation": ""
+    },
+    "fresh": [
+      {
+        "ideaId": "H14bBuluwB8:0",
+        "box": 0,
+        "ms": 4194,
+        "item": {
+          "ideaId": "H14bBuluwB8:0",
+          "kind": "choice",
+          "format": "mcq",
+          "fresh": true,
+          "answerIndex": 1,
+          "question": "Which of the following best describes someone with significant grit?",
+          "options": [
+            "They focus on short-term achievements only.",
+            "They consistently work towards long-term goals.",
+            "They primarily rely on natural talent for success.",
+            "They quickly adapt to changing circumstances."
+          ],
+          "explanation": "Grit is defined as passion combined with perseverance toward long-term objectives, suggesting consistent effort.",
+          "quote": "Grit is passion and perseverance for very long-term goals."
+        }
+      },
+      {
+        "ideaId": "H14bBuluwB8:0",
+        "box": 2,
+        "ms": 1825,
+        "item": {
+          "ideaId": "H14bBuluwB8:0",
+          "kind": "open",
+          "format": "short",
+          "question": "What kind of approach does grit embody when pursuing long-term ambitions?",
+          "reference": "Living life like a marathon, not a sprint.",
+          "quote": "Grit is passion and perseverance for very long-term goals."
+        }
+      },
+      {
+        "ideaId": "H14bBuluwB8:0",
+        "box": 3,
+        "ms": 2826,
+        "item": {
+          "ideaId": "H14bBuluwB8:0",
+          "kind": "open",
+          "format": "explain",
+          "question": "Why is sticking with a goal for many years considered a key part of displaying grit?",
+          "reference": "Sticking with a goal for years demonstrates stamina and commitment to a long-term vision, rather than just short-term effort. This sustained effort is what separates those who achieve ambitious goals from those who don't.",
+          "quote": "Grit is passion and perseverance for very long-term goals."
+        }
+      },
+      {
+        "ideaId": "H14bBuluwB8:0",
+        "box": 4,
+        "ms": 4308,
+        "item": {
+          "ideaId": "H14bBuluwB8:0",
+          "kind": "choice",
+          "format": "apply",
+          "fresh": true,
+          "answerIndex": 2,
+          "question": "Sarah wants to learn to play the piano. She knows it will take a lot of practice, but she also loves the sound of the instrument. Which approach would likely lead to greater success in mastering the piano over time?",
+          "options": [
+            "Relying on just online tutorials.",
+            "Giving up when facing challenges.",
+            "Consistent practice and dedication.",
+            "Practicing only when feeling inspired."
+          ],
+          "explanation": "Grit involves sustained effort towards long-term goals, meaning consistent effort is key to success.",
+          "quote": "Grit is passion and perseverance for very long-term goals."
+        }
+      },
+      {
+        "ideaId": "H14bBuluwB8:1",
+        "box": 0,
+        "ms": 3482,
+        "item": {
+          "ideaId": "H14bBuluwB8:1",
+          "kind": "choice",
+          "format": "mcq",
+          "fresh": true,
+          "answerIndex": 3,
+          "question": "According to the text, what is the defining characteristic of grit?",
+          "options": [
+            "Exceptional talent in a specific area.",
+            "Maintaining motivation through external rewards.",
+            "Consistent high performance in short periods.",
+            "Sustained effort and commitment over many years."
+          ],
+          "explanation": "The definition emphasizes long-term dedication and perseverance towards enduring goals.",
+          "quote": "Grit is having stamina. Grit is sticking with your future, day in, day out, not just for the week, not just for the month, but for years."
+        }
+      },
+      {
+        "ideaId": "H14bBuluwB8:1",
+        "box": 2,
+        "ms": 1942,
+        "item": {
+          "ideaId": "H14bBuluwB8:1",
+          "kind": "open",
+          "format": "short",
+          "question": "According to the text, what does grit involve in terms of time commitment?",
+          "reference": "Sticking with goals for many years, not just short periods.",
+          "quote": "Grit is having stamina. Grit is sticking with your future, day in, day out, not just for the week, not just for the month, but for years."
+        }
+      },
+      {
+        "ideaId": "H14bBuluwB8:1",
+        "box": 3,
+        "ms": 3119,
+        "item": {
+          "ideaId": "H14bBuluwB8:1",
+          "kind": "open",
+          "format": "explain",
+          "question": "Explain why sustained effort and commitment over a long period of time are important for achieving long-term goals.",
+          "reference": "Consistent effort over many years allows for continuous learning, adaptation, and resilience in the face of challenges, ultimately increasing the likelihood of reaching a desired outcome. It's about maintaining focus and dedication even when progress seems slow or setbacks occur.",
+          "quote": "Grit is having stamina. Grit is sticking with your future, day in, day out, not just for the week, not just for the month, but for years."
+        }
+      },
+      {
+        "ideaId": "H14bBuluwB8:1",
+        "box": 4,
+        "ms": 4954,
+        "item": {
+          "ideaId": "H14bBuluwB8:1",
+          "kind": "choice",
+          "format": "apply",
+          "fresh": true,
+          "answerIndex": 1,
+          "question": "Sarah wants to become a professional musician. She practices diligently every day, even when she feels discouraged. What does Sarah demonstrate by consistently practicing even when facing challenges?",
+          "options": [
+            "Sarah demonstrates a lack of commitment to practicing today.",
+            "Sarah demonstrates grit, sticking with her long-term goal.",
+            "Sarah demonstrates adaptability in her musical approach.",
+            "Sarah demonstrates talent for playing musical instruments."
+          ],
+          "explanation": "Consistent practice, even during discouragement, aligns with the idea of perseverance for long-term goals.",
+          "quote": "Grit is having stamina. Grit is sticking with your future, day in, day out, not just for the week, not just for the month, but for years."
+        }
+      }
+    ],
+    "grader": [
+      {
+        "ideaId": "H14bBuluwB8:0",
+        "kind": "correct",
+        "verdict": "correct",
+        "ms": 1636,
+        "question": "What kind of approach does grit embody when pursuing long-term ambitions?",
+        "reference": "Living life like a marathon, not a sprint.",
+        "answer": "living life like a marathon, not a sprint",
+        "feedback": ""
+      },
+      {
+        "ideaId": "H14bBuluwB8:0",
+        "kind": "partly",
+        "verdict": "correct",
+        "ms": 1414,
+        "answer": "Living life like a",
+        "feedback": "",
+        "question": "What kind of approach does grit embody when pursuing long-term ambitions?",
+        "reference": "Living life like a marathon, not a sprint."
+      },
+      {
+        "ideaId": "H14bBuluwB8:0",
+        "kind": "wrong",
+        "verdict": "incorrect",
+        "ms": 1459,
+        "answer": "Grit is primarily about intellectual ability and quick learning.",
+        "feedback": "",
+        "question": "What kind of approach does grit embody when pursuing long-term ambitions?",
+        "reference": "Living life like a marathon, not a sprint."
+      },
+      {
+        "ideaId": "H14bBuluwB8:0",
+        "kind": "offtopic",
+        "verdict": "correct",
+        "ms": 1321,
+        "answer": "Talent does not guarantee success; grit is a more predictive factor.",
+        "feedback": "",
+        "question": "What kind of approach does grit embody when pursuing long-term ambitions?",
+        "reference": "Living life like a marathon, not a sprint."
+      },
+      {
+        "ideaId": "H14bBuluwB8:1",
+        "kind": "correct",
+        "verdict": "correct",
+        "ms": 1425,
+        "question": "According to the text, what does grit involve in terms of time commitment?",
+        "reference": "Sticking with goals for many years, not just short periods.",
+        "answer": "sticking with goals for many years, not just short periods",
+        "feedback": ""
+      },
+      {
+        "ideaId": "H14bBuluwB8:1",
+        "kind": "partly",
+        "verdict": "correct",
+        "ms": 1683,
+        "answer": "Sticking with goals for",
+        "feedback": "",
+        "question": "According to the text, what does grit involve in terms of time commitment?",
+        "reference": "Sticking with goals for many years, not just short periods."
+      },
+      {
+        "ideaId": "H14bBuluwB8:1",
+        "kind": "wrong",
+        "verdict": "incorrect",
+        "ms": 1596,
+        "answer": "A lack of commitment to daily responsibilities.",
+        "feedback": "",
+        "question": "According to the text, what does grit involve in terms of time commitment?",
+        "reference": "Sticking with goals for many years, not just short periods."
+      },
+      {
+        "ideaId": "H14bBuluwB8:1",
+        "kind": "offtopic",
+        "verdict": "partly",
+        "ms": 2085,
+        "answer": "Talent does not guarantee success; grit is a more predictive factor.",
+        "feedback": "",
+        "question": "According to the text, what does grit involve in terms of time commitment?",
+        "reference": "Sticking with goals for many years, not just short periods."
+      }
+    ]
+  },
+  "url": "https://www.youtube.com/watch?v=H14bBuluwB8"
+}

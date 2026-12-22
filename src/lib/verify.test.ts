@@ -54,6 +54,9 @@ describe('tidyQuestion', () => {
     expect(tidyQuestion('What is the fundamental building block of linear algebra, according to the transcript?')).toBe('What is the fundamental building block of linear algebra?');
     expect(tidyQuestion("According to the speaker, what is the basis for a meaningful life?")).toBe('What is the basis for a meaningful life?');
     expect(tidyQuestion('How does Rust handle mutability?')).toBe('How does Rust handle mutability?');
+    expect(tidyQuestion('According to the text, what is the defining characteristic of grit?')).toBe('What is the defining characteristic of grit?');
+    expect(tidyQuestion('What does grit involve, as described in the passage?')).toBe('What does grit involve?');
+    expect(tidyQuestion('Based on the talk, why does sleep matter?')).toBe('Why does sleep matter?');
   });
 });
 

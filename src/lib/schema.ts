@@ -171,14 +171,17 @@ export const GRADE_SCHEMA = {
 } as const;
 
 export function gradePrompt(p: { idea: string; quote: string; question: string; reference: string; answer: string }): string {
-  return `You are grading a learner's typed answer. Be fair: accept different wording, synonyms and spelling mistakes if the meaning is right.
+  return `You are grading a learner's typed answer to one question. Judge only whether it answers THIS question.
 Key idea: ${p.idea}
 Source: "${p.quote}"
 Question: ${p.question}
 Model answer: ${p.reference}
 Learner's answer: ${p.answer}
 
-"verdict": "correct" if the meaning matches the model answer, "partly" if it is on the right track but missing something important, "incorrect" if it is wrong, off-topic or empty.
+"verdict":
+- "correct": the answer states the key point of the model answer. Different wording, synonyms and spelling mistakes are fine.
+- "partly": on the right track but vague, missing an important part, or cut off before the point is made.
+- "incorrect": wrong, contradicts the model answer, or talks about something else, even if that other thing is true.
 "feedback": one friendly sentence to the learner that says what was right or what was missing.`;
 }
 

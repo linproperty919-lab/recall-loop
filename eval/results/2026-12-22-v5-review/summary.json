@@ -1,0 +1,72 @@
+{
+  "summary": {
+    "videos": 2,
+    "transcriptOk": 2,
+    "transcriptNone": 0,
+    "transcriptError": 0,
+    "quizzed": 2,
+    "fullQuizzes": 2,
+    "totalKept": 6,
+    "totalGenerated": 8,
+    "keepRate": 0.75,
+    "longestIsAnswer": 0.3333333333333333,
+    "medianSeconds": 21.4,
+    "maxSeconds": 23,
+    "dropped": {},
+    "sources": {
+      "capture": 2
+    }
+  },
+  "extras": {
+    "fresh": 16,
+    "freshOk": 16,
+    "freshMentionsSource": 2,
+    "freshRepeats": 0,
+    "graded": 12,
+    "graderAgree": 8,
+    "partial": 4,
+    "partialPassed": 4,
+    "graderFalsePass": 1,
+    "graderFalseFail": 0,
+    "feynman": 2,
+    "feynmanHits": 4,
+    "feynmanExpected": 4,
+    "feynmanFalseCovers": 0
+  },
+  "videos": [
+    {
+      "videoId": "5C_HPTJg5ek",
+      "title": "Rust in 100 Seconds",
+      "minutes": 2,
+      "transcript": "ok",
+      "errors": [],
+      "source": "capture",
+      "estTokens": 697,
+      "chunks": 1,
+      "target": 3,
+      "kept": 3,
+      "generated": 4,
+      "keepRate": 0.75,
+      "dropped": {},
+      "longestIsAnswer": 0.3333333333333333,
+      "seconds": 23
+    },
+    {
+      "videoId": "H14bBuluwB8",
+      "title": "Grit: The Power of Passion and Perseverance | Angela Lee Duckworth | TED",
+      "minutes": 6,
+      "transcript": "ok",
+      "errors": [],
+      "source": "capture",
+      "estTokens": 1227,
+      "chunks": 1,
+      "target": 3,
+      "kept": 3,
+      "generated": 4,
+      "keepRate": 0.75,
+      "dropped": {},
+      "longestIsAnswer": 0.3333333333333333,
+      "seconds": 19.8
+    }
+  ]
+}

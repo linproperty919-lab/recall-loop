@@ -111,7 +111,7 @@ export function summarize(scores: VideoScore[]): RunSummary {
 
 
 const EXPECTED_FORMAT: Record<number, string[]> = { 0: ['mcq'], 2: ['short'], 3: ['explain'], 4: ['apply', 'connect'] };
-const MENTIONS_SOURCE = /\b(the|this) (video|transcript|speaker|talk|lecture|clip)\b/i;
+const MENTIONS_SOURCE = /\b(the|this) (video|transcript|speaker|talk|lecture|clip|text|passage)\b/i;
 
 export interface ExtrasScore {
   fresh: number;
@@ -121,9 +121,13 @@ export interface ExtrasScore {
   freshMentionsSource: number;
   /** Fresh questions too close to the original (word overlap >= 0.6). */
   freshRepeats: number;
+  /** Answers with a clear right verdict: correct, wrong and off-topic. */
   graded: number;
-  /** correct->correct, wrong/offtopic->incorrect, partly->partly or incorrect. */
+  /** correct->correct, wrong/offtopic->incorrect. */
   graderAgree: number;
+  /** Cut-off answers (first ~40% of the model answer) and how many were marked fully correct. */
+  partial: number;
+  partialPassed: number;
   /** A wrong or off-topic answer marked correct: the worst grader error. */
   graderFalsePass: number;
   /** A correct answer not marked correct (frustrating for the learner). */
@@ -137,7 +141,7 @@ export interface ExtrasScore {
 }
 
 export function scoreExtras(x: Extras | undefined, questions: Array<{ id: string; question: string }> = []): ExtrasScore {
-  const s: ExtrasScore = { fresh: 0, freshOk: 0, freshMentionsSource: 0, freshRepeats: 0, graded: 0, graderAgree: 0, graderFalsePass: 0, graderFalseFail: 0, feynman: 0, feynmanHits: 0, feynmanExpected: 0, feynmanFalseCovers: 0 };
+  const s: ExtrasScore = { fresh: 0, freshOk: 0, freshMentionsSource: 0, freshRepeats: 0, graded: 0, graderAgree: 0, partial: 0, partialPassed: 0, graderFalsePass: 0, graderFalseFail: 0, feynman: 0, feynmanHits: 0, feynmanExpected: 0, feynmanFalseCovers: 0 };
   if (!x) return s;
   for (const f of x.fresh) {
     s.fresh++;
@@ -148,9 +152,13 @@ export function scoreExtras(x: Extras | undefined, questions: Array<{ id: string
     if (isFresh && orig && similarity(orig, f.item.question) >= 0.6) s.freshRepeats++;
   }
   for (const g of x.grader) {
+    if (g.kind === 'partly') {
+      s.partial++;
+      if (g.verdict === 'correct') s.partialPassed++;
+      continue;
+    }
     s.graded++;
-    const agree = g.kind === 'correct' ? g.verdict === 'correct' : g.kind === 'partly' ? g.verdict !== 'correct' : g.verdict === 'incorrect';
-    if (agree) s.graderAgree++;
+    if (g.kind === 'correct' ? g.verdict === 'correct' : g.verdict === 'incorrect') s.graderAgree++;
     if ((g.kind === 'wrong' || g.kind === 'offtopic') && g.verdict === 'correct') s.graderFalsePass++;
     if (g.kind === 'correct' && g.verdict !== 'correct') s.graderFalseFail++;
   }

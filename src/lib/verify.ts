@@ -164,7 +164,7 @@ export function parseJson(raw: string): unknown {
 /** Remove "according to the video/speaker/transcript" style phrasing the prompt asks the model to avoid. */
 export function tidyQuestion(q: string): string {
   return q
-    .replace(/,?\s*(according to|as (described|explained|mentioned|stated) (in|by)|in the context of) (the )?(video|speaker|transcript|this part|narrator|presenter)('s [a-z]+)?,?/gi, '')
+    .replace(/,?\s*(according to|based on|as (described|explained|mentioned|stated|discussed) (in|by)|in the context of) (the |this )?(video|speaker|transcript|text|passage|excerpt|talk|lecture|part|narrator|presenter|author)('s [a-z]+)?,?/gi, '')
     .replace(/\s+([?.!])/g, '$1')
     .replace(/\s+/g, ' ')
     .trim()
