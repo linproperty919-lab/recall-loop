@@ -22,3 +22,7 @@ transcript, and does Nano write good quiz questions from it?
 
 Quality (main ideas vs. trivia, believable wrong answers, wrong answer keys) is judged by
 reading `report.md`; notes go in `eval/results/<run>/review.md`.
+
+`eval/dist/page.js` is the minified bundle, committed so the driver can load it into a
+YouTube tab from `raw.githubusercontent.com/<repo>/<commit>/eval/dist/page.js`. Rebuild it with
+`npm run eval:build` whenever `src/lib` changes.

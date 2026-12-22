@@ -13,7 +13,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "postinstall": "wxt prepare",
-    "eval:build": "tsx eval/build.ts",
+    "eval:build": "tsx eval/build.ts && esbuild eval/page-entry.ts --bundle --format=iife --target=chrome138 --minify --legal-comments=none --outfile=eval/dist/page.js",
     "eval:report": "tsx eval/report.ts",
     "e2e:fake": "tsx eval/build.ts && node e2e/fake-youtube.mjs"
   },
