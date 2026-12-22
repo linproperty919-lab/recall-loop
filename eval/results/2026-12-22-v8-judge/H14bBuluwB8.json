@@ -1,0 +1,334 @@
+{
+  "availability": "available",
+  "videoId": "H14bBuluwB8",
+  "startedAt": "2026-12-22T03:10:35.064Z",
+  "totalMs": 62873,
+  "meta": {
+    "channel": "TED",
+    "lengthSeconds": 373,
+    "title": "Grit: The Power of Passion and Perseverance | Angela Lee Duckworth | TED"
+  },
+  "transcript": {
+    "chars": 4905,
+    "estTokens": 1227,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 349,
+    "segments": 117,
+    "source": "capture",
+    "status": "ok"
+  },
+  "quiz": {
+    "summary": "Grit, a combination of passion and perseverance, is a key predictor of success, often more influential than talent alone.",
+    "topics": [
+      "Psychology",
+      "Motivation"
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 0,
+      "generated": 4,
+      "ms": {
+        "questions": 20147,
+        "topics": 1787,
+        "total": 21934
+      },
+      "promptTokens": [
+        1340
+      ],
+      "repairedQuotes": 0,
+      "target": 3
+    },
+    "questions": [
+      {
+        "answerIndex": 1,
+        "explanation": "The definition of grit provided emphasizes both passion and persistence towards enduring goals, unlike a temporary burst of motivation.",
+        "id": "H14bBuluwB8:0",
+        "idea": "Grit involves sustained effort toward achievable long-term aspirations.",
+        "options": [
+          "External motivation is sufficient to sustain long-term commitment.",
+          "Grit combines dedication with continued effort over a long time.",
+          "Maintaining a positive attitude ensures lasting achievement.",
+          "Focusing on inherent talent helps individuals achieve goals."
+        ],
+        "part": 0,
+        "question": "What is the core element of grit, differentiating it from fleeting enthusiasm?",
+        "quote": "Grit is passion and perseverance for very long-term goals."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The marathon analogy demonstrates that sustained dedication is crucial over an extensive period to reach objectives.",
+        "id": "H14bBuluwB8:1",
+        "idea": "Sustainable success is achieved through consistent, long-term effort.",
+        "options": [
+          "Short bursts of intense work lead to better outcomes.",
+          "Rapid progress is more important than consistent effort.",
+          "Speed and agility are more beneficial in achieving long-term objectives.",
+          "A marathon highlights the importance of endurance and patience."
+        ],
+        "part": 0,
+        "question": "How does the analogy of a marathon illustrate the concept of grit in the context of achieving goals?",
+        "quote": "Grit is living life like it's a marathon, not a sprint."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The video suggests talent isn't a dependable predictor of achievement; grit is often unrelated or even opposite.",
+        "id": "H14bBuluwB8:2",
+        "idea": "Talent does not guarantee success; grit is a more reliable predictor.",
+        "options": [
+          "Talent doesn't correlate with, and may even counteract, grit.",
+          "Higher talent invariably leads to improved grit levels.",
+          "Talent and grit consistently reinforce each other in individuals.",
+          "Individuals with talent demonstrate stronger commitment."
+        ],
+        "part": 0,
+        "question": "What relationship is commonly observed between demonstrated talent and grit, according to the presented information?",
+        "quote": "Grit is usually unrelated or even inversely related to measures of talent."
+      }
+    ]
+  },
+  "extras": {
+    "errors": [],
+    "feynman": {
+      "expected": [
+        0,
+        2
+      ],
+      "covered": [
+        1
+      ],
+      "partly": [
+        0
+      ],
+      "mistakes": [],
+      "ms": 2900,
+      "followUp": "Could you describe a time when you demonstrated grit in pursuing a long-term goal?",
+      "explanation": ""
+    },
+    "fresh": [
+      {
+        "ideaId": "H14bBuluwB8:0",
+        "box": 0,
+        "ms": 3585,
+        "item": {
+          "ideaId": "H14bBuluwB8:0",
+          "kind": "choice",
+          "format": "mcq",
+          "fresh": true,
+          "answerIndex": 2,
+          "question": "What does grit fundamentally involve?",
+          "options": [
+            "Short bursts of intense dedication.",
+            "Quick adaptation to changing circumstances.",
+            "Sustained effort towards long-term goals.",
+            "High intelligence and natural talent."
+          ],
+          "explanation": "The video defines grit as sustained effort, emphasizing long-term commitment and perseverance.",
+          "quote": "Grit is passion and perseverance for very long-term goals."
+        }
+      },
+      {
+        "ideaId": "H14bBuluwB8:0",
+        "box": 2,
+        "ms": 1834,
+        "item": {
+          "ideaId": "H14bBuluwB8:0",
+          "kind": "open",
+          "format": "short",
+          "question": "What does grit involve?",
+          "reference": "Stamina; sticking with your future for years.",
+          "quote": "Grit is passion and perseverance for very long-term goals."
+        }
+      },
+      {
+        "ideaId": "H14bBuluwB8:0",
+        "box": 3,
+        "ms": 2600,
+        "item": {
+          "ideaId": "H14bBuluwB8:0",
+          "kind": "open",
+          "format": "explain",
+          "question": "Why is sustained effort, over a long period, a key component of what it means to demonstrate grit?",
+          "reference": "Sustained effort allows individuals to navigate challenges and setbacks that inevitably arise when pursuing long-term goals, demonstrating resilience and commitment to their aspirations.",
+          "quote": "Grit is passion and perseverance for very long-term goals."
+        }
+      },
+      {
+        "ideaId": "H14bBuluwB8:0",
+        "box": 4,
+        "ms": 4543,
+        "item": {
+          "ideaId": "H14bBuluwB8:0",
+          "kind": "choice",
+          "format": "apply",
+          "fresh": true,
+          "answerIndex": 2,
+          "question": "A student starts a difficult coding project. They encounter several frustrating obstacles but consistently dedicate time each day to finding solutions. Which of the following best describes this student’s approach?",
+          "options": [
+            "The student is primarily motivated by external rewards.",
+            "The student is easily giving up when it's hard.",
+            "The student is demonstrating grit.",
+            "The student is showing raw talent in coding."
+          ],
+          "explanation": "Grit involves sustained effort toward long-term goals, even when facing challenges.",
+          "quote": "Grit is passion and perseverance for very long-term goals."
+        }
+      },
+      {
+        "ideaId": "H14bBuluwB8:1",
+        "box": 0,
+        "ms": 3916,
+        "item": {
+          "ideaId": "H14bBuluwB8:1",
+          "kind": "choice",
+          "format": "mcq",
+          "fresh": true,
+          "answerIndex": 3,
+          "question": "According to the concept of grit, what is the key element that differentiates those who achieve sustainable success?",
+          "options": [
+            "High intelligence and academic performance.",
+            "Immediate gratification and quick wins.",
+            "Physical fitness and athletic ability.",
+            "Consistent effort over a long period of time."
+          ],
+          "explanation": "Grit emphasizes perseverance and sustained passion towards long-term goals, unlike fleeting bursts of energy or immediate rewards.",
+          "quote": "Grit is living life like it's a marathon, not a sprint."
+        }
+      },
+      {
+        "ideaId": "H14bBuluwB8:1",
+        "box": 2,
+        "ms": 2121,
+        "item": {
+          "ideaId": "H14bBuluwB8:1",
+          "kind": "open",
+          "format": "short",
+          "question": "What was a significant predictor of success across various contexts?",
+          "reference": "Grit: passion and perseverance for long-term goals.",
+          "quote": "Grit is living life like it's a marathon, not a sprint."
+        }
+      },
+      {
+        "ideaId": "H14bBuluwB8:1",
+        "box": 3,
+        "ms": 2505,
+        "item": {
+          "ideaId": "H14bBuluwB8:1",
+          "kind": "open",
+          "format": "explain",
+          "question": "Why does focusing on long-term goals, rather than short-term efforts, lead to more consistent success?",
+          "reference": "Perseverance over time allows individuals to overcome obstacles and maintain dedication towards their aspirations, ultimately leading to sustainable achievement.",
+          "quote": "Grit is living life like it's a marathon, not a sprint."
+        }
+      },
+      {
+        "ideaId": "H14bBuluwB8:1",
+        "box": 4,
+        "ms": 4074,
+        "item": {
+          "ideaId": "H14bBuluwB8:1",
+          "kind": "choice",
+          "format": "apply",
+          "fresh": true,
+          "answerIndex": 0,
+          "question": "A student wants to learn to play the piano. They've been taking lessons for a few months but find it frustrating. What is the most important approach to achieving fluency?",
+          "options": [
+            "Consistent practice over many years.",
+            "Switching to a different instrument.",
+            "Focusing solely on advanced techniques.",
+            "Taking short breaks when frustrated."
+          ],
+          "explanation": "Grit emphasizes long-term effort and perseverance, not just initial enthusiasm.",
+          "quote": "Grit is living life like it's a marathon, not a sprint."
+        }
+      }
+    ],
+    "grader": [
+      {
+        "ideaId": "H14bBuluwB8:0",
+        "kind": "correct",
+        "verdict": "correct",
+        "ms": 0,
+        "question": "What does grit involve?",
+        "reference": "Stamina; sticking with your future for years.",
+        "answer": "stamina; sticking with your future for years",
+        "feedback": ""
+      },
+      {
+        "ideaId": "H14bBuluwB8:0",
+        "kind": "partly",
+        "verdict": "partly",
+        "ms": 1959,
+        "answer": "Stamina; sticking with",
+        "feedback": "",
+        "question": "What does grit involve?",
+        "reference": "Stamina; sticking with your future for years."
+      },
+      {
+        "ideaId": "H14bBuluwB8:0",
+        "kind": "wrong",
+        "verdict": "incorrect",
+        "ms": 1978,
+        "answer": "External motivation is sufficient to sustain long-term commitment.",
+        "feedback": "",
+        "question": "What does grit involve?",
+        "reference": "Stamina; sticking with your future for years."
+      },
+      {
+        "ideaId": "H14bBuluwB8:0",
+        "kind": "offtopic",
+        "verdict": "partly",
+        "ms": 2377,
+        "answer": "Talent does not guarantee success; grit is a more reliable predictor.",
+        "feedback": "",
+        "question": "What does grit involve?",
+        "reference": "Stamina; sticking with your future for years."
+      },
+      {
+        "ideaId": "H14bBuluwB8:1",
+        "kind": "correct",
+        "verdict": "correct",
+        "ms": 0,
+        "question": "What was a significant predictor of success across various contexts?",
+        "reference": "Grit: passion and perseverance for long-term goals.",
+        "answer": "grit: passion and perseverance for long-term goals",
+        "feedback": ""
+      },
+      {
+        "ideaId": "H14bBuluwB8:1",
+        "kind": "partly",
+        "verdict": "partly",
+        "ms": 1701,
+        "answer": "Grit: passion and",
+        "feedback": "",
+        "question": "What was a significant predictor of success across various contexts?",
+        "reference": "Grit: passion and perseverance for long-term goals."
+      },
+      {
+        "ideaId": "H14bBuluwB8:1",
+        "kind": "wrong",
+        "verdict": "incorrect",
+        "ms": 1914,
+        "answer": "Short bursts of intense work lead to better outcomes.",
+        "feedback": "",
+        "question": "What was a significant predictor of success across various contexts?",
+        "reference": "Grit: passion and perseverance for long-term goals."
+      },
+      {
+        "ideaId": "H14bBuluwB8:1",
+        "kind": "offtopic",
+        "verdict": "correct",
+        "ms": 1912,
+        "answer": "Talent does not guarantee success; grit is a more reliable predictor.",
+        "feedback": "",
+        "question": "What was a significant predictor of success across various contexts?",
+        "reference": "Grit: passion and perseverance for long-term goals."
+      }
+    ]
+  },
+  "url": "https://www.youtube.com/watch?v=H14bBuluwB8"
+}

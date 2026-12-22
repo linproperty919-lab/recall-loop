@@ -1,0 +1,87 @@
+{
+  "summary": {
+    "videos": 2,
+    "transcriptOk": 2,
+    "transcriptNone": 0,
+    "transcriptError": 0,
+    "quizzed": 2,
+    "fullQuizzes": 2,
+    "totalKept": 9,
+    "totalGenerated": 12,
+    "keepRate": 0.75,
+    "longestIsAnswer": 0.3333333333333333,
+    "lengthGiveaway": 0,
+    "fixedDistractors": 0,
+    "medianSeconds": 32.25,
+    "maxSeconds": 42.6,
+    "dropped": {},
+    "sources": {
+      "capture": 2
+    }
+  },
+  "extras": {
+    "fresh": 16,
+    "freshOk": 16,
+    "freshMentionsSource": 1,
+    "freshRepeats": 0,
+    "freshGiveaways": 0,
+    "graded": 12,
+    "graderAgree": 10,
+    "partial": 4,
+    "partialPassed": 2,
+    "graderFalsePass": 1,
+    "graderFalseFail": 0,
+    "feynman": 2,
+    "feynmanHits": 3,
+    "feynmanExpected": 4,
+    "feynmanFalseCovers": 1
+  },
+  "rubric": {
+    "questions": 9,
+    "idea": 0.8888888888888888,
+    "key": 1,
+    "distractors": 0.4444444444444444,
+    "standalone": 0.8888888888888888,
+    "allFour": 0.3333333333333333
+  },
+  "videos": [
+    {
+      "videoId": "5MuIMqhT8DM",
+      "title": "Sleep Is Your Superpower | Matt Walker | TED",
+      "minutes": 19,
+      "transcript": "ok",
+      "errors": [],
+      "source": "capture",
+      "estTokens": 3756,
+      "chunks": 1,
+      "target": 6,
+      "kept": 6,
+      "generated": 8,
+      "keepRate": 0.75,
+      "dropped": {},
+      "longestIsAnswer": 0.5,
+      "lengthGiveaway": 0,
+      "fixedDistractors": 0,
+      "seconds": 42.6
+    },
+    {
+      "videoId": "H14bBuluwB8",
+      "title": "Grit: The Power of Passion and Perseverance | Angela Lee Duckworth | TED",
+      "minutes": 6,
+      "transcript": "ok",
+      "errors": [],
+      "source": "capture",
+      "estTokens": 1227,
+      "chunks": 1,
+      "target": 3,
+      "kept": 3,
+      "generated": 4,
+      "keepRate": 0.75,
+      "dropped": {},
+      "longestIsAnswer": 0,
+      "lengthGiveaway": 0,
+      "fixedDistractors": 0,
+      "seconds": 21.9
+    }
+  ]
+}

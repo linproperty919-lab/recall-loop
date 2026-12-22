@@ -1,0 +1,60 @@
+{
+  "summary": {
+    "videos": 1,
+    "transcriptOk": 1,
+    "transcriptNone": 0,
+    "transcriptError": 0,
+    "quizzed": 1,
+    "fullQuizzes": 1,
+    "totalKept": 6,
+    "totalGenerated": 7,
+    "keepRate": 0.8571428571428571,
+    "longestIsAnswer": 0.16666666666666666,
+    "lengthGiveaway": 0,
+    "fixedDistractors": 0,
+    "medianSeconds": 34.3,
+    "maxSeconds": 34.3,
+    "dropped": {},
+    "sources": {
+      "capture": 1
+    }
+  },
+  "extras": {
+    "fresh": 8,
+    "freshOk": 8,
+    "freshMentionsSource": 1,
+    "freshRepeats": 0,
+    "freshGiveaways": 0,
+    "graded": 6,
+    "graderAgree": 4,
+    "partial": 2,
+    "partialPassed": 1,
+    "graderFalsePass": 1,
+    "graderFalseFail": 0,
+    "feynman": 1,
+    "feynmanHits": 2,
+    "feynmanExpected": 2,
+    "feynmanFalseCovers": 4
+  },
+  "videos": [
+    {
+      "videoId": "5MuIMqhT8DM",
+      "title": "Sleep Is Your Superpower | Matt Walker | TED",
+      "minutes": 19,
+      "transcript": "ok",
+      "errors": [],
+      "source": "capture",
+      "estTokens": 3756,
+      "chunks": 1,
+      "target": 6,
+      "kept": 6,
+      "generated": 7,
+      "keepRate": 0.8571428571428571,
+      "dropped": {},
+      "longestIsAnswer": 0.16666666666666666,
+      "lengthGiveaway": 0,
+      "fixedDistractors": 0,
+      "seconds": 34.3
+    }
+  ]
+}

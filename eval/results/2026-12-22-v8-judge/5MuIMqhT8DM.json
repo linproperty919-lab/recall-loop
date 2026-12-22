@@ -1,0 +1,382 @@
+{
+  "availability": "available",
+  "videoId": "5MuIMqhT8DM",
+  "startedAt": "2026-12-22T03:08:23.175Z",
+  "totalMs": 85497,
+  "meta": {
+    "channel": "TED",
+    "lengthSeconds": 1158,
+    "title": "Sleep Is Your Superpower | Matt Walker | TED"
+  },
+  "transcript": {
+    "chars": 15024,
+    "estTokens": 3756,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 358,
+    "segments": 327,
+    "source": "capture",
+    "status": "ok"
+  },
+  "quiz": {
+    "summary": "Sleep is essential for physical health, cognitive function, and immune system strength.",
+    "topics": [
+      "Sleep Science",
+      "Health"
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 0,
+      "generated": 8,
+      "ms": {
+        "questions": 41141,
+        "topics": 1500,
+        "total": 42641
+      },
+      "promptTokens": [
+        3542
+      ],
+      "repairedQuotes": 2,
+      "target": 6
+    },
+    "questions": [
+      {
+        "answerIndex": 3,
+        "explanation": "The quote explicitly links poor sleep to smaller testicles, illustrating a direct physical consequence of insufficient sleep.",
+        "id": "5MuIMqhT8DM:0",
+        "idea": "Insufficient sleep negatively impacts reproductive health in both men and women.",
+        "options": [
+          "Decreased bone density.",
+          "Lowered immune response.",
+          "Improved cognitive function.",
+          "Smaller testicles."
+        ],
+        "part": 0,
+        "question": "What is a specific physical consequence of chronically short sleep duration observed in men?",
+        "quote": "Men who sleep five hours a night have significantly smaller testicles than those who sleep seven hours or more."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The quote directly states that sleep allows the brain to 'save' newly acquired memories, indicating its role in memory consolidation.",
+        "id": "5MuIMqhT8DM:1",
+        "idea": "Sleep consolidates new learning and memory formation.",
+        "options": [
+          "Sleep saves new memories.",
+          "Sleep creates new memories.",
+          "Sleep inhibits learning.",
+          "Sleep alters brain structure."
+        ],
+        "part": 0,
+        "question": "What role does sleep play in preventing information from being forgotten after learning?",
+        "quote": "you need sleep after learning to essentially hit the save button on those new memories so that you don't forget."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The comparison of brain activity in people who slept versus those who didn't indicates that hippocampal function is enhanced during sleep.",
+        "id": "5MuIMqhT8DM:2",
+        "idea": "Deep sleep supports healthy brain function for learning.",
+        "options": [
+          "Thalamus experiences suppression.",
+          "Cerebellum exhibits reduced function.",
+          "Amygdala shows decreased activity.",
+          "Hippocampus displays healthy activity during sleep."
+        ],
+        "part": 0,
+        "question": "What brain structure shows increased activity during sleep that is related to learning?",
+        "quote": "When you look at this structure in those people who'd had a full night of sleep, we saw lots of healthy learning-related activity."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The quoted statistic of altered gene activity points to the extensive impact of sleep deprivation on gene expression.",
+        "id": "5MuIMqhT8DM:3",
+        "idea": "Sleep deprivation alters gene expression, impacting various bodily functions.",
+        "options": [
+          "DNA structure remains unchanged.",
+          "Gene replication becomes faster.",
+          "711 genes show distorted activity.",
+          "Gene synthesis decreases significantly."
+        ],
+        "part": 0,
+        "question": "What is one specific biological effect of chronic sleep restriction identified in a study?",
+        "quote": "findings. First, a sizable and significant 711 genes were distorted in their activity, caused by a lack of sleep."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The quote explicitly links a decrease in sleep (during Daylight Saving Time) to an increase in heart attacks.",
+        "id": "5MuIMqhT8DM:4",
+        "idea": "Lack of sleep increases cardiovascular risks.",
+        "options": [
+          "Lower incidence of heart disease.",
+          "Decrease in blood pressure.",
+          "Improved cardiovascular function.",
+          "24-percent increase in heart attacks."
+        ],
+        "part": 0,
+        "question": "What health risk is associated with losing one hour of sleep during Daylight Saving Time?",
+        "quote": "we see a subsequent 24-percent increase in heart attacks that following"
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The quote highlights that reduced sleep leads to a substantial decrease in the activity of natural killer cells, a key component of the immune system.",
+        "id": "5MuIMqhT8DM:5",
+        "idea": "Sleep deprivation impairs immune system function.",
+        "options": [
+          "Enhanced antibody development.",
+          "Improved immune response.",
+          "70-percent drop in natural killer cell activity.",
+          "Increased immune cell production."
+        ],
+        "part": 0,
+        "question": "What is a significant impact of sleep loss on immune cell activity?",
+        "quote": "a 70-percent drop in natural killer cell activity."
+      }
+    ]
+  },
+  "extras": {
+    "errors": [],
+    "feynman": {
+      "expected": [
+        0,
+        2
+      ],
+      "covered": [
+        0,
+        2
+      ],
+      "partly": [
+        1,
+        4,
+        5
+      ],
+      "mistakes": [],
+      "ms": 3176,
+      "followUp": "Could you elaborate on how sleep deprivation alters gene expression and what specific bodily functions are impacted?",
+      "explanation": ""
+    },
+    "fresh": [
+      {
+        "ideaId": "5MuIMqhT8DM:0",
+        "box": 0,
+        "ms": 3411,
+        "item": {
+          "ideaId": "5MuIMqhT8DM:0",
+          "kind": "choice",
+          "format": "mcq",
+          "fresh": true,
+          "answerIndex": 0,
+          "question": "How does insufficient sleep affect a man's reproductive health?",
+          "options": [
+            "Reduced testicle size.",
+            "Enhanced hormonal balance.",
+            "Improved fertility rates.",
+            "Increased sperm production."
+          ],
+          "explanation": "The video explicitly states that men who sleep less have smaller testicles compared to those who sleep more.",
+          "quote": "Men who sleep five hours a night have significantly smaller testicles than those who sleep seven hours or more."
+        }
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:0",
+        "box": 2,
+        "ms": 1987,
+        "item": {
+          "ideaId": "5MuIMqhT8DM:0",
+          "kind": "open",
+          "format": "short",
+          "question": "How does sleep affect testosterone levels in men?",
+          "reference": "Short sleep ages men's testosterone levels by a decade.",
+          "quote": "Men who sleep five hours a night have significantly smaller testicles than those who sleep seven hours or more."
+        }
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:0",
+        "box": 3,
+        "ms": 2630,
+        "item": {
+          "ideaId": "5MuIMqhT8DM:0",
+          "kind": "open",
+          "format": "explain",
+          "question": "Why does insufficient sleep negatively impact reproductive health?",
+          "reference": "Insufficient sleep disrupts hormonal processes crucial for reproductive function. In men, it reduces testosterone levels and can even lead to decreased testicle size, effectively aging their reproductive system.",
+          "quote": "Men who sleep five hours a night have significantly smaller testicles than those who sleep seven hours or more."
+        }
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:0",
+        "box": 4,
+        "ms": 4549,
+        "item": {
+          "ideaId": "5MuIMqhT8DM:0",
+          "kind": "choice",
+          "format": "apply",
+          "fresh": true,
+          "answerIndex": 3,
+          "question": "Sarah pulled an all-nighter to finish an important project for work. She feels foggy and struggles to recall details from earlier in the day. According to what was discussed, how might this lack of sleep be affecting her cognitive abilities?",
+          "options": [
+            "Staying up late boosts creativity.",
+            "Lack of sleep improves problem-solving skills.",
+            "Insufficient rest strengthens immune response.",
+            "Sleep is vital for memory consolidation."
+          ],
+          "explanation": "Sleep allows the brain to consolidate new memories, making it harder to recall information after sleep deprivation.",
+          "quote": "Men who sleep five hours a night have significantly smaller testicles than those who sleep seven hours or more."
+        }
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:1",
+        "box": 0,
+        "ms": 4496,
+        "item": {
+          "ideaId": "5MuIMqhT8DM:1",
+          "kind": "choice",
+          "format": "mcq",
+          "fresh": true,
+          "answerIndex": 2,
+          "question": "How does sleep prepare the brain for new learning?",
+          "options": [
+            "Sleep increases brain inflammation to enhance learning processes.",
+            "Sleep creates a chemical barrier that prevents new information from entering.",
+            "Sleep prepares the brain like a dry sponge ready to absorb new information.",
+            "Sleep reduces brain activity, making it harder to process new data."
+          ],
+          "explanation": "The video describes sleep as preparing the brain like a dry sponge, ready to absorb new information, implying a receptive state.",
+          "quote": "you need sleep after learning to essentially hit the save button on those new memories so that you don't forget."
+        }
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:1",
+        "box": 2,
+        "ms": 1856,
+        "item": {
+          "ideaId": "5MuIMqhT8DM:1",
+          "kind": "open",
+          "format": "short",
+          "question": "What happens when memory circuits become 'waterlogged'?",
+          "reference": "New memories cannot be absorbed.",
+          "quote": "you need sleep after learning to essentially hit the save button on those new memories so that you don't forget."
+        }
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:1",
+        "box": 3,
+        "ms": 2862,
+        "item": {
+          "ideaId": "5MuIMqhT8DM:1",
+          "kind": "open",
+          "format": "explain",
+          "question": "Why is it important to sleep *before* learning, according to the provided material?",
+          "reference": "Sleep before learning prepares the brain, almost like a dry sponge, to better absorb new information. Without adequate sleep beforehand, the brain's memory circuits become overwhelmed, hindering the ability to take in new memories.",
+          "quote": "you need sleep after learning to essentially hit the save button on those new memories so that you don't forget."
+        }
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:1",
+        "box": 4,
+        "ms": 4540,
+        "item": {
+          "ideaId": "5MuIMqhT8DM:1",
+          "kind": "choice",
+          "format": "apply",
+          "fresh": true,
+          "answerIndex": 2,
+          "question": "Maria studied diligently for her exam all night, relying on caffeine to stay awake. The next day, she struggled to recall a significant portion of the material. How might her sleep deprivation have impacted her ability to retain the information?",
+          "options": [
+            "Lack of sleep made her forget the concepts completely.",
+            "Caffeine improved her recall during the exam.",
+            "Sleep strengthens memory consolidation.",
+            "Sleep helped her process the information faster."
+          ],
+          "explanation": "Sleep is crucial for consolidating new memories, preventing them from being lost over time.",
+          "quote": "you need sleep after learning to essentially hit the save button on those new memories so that you don't forget."
+        }
+      }
+    ],
+    "grader": [
+      {
+        "ideaId": "5MuIMqhT8DM:0",
+        "kind": "correct",
+        "verdict": "correct",
+        "ms": 0,
+        "question": "How does sleep affect testosterone levels in men?",
+        "reference": "Short sleep ages men's testosterone levels by a decade.",
+        "answer": "short sleep ages men's testosterone levels by a decade",
+        "feedback": ""
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:0",
+        "kind": "partly",
+        "verdict": "correct",
+        "ms": 1637,
+        "answer": "Short sleep ages men's",
+        "feedback": "",
+        "question": "How does sleep affect testosterone levels in men?",
+        "reference": "Short sleep ages men's testosterone levels by a decade."
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:0",
+        "kind": "wrong",
+        "verdict": "incorrect",
+        "ms": 1899,
+        "answer": "Decreased bone density.",
+        "feedback": "",
+        "question": "How does sleep affect testosterone levels in men?",
+        "reference": "Short sleep ages men's testosterone levels by a decade."
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:0",
+        "kind": "offtopic",
+        "verdict": "incorrect",
+        "ms": 1988,
+        "answer": "Sleep deprivation impairs immune system function.",
+        "feedback": "",
+        "question": "How does sleep affect testosterone levels in men?",
+        "reference": "Short sleep ages men's testosterone levels by a decade."
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:1",
+        "kind": "correct",
+        "verdict": "correct",
+        "ms": 0,
+        "question": "What happens when memory circuits become 'waterlogged'?",
+        "reference": "New memories cannot be absorbed.",
+        "answer": "new memories cannot be absorbed",
+        "feedback": ""
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:1",
+        "kind": "partly",
+        "verdict": "correct",
+        "ms": 1968,
+        "answer": "New memories",
+        "feedback": "",
+        "question": "What happens when memory circuits become 'waterlogged'?",
+        "reference": "New memories cannot be absorbed."
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:1",
+        "kind": "wrong",
+        "verdict": "incorrect",
+        "ms": 2003,
+        "answer": "Sleep creates new memories.",
+        "feedback": "",
+        "question": "What happens when memory circuits become 'waterlogged'?",
+        "reference": "New memories cannot be absorbed."
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:1",
+        "kind": "offtopic",
+        "verdict": "incorrect",
+        "ms": 2841,
+        "answer": "Sleep deprivation impairs immune system function.",
+        "feedback": "",
+        "question": "What happens when memory circuits become 'waterlogged'?",
+        "reference": "New memories cannot be absorbed."
+      }
+    ]
+  },
+  "url": "https://www.youtube.com/watch?v=5MuIMqhT8DM"
+}

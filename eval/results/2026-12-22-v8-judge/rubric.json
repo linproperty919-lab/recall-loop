@@ -1,0 +1,11 @@
+{
+  "5MuIMqhT8DM:0": { "idea": 1, "key": 1, "distractors": 1, "standalone": 1 },
+  "5MuIMqhT8DM:1": { "idea": 1, "key": 1, "distractors": 1, "standalone": 1 },
+  "5MuIMqhT8DM:2": { "idea": 1, "key": 1, "distractors": 0, "standalone": 1, "note": "Answer is the longest option and repeats 'during sleep' from the question." },
+  "5MuIMqhT8DM:3": { "idea": 0, "key": 1, "distractors": 0, "standalone": 1, "note": "Trivia (711 genes); only option with a number." },
+  "5MuIMqhT8DM:4": { "idea": 1, "key": 1, "distractors": 0, "standalone": 1, "note": "Only option with a number (24%); the others are vague." },
+  "5MuIMqhT8DM:5": { "idea": 1, "key": 1, "distractors": 0, "standalone": 1, "note": "Only option with a number (70%)." },
+  "H14bBuluwB8:0": { "idea": 1, "key": 1, "distractors": 1, "standalone": 1 },
+  "H14bBuluwB8:1": { "idea": 1, "key": 1, "distractors": 0, "standalone": 1, "note": "Answer repeats 'marathon' from the question." },
+  "H14bBuluwB8:2": { "idea": 1, "key": 1, "distractors": 1, "standalone": 0, "note": "'according to the presented information' (now stripped)." }
+}

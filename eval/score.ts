@@ -120,7 +120,7 @@ export function summarize(scores: VideoScore[]): RunSummary {
 
 
 const EXPECTED_FORMAT: Record<number, string[]> = { 0: ['mcq'], 2: ['short'], 3: ['explain'], 4: ['apply', 'connect'] };
-const MENTIONS_SOURCE = /\b(the|this) (video|transcript|speaker|talk|lecture|clip|text|passage|provided information|information presented)\b|according to the information/i;
+const MENTIONS_SOURCE = /\b(the|this) (video|transcript|speaker|talk|lecture|clip|text|passage|provided information|information presented|presented information)\b|according to (the information|what was)/i;
 
 export interface ExtrasScore {
   fresh: number;

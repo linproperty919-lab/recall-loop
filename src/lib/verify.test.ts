@@ -59,6 +59,8 @@ describe('tidyQuestion', () => {
     expect(tidyQuestion('Based on the talk, why does sleep matter?')).toBe('Why does sleep matter?');
     expect(tidyQuestion('According to the information presented, what does sleep affect?')).toBe('What does sleep affect?');
     expect(tidyQuestion('Why are macrophages first responders, according to the provided information?')).toBe('Why are macrophages first responders?');
+    expect(tidyQuestion('What links talent and grit, according to the presented information?')).toBe('What links talent and grit?');
+    expect(tidyQuestion('According to what was discussed, how might this affect her?')).toBe('How might this affect her?');
   });
 });
 
