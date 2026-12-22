@@ -109,7 +109,7 @@ export function isRawQuestion(x: unknown): x is RawQuestion {
     typeof q.explanation === 'string' &&
     typeof q.quote === 'string' &&
     Array.isArray(q.wrong) &&
-    q.wrong.length === 3 &&
+    q.wrong.length >= 3 &&
     q.wrong.every((w) => typeof w === 'string')
   );
 }
@@ -121,12 +121,12 @@ const SPONSOR = /\b(sponsor(ed|s)?|promo code|discount|free trial|sign up|signin
 /** Why a question should be dropped, or null if it is fine. */
 export function checkQuestion(q: unknown, index: QuoteIndex): DropReason | null {
   if (!isRawQuestion(q)) return 'malformed';
-  const options = [q.answer, ...q.wrong].map((o) => o.trim());
+  const options = [q.answer, ...pickDistractors(q.answer, q.wrong)].map((o) => o.trim());
   if (q.question.trim().length < 10 || q.question.length > 300) return 'bad-length';
   if (options.some((o) => o.length === 0 || o.length > 200)) return 'bad-length';
   if (options.some((o) => BANNED.test(o))) return 'banned-option';
   // Same words in a different order ("A and B" vs "B and A") count as duplicates too.
-  if (new Set(options.map((o) => normalize(o).split(' ').sort().join(' '))).size !== 4) return 'duplicate-options';
+  if (new Set(options.map((o) => normalize(o).split(' ').sort().join(' '))).size !== options.length) return 'duplicate-options';
   if (SPONSOR.test(`${q.question} ${q.answer} ${q.quote}`)) return 'sponsor';
   if (!index.has(q.quote)) return 'quote-not-found';
   return null;
@@ -160,4 +160,18 @@ export function tidyQuestion(q: string): string {
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/^[a-z]/, (c) => c.toUpperCase());
+}
+
+/**
+ * Keep the 3 wrong answers closest in length to the right one, so "pick the longest option"
+ * stops working as a trick. The model writes 4 to choose from.
+ */
+export function pickDistractors(answer: string, wrong: string[]): string[] {
+  const len = answer.trim().length;
+  return wrong
+    .map((w, i) => ({ w, i, d: Math.abs(w.trim().length - len) }))
+    .sort((a, b) => a.d - b.d || a.i - b.i)
+    .slice(0, 3)
+    .sort((a, b) => a.i - b.i)
+    .map((x) => x.w);
 }

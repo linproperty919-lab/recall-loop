@@ -12,7 +12,7 @@
 import type { Model } from './ai';
 import { QUESTIONS_SCHEMA, TOPICS_SCHEMA, questionsPrompt, topicsPrompt } from './schema';
 import { chunkText, questionTarget } from './transcript';
-import { QuoteIndex, checkQuestion, isRawQuestion, normalize, parseJson, similarity, tidyQuestion, type DropReason, type RawQuestion } from './verify';
+import { QuoteIndex, checkQuestion, isRawQuestion, normalize, parseJson, pickDistractors, similarity, tidyQuestion, type DropReason, type RawQuestion } from './verify';
 
 export interface Question {
   id: string;
@@ -103,7 +103,7 @@ export function shuffle<T>(items: T[], random: () => number = Math.random): T[] 
 
 function toQuestion(raw: RawQuestion, id: string, part: number, random: () => number): Question {
   const correct = raw.answer.trim();
-  const options = shuffle([correct, ...raw.wrong.map((w) => w.trim())], random);
+  const options = shuffle([correct, ...pickDistractors(correct, raw.wrong).map((w) => w.trim())], random);
   return {
     id,
     question: tidyQuestion(raw.question),

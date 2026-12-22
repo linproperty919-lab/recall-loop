@@ -1,0 +1,105 @@
+{
+  "summary": {
+    "videos": 5,
+    "transcriptOk": 4,
+    "transcriptNone": 1,
+    "transcriptError": 0,
+    "quizzed": 4,
+    "fullQuizzes": 3,
+    "totalKept": 22,
+    "totalGenerated": 32,
+    "keepRate": 0.6875,
+    "longestIsAnswer": 0.5909090909090909,
+    "medianSeconds": 45.9,
+    "maxSeconds": 58.9,
+    "dropped": {
+      "quote-not-found": 5
+    },
+    "sources": {
+      "capture": 4
+    }
+  },
+  "videos": [
+    {
+      "videoId": "5C_HPTJg5ek",
+      "title": "Rust in 100 Seconds",
+      "minutes": 2,
+      "transcript": "ok",
+      "errors": [],
+      "source": "capture",
+      "estTokens": 697,
+      "chunks": 1,
+      "target": 3,
+      "kept": 3,
+      "generated": 4,
+      "keepRate": 0.75,
+      "dropped": {},
+      "longestIsAnswer": 0.6666666666666666,
+      "seconds": 21.1
+    },
+    {
+      "videoId": "DxL2HoqLbyA",
+      "title": "The Most Misunderstood Concept in Physics",
+      "minutes": 27,
+      "transcript": "ok",
+      "errors": [],
+      "source": "capture",
+      "estTokens": 5868,
+      "chunks": 2,
+      "target": 9,
+      "kept": 9,
+      "generated": 12,
+      "keepRate": 0.75,
+      "dropped": {
+        "quote-not-found": 1
+      },
+      "longestIsAnswer": 0.3333333333333333,
+      "seconds": 58.9
+    },
+    {
+      "videoId": "aircAruvnKk",
+      "title": "But what is a neural network? | Deep learning chapter 1",
+      "minutes": 19,
+      "transcript": "ok",
+      "errors": [],
+      "source": "capture",
+      "estTokens": 4608,
+      "chunks": 1,
+      "target": 6,
+      "kept": 6,
+      "generated": 8,
+      "keepRate": 0.75,
+      "dropped": {},
+      "longestIsAnswer": 1,
+      "seconds": 47.3
+    },
+    {
+      "videoId": "dQw4w9WgXcQ",
+      "title": "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)",
+      "minutes": 4,
+      "transcript": "none",
+      "errors": [
+        "This looks like a music video. Recall Loop works best on videos that explain or teach something."
+      ]
+    },
+    {
+      "videoId": "iCvmsMzlF7o",
+      "title": "The Power of Vulnerability | Brené Brown | TED",
+      "minutes": 21,
+      "transcript": "ok",
+      "errors": [],
+      "source": "capture",
+      "estTokens": 4231,
+      "chunks": 1,
+      "target": 7,
+      "kept": 4,
+      "generated": 8,
+      "keepRate": 0.5,
+      "dropped": {
+        "quote-not-found": 4
+      },
+      "longestIsAnswer": 0.5,
+      "seconds": 44.5
+    }
+  ]
+}

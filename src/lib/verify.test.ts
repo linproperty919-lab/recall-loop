@@ -78,3 +78,10 @@ describe('quote repair', () => {
     expect(i.repair('Courage comes from the Latin word for heart, cor.')).toBeNull();
   });
 });
+
+describe('pickDistractors', () => {
+  it('keeps the 3 wrong answers closest in length to the answer', async () => {
+    const { pickDistractors } = await import('./verify');
+    expect(pickDistractors('twelve chars', ['a', 'eleven char', 'thirteen char', 'a much much longer wrong answer here', 'ten chars!'])).toEqual(['eleven char', 'thirteen char', 'ten chars!']);
+  });
+});

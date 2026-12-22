@@ -1,0 +1,43 @@
+{
+  "summary": {
+    "videos": 1,
+    "transcriptOk": 1,
+    "transcriptNone": 0,
+    "transcriptError": 0,
+    "quizzed": 1,
+    "fullQuizzes": 1,
+    "totalKept": 7,
+    "totalGenerated": 8,
+    "keepRate": 0.875,
+    "longestIsAnswer": 0.7142857142857143,
+    "medianSeconds": 40.1,
+    "maxSeconds": 40.1,
+    "dropped": {
+      "quote-not-found": 1
+    },
+    "sources": {
+      "capture": 1
+    }
+  },
+  "videos": [
+    {
+      "videoId": "iCvmsMzlF7o",
+      "title": "The Power of Vulnerability | Brené Brown | TED",
+      "minutes": 21,
+      "transcript": "ok",
+      "errors": [],
+      "source": "capture",
+      "estTokens": 4231,
+      "chunks": 1,
+      "target": 7,
+      "kept": 7,
+      "generated": 8,
+      "keepRate": 0.875,
+      "dropped": {
+        "quote-not-found": 1
+      },
+      "longestIsAnswer": 0.7142857142857143,
+      "seconds": 40.1
+    }
+  ]
+}

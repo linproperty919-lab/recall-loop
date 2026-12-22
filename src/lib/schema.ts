@@ -19,7 +19,7 @@ export const QUESTIONS_SCHEMA = {
           quote: { type: 'string' },
           question: { type: 'string' },
           answer: { type: 'string' },
-          wrong: { type: 'array', items: { type: 'string' }, minItems: 3, maxItems: 3 },
+          wrong: { type: 'array', items: { type: 'string' }, minItems: 4, maxItems: 4 },
           explanation: { type: 'string' },
         },
         required: ['quote', 'question', 'answer', 'wrong', 'explanation'],
@@ -52,7 +52,7 @@ For each question:
 - "quote": first copy 8 to 25 words exactly from the transcript that state one important idea.
 - "question": then ask a question that this quote answers. Ask about key concepts, explanations, causes and effects, and how ideas connect. Skip trivia: names mentioned in passing, exact numbers, jokes, sponsors, ads, and requests to like or subscribe. The question must make sense on its own: never write "according to the video", "the transcript", "the speaker" or "this part".
 - "answer": the correct answer, under 15 words, supported by the quote.
-- "wrong": 3 believable but clearly wrong answers. Make all 4 options about the same length and style, so the longest option is not a giveaway. Avoid words like "only", "always" or "solely" that give wrong answers away.
+- "wrong": 4 believable but clearly wrong answers. Make all 4 options about the same length and style, so the longest option is not a giveaway. Avoid words like "only", "always" or "solely" that give wrong answers away.
 - "explanation": one sentence on why the answer is right. Do not mention "the transcript".
 - Each question covers a different idea.`;
 }

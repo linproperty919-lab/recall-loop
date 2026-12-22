@@ -1,0 +1,150 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "TED",
+    "lengthSeconds": 1250,
+    "title": "The Power of Vulnerability | Brené Brown | TED"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 1,
+        "explanation": "The speaker explicitly describes a personal battle against vulnerability, indicating discomfort and resistance.",
+        "id": "iCvmsMzlF7o:0",
+        "options": [
+          "Embracing vulnerability as a path to joy.",
+          "Pushing back against vulnerability, feeling uncomfortable.",
+          "Actively seeking situations to experience discomfort.",
+          "Having no feelings about vulnerability whatsoever."
+        ],
+        "part": 0,
+        "question": "What internal struggle does the speaker describe in relation to vulnerability?",
+        "quote": "a yearlong street fight. It was a slugfest. Vulnerability pushed, I pushed back."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The speaker notes the common practice of suppressing feelings during times of anticipated hardship.",
+        "id": "iCvmsMzlF7o:1",
+        "options": [
+          "By actively seeking out challenging experiences.",
+          "By numbing feelings, particularly during uncertain situations.",
+          "By analyzing situations logically to eliminate emotional impact.",
+          "By expressing vulnerability to others for support."
+        ],
+        "part": 0,
+        "question": "How does the speaker describe the tendency to avoid vulnerability during difficult times?",
+        "quote": "We numb vulnerability — when we're waiting for the call."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The speaker clarifies that attempts to suppress one emotion necessarily affect others.",
+        "id": "iCvmsMzlF7o:2",
+        "options": [
+          "Numbing one emotion affects all emotions equally.",
+          "It's possible to consciously choose which emotions to suppress.",
+          "Some emotions are easier to numb than others.",
+          "The brain can differentiate between various feelings."
+        ],
+        "part": 0,
+        "question": "What does the speaker explain about the inability to isolate specific emotions?",
+        "quote": "you cannot selectively numb emotion. You can't say,"
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The speaker advocates for acknowledging children's inherent struggles and fostering resilience.",
+        "id": "iCvmsMzlF7o:3",
+        "options": [
+          "Shielding children from any negative experiences.",
+          "Protecting children from all forms of hardship.",
+          "Accepting children's imperfections and preparing them for challenges.",
+          "Focusing solely on academic achievement."
+        ],
+        "part": 0,
+        "question": "What is the speaker's perspective on the role of parents in raising children?",
+        "quote": "Our job is to look and say, \"You know what? You're imperfect, and you're wired for struggle, but you are worthy of love and belonging.\" That's our job. Show"
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The speaker suggests that a shift in parenting philosophies could significantly impact societal well-being.",
+        "id": "iCvmsMzlF7o:4",
+        "options": [
+          "Raising children to accept imperfection and embrace struggles.",
+          "Reducing exposure to information and new ideas.",
+          "Promoting a culture of striving for unattainable perfection.",
+          "Increasing parental control over children's lives."
+        ],
+        "part": 0,
+        "question": "What does the speaker believe could improve societal problems through changes in parenting?",
+        "quote": "Show me a generation of kids raised like that, and we'll end the problems, I think, that we see today."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The speaker lists a series of practical actions required to cultivate vulnerability and live authentically.",
+        "id": "iCvmsMzlF7o:5",
+        "options": [
+          "Being seen, loving fully, practicing gratitude, believing in self-worth.",
+          "Avoiding intimacy to prevent heartbreak.",
+          "Prioritizing external validation over internal feelings.",
+          "Suppressing emotions to maintain a calm exterior."
+        ],
+        "part": 0,
+        "question": "What are the key elements the speaker identifies for living a life of authenticity?",
+        "quote": "To let ourselves be seen, deeply seen, vulnerably seen..."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The speaker concludes that believing in oneself fosters positive interpersonal interactions",
+        "id": "iCvmsMzlF7o:6",
+        "options": [
+          "Difficulty forming meaningful connections.",
+          "A focus on achieving external validation.",
+          "Increased risk-taking behaviors.",
+          "Listening, kindness, and better relationships."
+        ],
+        "part": 0,
+        "question": "What does believing in self-worth lead to?",
+        "quote": "you with this. This is what I have found: To let ourselves be seen, deeply seen, vulnerably seen"
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {
+        "quote-not-found": 1
+      },
+      "errors": [],
+      "generated": 8,
+      "ms": {
+        "questions": 38191,
+        "topics": 1914,
+        "total": 40105
+      },
+      "promptTokens": [
+        4343
+      ],
+      "repairedQuotes": 4,
+      "target": 7
+    },
+    "summary": "Brené Brown argues that embracing vulnerability is key to authentic living, fostering connection, and navigating life's challenges.",
+    "topics": [
+      "Psychology",
+      "Authenticity"
+    ]
+  },
+  "startedAt": "2026-12-22T02:19:07.750Z",
+  "totalMs": 49002,
+  "transcript": {
+    "chars": 16923,
+    "estTokens": 4231,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 397,
+    "segments": 391,
+    "source": "capture",
+    "status": "ok",
+    "text": "So, I'll start with this: a couple years ago, an event planner called me because I was going to do a speaking event. And"
+  },
+  "videoId": "iCvmsMzlF7o",
+  "url": "https://www.youtube.com/watch?v=iCvmsMzlF7o"
+}
