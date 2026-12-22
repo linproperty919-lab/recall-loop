@@ -146,7 +146,7 @@ Write one multiple-choice question that describes a short new situation (2 sente
     case 'short':
       return `${head}
 Write one short-answer question about ${p.angle} that the learner answers in a few words. ${standalone}
-- "answer": the correct answer in under 12 words.`;
+- "answer": the correct answer to exactly this question, in under 12 words, supported by the source.`;
     case 'explain':
       return `${head}
 Write one question asking the learner to explain, in their own words, why or how the key idea works. Start with "Explain" or "Why". ${standalone}
@@ -199,7 +199,7 @@ Learner's answer: ${p.answer}
 "verdict":
 - "correct": the answer states the key point of the model answer. Different wording, synonyms and spelling mistakes are fine.
 - "partly": on the right track but vague, missing an important part, or cut off before the point is made.
-- "incorrect": wrong, contradicts the model answer, or talks about something else, even if that other thing is true.
+- "incorrect": wrong, contradicts the model answer, or talks about something else, even if that other thing is true. If the question asks for a specific thing (a name, a number, a part, a cause), an answer that doesn't give it is incorrect.
 "feedback": one friendly sentence to the learner that says what was right or what was missing.`;
 }
 
@@ -228,8 +228,9 @@ Learner's explanation:
 ${p.explanation}
 """
 
-"covered": numbers of the key ideas the learner explained correctly.
-"partly": numbers of the key ideas the learner mentioned but explained vaguely or incompletely.
+"covered": numbers of the key ideas the learner actually states in the explanation, correctly. Judge only the words written above: do not count an idea because it is related to something the learner said or because it is in the video.
+"partly": numbers of the key ideas the learner touches on but explains vaguely or incompletely.
+Most explanations cover only some ideas; an idea the learner never mentions goes in neither list.
 "mistakes": statements by the learner that are wrong (quote them briefly). Empty if none.
 "jargon": technical words the learner used without explaining them. Empty if none.
 "followUp": one probing question that would make the learner think deeper about a weak or missing idea.

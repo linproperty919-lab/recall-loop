@@ -71,7 +71,12 @@ async function run(opts: { extras?: boolean }): Promise<EvalRecord> {
     );
     if (opts.extras !== false && rec.quiz.questions.length) {
       state.phase = 'extras';
-      rec.extras = await runExtras(model, { videoId: rec.videoId, title: tr.meta.title, questions: rec.quiz.questions }, text, (s) => (state.progress = s));
+      const judge = await createModel({ system: SYSTEM_PROMPT, temperature: 0.1, topK: 1 });
+      try {
+        rec.extras = await runExtras(model, judge, { videoId: rec.videoId, title: tr.meta.title, questions: rec.quiz.questions }, text, (s) => (state.progress = s));
+      } finally {
+        judge.destroy();
+      }
     }
   } finally {
     model.destroy();

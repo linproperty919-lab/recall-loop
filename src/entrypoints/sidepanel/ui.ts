@@ -25,6 +25,15 @@ export async function getModel(onProgress?: (f: number) => void): Promise<Model>
   }
 }
 
+let judge: Promise<Model> | null = null;
+
+/** A low-randomness session for grading answers and explanations, so verdicts are consistent. */
+export function getJudge(): Promise<Model> {
+  judge ??= getModel().then(() => createModel({ system: SYSTEM_PROMPT, temperature: 0.1, topK: 1 }));
+  judge.catch(() => (judge = null));
+  return judge;
+}
+
 /** Navigation callbacks, set by main.ts (avoids circular imports). */
 export const nav = {
   home: () => {},

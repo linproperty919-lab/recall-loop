@@ -7,7 +7,7 @@ import { clear, h } from '@/lib/dom';
 import { checkExplanation, feynmanScore, type FeynmanResult } from '@/lib/feynman';
 import { gradeAnswer, ideasOf, type Idea } from '@/lib/review';
 import { bringForward, getVideo, logSession } from '@/lib/storage';
-import { app, getModel, nav, ui } from './ui';
+import { app, getJudge, getModel, nav, ui } from './ui';
 import { voiceButton } from './voice';
 
 export async function showFeynman(videoId: string): Promise<void> {
@@ -43,7 +43,7 @@ export async function showFeynman(videoId: string): Promise<void> {
     card.append(wait);
     let r: FeynmanResult;
     try {
-      r = await checkExplanation(await getModel(), { title: video.title, ideas, explanation: box.value });
+      r = await checkExplanation(await getJudge(), { title: video.title, ideas, explanation: box.value });
     } catch (e) {
       wait.textContent = `Couldn't check it: ${(e as Error).message}`;
       check.disabled = false;
@@ -80,7 +80,7 @@ async function showResult(videoId: string, title: string, ideas: Idea[], explana
       const fb = h('div', { class: 'feedback' }, 'Checking…');
       follow.append(fb);
       try {
-        const g = await gradeAnswer(await getModel(), {
+        const g = await gradeAnswer(await getJudge(), {
           idea: ideas.map((i) => i.statement).join(' '),
           quote: ideas.map((i) => i.quote).join(' … '),
           question: r.followUp,

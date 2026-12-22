@@ -8,7 +8,7 @@ import { clear, h } from '@/lib/dom';
 import { FORMAT_LABEL, fallbackItem, freshItem, gradeAnswer, type Idea, type ReviewItem, type Verdict } from '@/lib/review';
 import { INTERVAL_DAYS, gradeFrom, streak, type Card, type Grade } from '@/lib/srs';
 import { answeredToday, getSessions, getSettings, getTranscript, saveFirstQuiz, saveReview, type GradedAnswer, type VideoEntry } from '@/lib/storage';
-import { app, getModel, nav, ui } from './ui';
+import { app, getJudge, getModel, nav, ui } from './ui';
 import { voiceButton } from './voice';
 
 export interface SessionEntry {
@@ -153,7 +153,7 @@ export async function startSession(spec: SessionSpec): Promise<void> {
         card.append(wait);
         let result: { verdict: Verdict; feedback: string };
         try {
-          result = await gradeAnswer(await getModel(), { idea: entry.idea.statement, quote: open.quote, question: open.question, reference: open.reference, answer });
+          result = await gradeAnswer(await getJudge(), { idea: entry.idea.statement, quote: open.quote, question: open.question, reference: open.reference, answer });
         } catch {
           result = { verdict: 'partly', feedback: "I couldn't check this one. Compare with the answer below." };
         }

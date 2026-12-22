@@ -55,6 +55,8 @@ export interface Model {
 export interface CreateOptions {
   system: string;
   temperature?: number;
+  /** 1 = always the most likely word (used for grading). Extensions only; web pages ignore it. */
+  topK?: number;
   onDownloadProgress?: (fraction: number) => void;
   signal?: AbortSignal;
 }
@@ -67,7 +69,7 @@ export async function createModel(opts: CreateOptions): Promise<Model> {
     ...LANG_OPTIONS,
     initialPrompts: [{ role: 'system', content: opts.system }],
     temperature: opts.temperature ?? 0.4,
-    topK: 3,
+    topK: opts.topK ?? 3,
     signal: opts.signal,
     monitor(m: EventTarget) {
       m.addEventListener('downloadprogress', (e) => opts.onDownloadProgress?.((e as ProgressEvent).loaded));

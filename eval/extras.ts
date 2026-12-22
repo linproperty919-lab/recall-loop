@@ -57,7 +57,7 @@ export function partial(text: string): string {
   return w.slice(0, Math.max(2, Math.ceil(w.length * 0.4))).join(' ');
 }
 
-export async function runExtras(model: Model, video: { videoId: string; title: string; questions: Question[] }, transcript: string, onProgress?: (s: string) => void): Promise<Extras> {
+export async function runExtras(model: Model, judge: Model, video: { videoId: string; title: string; questions: Question[] }, transcript: string, onProgress?: (s: string) => void): Promise<Extras> {
   const ideas = ideasOf(video);
   const out: Extras = { fresh: [], grader: [], errors: [] };
   const timed = async <T>(f: () => Promise<T>): Promise<[T, number]> => {
@@ -95,7 +95,7 @@ export async function runExtras(model: Model, video: { videoId: string; title: s
     for (const [kind, answer] of answers) {
       onProgress?.(`grade ${idea.id} ${kind}`);
       try {
-        const [g, ms] = await timed(() => gradeAnswer(model, { idea: idea.statement, quote: idea.quote, question, reference, answer }));
+        const [g, ms] = await timed(() => gradeAnswer(judge, { idea: idea.statement, quote: idea.quote, question, reference, answer }));
         out.grader.push({ ideaId: idea.id, question, reference, kind, answer, verdict: g.verdict, feedback: g.feedback, ms });
       } catch (e) {
         out.errors.push(`grade ${idea.id}/${kind}: ${(e as Error).message}`);
@@ -109,7 +109,7 @@ export async function runExtras(model: Model, video: { videoId: string; title: s
     const explanation = `So the video is basically about ${video.title.replace(/[|].*$/, '').trim()}. ${pick.map((i) => ideas[i]!.statement).join(' Another point is that ')} That's the gist of it as I understood it.`;
     onProgress?.('feynman');
     try {
-      const [r, ms] = await timed(() => checkExplanation(model, { title: video.title, ideas, explanation }));
+      const [r, ms] = await timed(() => checkExplanation(judge, { title: video.title, ideas, explanation }));
       out.feynman = { explanation, expected: pick, covered: r.covered, partly: r.partly, mistakes: r.mistakes, followUp: r.followUp, ms };
     } catch (e) {
       out.errors.push(`feynman: ${(e as Error).message}`);

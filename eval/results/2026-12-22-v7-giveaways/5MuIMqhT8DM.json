@@ -1,0 +1,382 @@
+{
+  "availability": "available",
+  "videoId": "5MuIMqhT8DM",
+  "startedAt": "2026-12-22T03:03:42.431Z",
+  "totalMs": 84188,
+  "meta": {
+    "channel": "TED",
+    "lengthSeconds": 1158,
+    "title": "Sleep Is Your Superpower | Matt Walker | TED"
+  },
+  "transcript": {
+    "chars": 15024,
+    "estTokens": 3756,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 344,
+    "segments": 327,
+    "source": "capture",
+    "status": "ok"
+  },
+  "quiz": {
+    "summary": "Sleep is crucial for physical health, cognitive function, and overall well-being; prioritize a regular sleep schedule.",
+    "topics": [
+      "Health",
+      "Psychology"
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 0,
+      "generated": 7,
+      "ms": {
+        "questions": 32627,
+        "topics": 1677,
+        "total": 34304
+      },
+      "promptTokens": [
+        3542
+      ],
+      "repairedQuotes": 1,
+      "target": 6
+    },
+    "questions": [
+      {
+        "answerIndex": 3,
+        "explanation": "The quote explicitly links shorter sleep durations to smaller testicles in men.",
+        "id": "5MuIMqhT8DM:0",
+        "idea": "Insufficient sleep can negatively impact reproductive health.",
+        "options": [
+          "No impact on reproductive organ development.",
+          "Increased testicle size.",
+          "Larger testicles.",
+          "Smaller testicles."
+        ],
+        "part": 0,
+        "question": "What physical effect does chronic sleep deprivation have on male reproductive organ development?",
+        "quote": "Men who sleep five hours a night have significantly smaller testicles than those who sleep seven hours or more."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The quote indicates that a full night's sleep shows brain activity associated with memory, whereas sleep deprivation shows no activity.",
+        "id": "5MuIMqhT8DM:1",
+        "idea": "Sleep is necessary for effective memory consolidation.",
+        "options": [
+          "Sleep organizes existing memories.",
+          "Sleep weakens established memories.",
+          "Sleep prevents the brain from learning.",
+          "Sleep enables storage of new memories."
+        ],
+        "part": 0,
+        "question": "How does sleep contribute to the brain's ability to store newly learned information?",
+        "quote": "When you look at this structure in those people who'd had a full night of sleep, we saw lots of healthy learning-related activity. Yet in those people who were sleep-deprived, we actually couldn't find any significant signal whatsoever."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The quote specifies a large number of genes were altered due to sleep deprivation.",
+        "id": "5MuIMqhT8DM:2",
+        "idea": "Lack of sleep can disrupt gene activity.",
+        "options": [
+          "Gene activity remains unchanged.",
+          "Genes undergo positive modification.",
+          "No genes are significantly impacted.",
+          "Numerous genes show altered activity."
+        ],
+        "part": 0,
+        "question": "What is a significant consequence of prolonged sleep restriction on gene function?",
+        "quote": "findings. First, a sizable and significant 711 genes were distorted in their activity, caused by a lack of sleep."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The quote states sleep loss affects every aspect of physiology.",
+        "id": "5MuIMqhT8DM:3",
+        "idea": "Sleep deprivation affects all aspects of the body.",
+        "options": [
+          "No other systems are affected.",
+          "All bodily systems are affected.",
+          "Mostly the digestive system.",
+          "Primarily the cardiovascular system."
+        ],
+        "part": 0,
+        "question": "Besides the brain, what other bodily system is substantially impacted by a lack of sleep?",
+        "quote": "Sleep loss will leak down into every nook and cranny of your physiology, even tampering with the very DNA nucleic alphabet that spells out your daily health narrative."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The quote emphasizes that regularity (going to bed and waking up at the same time) is crucial for good sleep.",
+        "id": "5MuIMqhT8DM:4",
+        "idea": "Consistent sleep schedule improves sleep quality.",
+        "options": [
+          "Taking naps during the day.",
+          "Regular sleep schedule.",
+          "Sleeping when you feel tired.",
+          "Sleeping at random times."
+        ],
+        "part": 0,
+        "question": "What is the most important factor for establishing healthy sleep habits?",
+        "quote": "Regularity is king, and it will anchor your sleep and improve the quantity and the quality of that sleep."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The quote indicates that deliberate sleep deprivation is unique to humans, compounding the risks.",
+        "id": "5MuIMqhT8DM:5",
+        "idea": "Humans uniquely deprive themselves of sleep.",
+        "options": [
+          "Other species do not deprive themselves of sleep.",
+          "Humans are physically incapable of sleeping.",
+          "Sleep deprivation is a natural process.",
+          "Humans deliberately deprive themselves of sleep."
+        ],
+        "part": 0,
+        "question": "What makes the consequences of sleep deprivation particularly severe in humans?",
+        "quote": "The reason that it's so catastrophic and that our health deteriorates so quickly, first, it's because human beings are the only species that deliberately deprive themselves of sleep for no apparent reason."
+      }
+    ]
+  },
+  "extras": {
+    "errors": [],
+    "feynman": {
+      "expected": [
+        0,
+        2
+      ],
+      "covered": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "partly": [],
+      "mistakes": [],
+      "ms": 2862,
+      "followUp": "Can you give an example of how sleep affects reproductive health?",
+      "explanation": ""
+    },
+    "fresh": [
+      {
+        "ideaId": "5MuIMqhT8DM:0",
+        "box": 0,
+        "ms": 4282,
+        "item": {
+          "ideaId": "5MuIMqhT8DM:0",
+          "kind": "choice",
+          "format": "mcq",
+          "fresh": true,
+          "answerIndex": 1,
+          "question": "How does insufficient sleep affect testosterone levels in men?",
+          "options": [
+            "Increased testosterone, leading to stronger muscles.",
+            "Lower testosterone, equivalent to someone 10 years older.",
+            "Fluctuating testosterone levels with erratic patterns.",
+            "Slight increase, then a decrease after a few weeks."
+          ],
+          "explanation": "The video states that men who routinely sleep four to five hours a night experience testosterone levels comparable to someone who is ten years older, indicating a significant decrease.",
+          "quote": "Men who sleep five hours a night have significantly smaller testicles than those who sleep seven hours or more."
+        }
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:0",
+        "box": 2,
+        "ms": 1877,
+        "item": {
+          "ideaId": "5MuIMqhT8DM:0",
+          "kind": "open",
+          "format": "short",
+          "question": "How does insufficient sleep affect testosterone levels?",
+          "reference": "Equivalent impairment in female reproductive health caused by lack of sleep.",
+          "quote": "Men who sleep five hours a night have significantly smaller testicles than those who sleep seven hours or more."
+        }
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:0",
+        "box": 3,
+        "ms": 2632,
+        "item": {
+          "ideaId": "5MuIMqhT8DM:0",
+          "kind": "open",
+          "format": "explain",
+          "question": "Why does insufficient sleep negatively impact reproductive health?",
+          "reference": "Lack of sleep can lead to a decrease in testosterone levels in men, potentially causing the testicles to be smaller. Similar impairments are observed in female reproductive health, though the specifics are not detailed in this excerpt.",
+          "quote": "Men who sleep five hours a night have significantly smaller testicles than those who sleep seven hours or more."
+        }
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:0",
+        "box": 4,
+        "ms": 3976,
+        "item": {
+          "ideaId": "5MuIMqhT8DM:0",
+          "kind": "choice",
+          "format": "apply",
+          "fresh": true,
+          "answerIndex": 3,
+          "question": "Sarah is studying for a major exam and decides to pull an all-nighter to cram. According to what was discussed, what potential impact could this have on her reproductive health later in life?",
+          "options": [
+            "Having healthier sperm/eggs.",
+            "Boosting reproductive organ size.",
+            "Improving fertility later on.",
+            "Delaying sexual maturity."
+          ],
+          "explanation": "Insufficient sleep can negatively impact reproductive health, potentially leading to delayed sexual maturity.",
+          "quote": "Men who sleep five hours a night have significantly smaller testicles than those who sleep seven hours or more."
+        }
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:1",
+        "box": 0,
+        "ms": 4290,
+        "item": {
+          "ideaId": "5MuIMqhT8DM:1",
+          "kind": "choice",
+          "format": "mcq",
+          "fresh": true,
+          "answerIndex": 3,
+          "question": "According to research, what happens to learning-related brain activity when someone doesn't get enough sleep?",
+          "options": [
+            "Brain activity remains unchanged, aiding memory.",
+            "Learning slows down, but continues normally.",
+            "Learning-related activity strengthens considerably.",
+            "Significant learning-related activity disappears."
+          ],
+          "explanation": "Sleep deprivation effectively shuts down the brain's ability to process new memories.",
+          "quote": "When you look at this structure in those people who'd had a full night of sleep, we saw lots of healthy learning-related activity. Yet in those people who were sleep-deprived, we actually couldn't find any significant signal whatsoever."
+        }
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:1",
+        "box": 2,
+        "ms": 1744,
+        "item": {
+          "ideaId": "5MuIMqhT8DM:1",
+          "kind": "open",
+          "format": "short",
+          "question": "What brain structure acts like an informational inbox?",
+          "reference": "Hippocampus facilitates memory filing and holding.",
+          "quote": "When you look at this structure in those people who'd had a full night of sleep, we saw lots of healthy learning-related activity. Yet in those people who were sleep-deprived, we actually couldn't find any significant signal whatsoever."
+        }
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:1",
+        "box": 3,
+        "ms": 3253,
+        "item": {
+          "ideaId": "5MuIMqhT8DM:1",
+          "kind": "open",
+          "format": "explain",
+          "question": "Why is it significant that a full night of sleep shows healthy learning-related activity in a specific brain structure, while sleep deprivation shows no such activity?",
+          "reference": "A full night of sleep allows a brain structure, like the hippocampus, to effectively process and consolidate new memories, while sleep deprivation appears to shut down this process, preventing new experiences from being stored properly.",
+          "quote": "When you look at this structure in those people who'd had a full night of sleep, we saw lots of healthy learning-related activity. Yet in those people who were sleep-deprived, we actually couldn't find any significant signal whatsoever."
+        }
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:1",
+        "box": 4,
+        "ms": 4738,
+        "item": {
+          "ideaId": "5MuIMqhT8DM:1",
+          "kind": "choice",
+          "format": "apply",
+          "fresh": true,
+          "answerIndex": 0,
+          "question": "Sarah spent the day studying for a big exam, pulling an all-nighter to finish her notes. She felt exhausted during the exam, struggling to recall the information she had worked so hard to learn. How might her lack of sleep have impacted her ability to perform well?",
+          "options": [
+            "Sleep aids memory consolidation.",
+            "Lack of sleep impaired memory consolidation.",
+            "The exam was simply too difficult to pass.",
+            "She likely didn't understand the material well."
+          ],
+          "explanation": "The video explains sleep's crucial role in consolidating memories, making recall difficult without adequate sleep.",
+          "quote": "When you look at this structure in those people who'd had a full night of sleep, we saw lots of healthy learning-related activity. Yet in those people who were sleep-deprived, we actually couldn't find any significant signal whatsoever."
+        }
+      }
+    ],
+    "grader": [
+      {
+        "ideaId": "5MuIMqhT8DM:0",
+        "kind": "correct",
+        "verdict": "correct",
+        "ms": 0,
+        "question": "How does insufficient sleep affect testosterone levels?",
+        "reference": "Equivalent impairment in female reproductive health caused by lack of sleep.",
+        "answer": "equivalent impairment in female reproductive health caused by lack of sleep",
+        "feedback": ""
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:0",
+        "kind": "partly",
+        "verdict": "partly",
+        "ms": 2242,
+        "answer": "Equivalent impairment in female reproductive",
+        "feedback": "",
+        "question": "How does insufficient sleep affect testosterone levels?",
+        "reference": "Equivalent impairment in female reproductive health caused by lack of sleep."
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:0",
+        "kind": "wrong",
+        "verdict": "incorrect",
+        "ms": 2045,
+        "answer": "No impact on reproductive organ development.",
+        "feedback": "",
+        "question": "How does insufficient sleep affect testosterone levels?",
+        "reference": "Equivalent impairment in female reproductive health caused by lack of sleep."
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:0",
+        "kind": "offtopic",
+        "verdict": "partly",
+        "ms": 2277,
+        "answer": "Humans uniquely deprive themselves of sleep.",
+        "feedback": "",
+        "question": "How does insufficient sleep affect testosterone levels?",
+        "reference": "Equivalent impairment in female reproductive health caused by lack of sleep."
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:1",
+        "kind": "correct",
+        "verdict": "correct",
+        "ms": 0,
+        "question": "What brain structure acts like an informational inbox?",
+        "reference": "Hippocampus facilitates memory filing and holding.",
+        "answer": "hippocampus facilitates memory filing and holding",
+        "feedback": ""
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:1",
+        "kind": "partly",
+        "verdict": "correct",
+        "ms": 1786,
+        "answer": "Hippocampus facilitates memory",
+        "feedback": "",
+        "question": "What brain structure acts like an informational inbox?",
+        "reference": "Hippocampus facilitates memory filing and holding."
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:1",
+        "kind": "wrong",
+        "verdict": "correct",
+        "ms": 1685,
+        "answer": "Sleep organizes existing memories.",
+        "feedback": "",
+        "question": "What brain structure acts like an informational inbox?",
+        "reference": "Hippocampus facilitates memory filing and holding."
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:1",
+        "kind": "offtopic",
+        "verdict": "incorrect",
+        "ms": 2130,
+        "answer": "Humans uniquely deprive themselves of sleep.",
+        "feedback": "",
+        "question": "What brain structure acts like an informational inbox?",
+        "reference": "Hippocampus facilitates memory filing and holding."
+      }
+    ]
+  },
+  "url": "https://www.youtube.com/watch?v=5MuIMqhT8DM"
+}
