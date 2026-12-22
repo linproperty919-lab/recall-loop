@@ -5,7 +5,7 @@
  *  - sessions: one row per finished quiz/review (for streaks and progress)
  */
 import type { Question } from './quiz';
-import { MASTERED_BOX, dueCards, newCard, review, type Card } from './srs';
+import { MASTERED_BOX, dueCards, newCard, review, startOfDay, type Card, type Grade } from './srs';
 
 export interface VideoEntry {
   videoId: string;
@@ -20,18 +20,24 @@ export interface VideoEntry {
 
 export interface SessionLog {
   at: number;
-  kind: 'first' | 'review';
+  kind: 'first' | 'review' | 'feynman';
   total: number;
   correct: number;
+  /** Ideas that moved up a box in this session. */
+  up?: number;
 }
 
 export interface Settings {
   notifications: boolean;
   /** Local hour (0-23) for the daily "reviews due" reminder. */
   notifyHour: number;
+  /** Reviews per day to keep the streak going. */
+  dailyGoal: number;
+  /** Items per review session ("a small bowl"): about 10, with a keep-going option. */
+  sessionSize: number;
 }
 
-export const DEFAULT_SETTINGS: Settings = { notifications: true, notifyHour: 9 };
+export const DEFAULT_SETTINGS: Settings = { notifications: true, notifyHour: 9, dailyGoal: 10, sessionSize: 10 };
 
 export interface Answer {
   questionId: string;
@@ -72,21 +78,64 @@ export async function saveFirstQuiz(entry: VideoEntry, answers: Answer[], now = 
   await browser.storage.local.set({ videos, cards, sessions });
 }
 
-/** Apply review answers (first answer per card counts; relearning repeats don't move it twice). */
-export async function saveReview(answers: Answer[], now = Date.now()): Promise<Card[]> {
+export interface GradedAnswer {
+  ideaId: string;
+  grade: Grade;
+  /** The question text, remembered so the next fresh question is different. */
+  asked?: string;
+  confidentMiss?: boolean;
+}
+
+/** Apply review answers (first answer per idea counts; relearning repeats don't move it twice). */
+export async function saveReview(answers: GradedAnswer[], now = Date.now(), kind: SessionLog['kind'] = 'review'): Promise<Array<{ before: Card; after: Card }>> {
   const [cards, sessions] = await Promise.all([getCards(), getSessions()]);
   const seen = new Set<string>();
-  const updated: Card[] = [];
+  const updated: Array<{ before: Card; after: Card }> = [];
   for (const a of answers) {
-    const c = cards[a.questionId];
-    if (!c || seen.has(a.questionId)) continue;
-    seen.add(a.questionId);
-    cards[a.questionId] = review(c, a.correct, now);
-    updated.push(cards[a.questionId]!);
+    const c = cards[a.ideaId];
+    if (!c || seen.has(a.ideaId)) continue;
+    seen.add(a.ideaId);
+    cards[a.ideaId] = review(c, a.grade, now, { asked: a.asked, confidentMiss: a.confidentMiss });
+    updated.push({ before: c, after: cards[a.ideaId]! });
   }
-  sessions.push({ at: now, kind: 'review', total: updated.length, correct: updated.filter((c) => c.lastCorrect).length });
+  sessions.push({
+    at: now,
+    kind,
+    total: updated.length,
+    correct: updated.filter((u) => u.after.lastCorrect).length,
+    up: updated.filter((u) => u.after.box > u.before.box).length,
+  });
   await browser.storage.local.set({ cards, sessions });
   return updated;
+}
+
+/** Bring ideas back tomorrow (used when Feynman mode shows they were missed). */
+export async function bringForward(ideaIds: string[], now = Date.now()): Promise<void> {
+  const cards = await getCards();
+  const tomorrow = startOfDay(now) + 86_400_000;
+  for (const id of ideaIds) if (cards[id] && cards[id]!.due > tomorrow) cards[id] = { ...cards[id]!, due: tomorrow };
+  await browser.storage.local.set({ cards });
+}
+
+export async function logSession(entry: SessionLog): Promise<void> {
+  const sessions = await getSessions();
+  sessions.push(entry);
+  await browser.storage.local.set({ sessions });
+}
+
+// Transcripts are kept on this device so later reviews can ask new questions from the video.
+export async function saveTranscript(videoId: string, text: string): Promise<void> {
+  await browser.storage.local.set({ [`t:${videoId}`]: text });
+}
+
+export async function getTranscript(videoId: string): Promise<string | undefined> {
+  return getLocal<string | undefined>(`t:${videoId}`, undefined);
+}
+
+/** Reviews answered today (for the daily goal). */
+export function answeredToday(sessions: SessionLog[], now = Date.now()): number {
+  const start = startOfDay(now);
+  return sessions.filter((s) => s.at >= start).reduce((a, s) => a + s.total, 0);
 }
 
 export async function deleteVideo(videoId: string): Promise<void> {
@@ -94,6 +143,7 @@ export async function deleteVideo(videoId: string): Promise<void> {
   delete videos[videoId];
   for (const id of Object.keys(cards)) if (cards[id]!.videoId === videoId) delete cards[id];
   await browser.storage.local.set({ videos, cards });
+  await browser.storage.local.remove(`t:${videoId}`);
 }
 
 /** Due questions across the library (oldest first), with the question text attached. */

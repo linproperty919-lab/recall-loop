@@ -1,5 +1,6 @@
 // Loads the built extension in Chromium with a fake YouTube page and a fake Gemini Nano, then
-// drives the side panel: Review this video -> answer the quiz -> results -> library -> due review.
+// drives the side panel: Review this video -> quiz -> results -> Feynman -> library -> due review
+// with fresh questions, the confidence tap and typed answers graded by (fake) Nano.
 //   npm run build && node e2e/extension-smoke.mjs
 import { chromium } from 'playwright';
 import { mkdtempSync } from 'node:fs';
@@ -19,13 +20,21 @@ const page = `<!doctype html><title>Spacing - YouTube</title><div id="movie_play
 // Fake Nano for extension pages.
 const fakeNano = () => {
   const q = (i) => ({ quote: `Fact ${i}: spaced practice over several days beats cramming the night before an exam number ${i}.`,
+    idea: `Idea ${i}: spacing beats cramming in case ${i}.`,
     question: ['Why does memory fade', 'What makes reviews stick', 'How often should learners revisit', 'Which habit beats cramming', 'When should the first review happen', 'Who benefits from retrieval'][i % 6] + ` (${i})?`, answer: `Right answer ${i}`,
     wrong: [`Wrong one ${i}`, `Wrong two ${i}`, `Wrong three ${i}`, `Wrong four ${i}`], explanation: 'Because spacing works.' });
   globalThis.LanguageModel = {
     availability: async () => 'available',
     create: async () => { const s = { contextWindow: 9216, measureContextUsage: async (t) => t.length / 4, clone: async () => s, destroy() {},
-      prompt: async (t) => t.includes('"topics"') ? JSON.stringify({ summary: 'Spacing beats cramming.', topics: ['learning science'] })
-        : JSON.stringify({ questions: [0, 1, 2, 3, 4].map((i) => q(i)) }) }; return s; },
+      prompt: async (t, o) => {
+        const props = Object.keys(o?.responseConstraint?.properties ?? {}).join(',');
+        if (props.includes('topics')) return JSON.stringify({ summary: 'Spacing beats cramming.', topics: ['learning science'] });
+        if (props.includes('questions')) return JSON.stringify({ questions: [0, 1, 2, 3, 4].map((i) => q(i)) });
+        if (props.includes('verdict')) return JSON.stringify({ verdict: /interval/i.test(t.split("Learner's answer:")[1] ?? '') ? 'correct' : 'incorrect', feedback: 'Fake grader feedback.' });
+        if (props.includes('covered')) return JSON.stringify({ covered: [1, 2], partly: [3], mistakes: [], jargon: ['retrieval'], followUp: 'Why does a gap help?', praise: 'Clear start.' });
+        if (props.includes('wrong')) { globalThis.__fresh = (globalThis.__fresh ?? 0) + 1; return JSON.stringify({ question: `Fresh angle question number ${globalThis.__fresh}?`, answer: 'The fresh right answer', wrong: ['A fresh wrong answer', 'Another wrong answer', 'Third wrong answer', 'Fourth wrong one'], explanation: 'Fresh because.' }); }
+        return JSON.stringify({ question: 'Type the idea: what should grow between reviews?', answer: 'The interval between reviews' });
+      } }; return s; },
   };
 };
 
@@ -63,17 +72,48 @@ for (let i = 0; i < 30; i++) {
 }
 const score = await panel.locator('.big').first().textContent();
 if (!/^\d+ \/ \d+$/.test(score ?? '')) await fail('no results screen');
-await panel.locator('#app').getByRole('button', { name: 'Library' }).click();
+
+// Feynman: explain it back, get coverage feedback.
+await panel.getByRole('button', { name: /Explain it back/ }).click();
+await panel.locator('textarea').fill('Spacing means you review after a gap, and the gap grows each time you remember, which beats cramming.');
+await panel.getByRole('button', { name: 'Check my explanation' }).click();
+await panel.getByText(/You covered 2 of \d+ key ideas/).waitFor({ timeout: 5000 }).catch(() => fail('no Feynman result'));
+await panel.getByRole('button', { name: 'Done' }).click();
+
+await panel.locator('#nav-library').click();
 await panel.getByText('Why spacing works').waitFor({ timeout: 5000 }).catch(() => fail('video not in library'));
 const topic = await panel.locator('details.topic summary').first().textContent();
-// Jump a day ahead: every card should be due.
+// Jump a day ahead: every card due; one card at level 3 (typed answer).
 await sw.evaluate(async () => {
   const { cards } = await chrome.storage.local.get('cards');
-  for (const c of Object.values(cards)) c.due = Date.now() - 1000;
+  Object.values(cards).forEach((c, i) => { c.due = Date.now() - 1000; c.box = i === 0 ? 2 : 1; });
   await chrome.storage.local.set({ cards });
 });
 await panel.locator('#nav-home').click();
-await panel.getByRole('button', { name: 'Start review' }).waitFor({ timeout: 5000 }).catch(() => fail('no due reviews'));
+await panel.getByRole('button', { name: /Start review/ }).click({ timeout: 5000 }).catch(() => fail('no due reviews'));
+let fresh = 0, typed = 0, sure = 0;
+for (let i = 0; i < 30; i++) {
+  await panel.locator('.question, .big').first().waitFor({ timeout: 10_000 });
+  if (await panel.getByText(/^\d+ \/ \d+$/).count()) break;
+  const q = await panel.locator('.question').textContent();
+  if (/^Fresh angle/.test(q)) fresh++;
+  if (await panel.locator('textarea').count()) {
+    typed++;
+    await panel.locator('textarea').fill('the interval');
+    await panel.getByRole('button', { name: 'Check' }).click();
+    await panel.locator('.feedback').waitFor();
+  } else {
+    await panel.locator('.option').first().click();
+    if (await panel.getByRole('button', { name: 'Sure', exact: true }).count()) { sure++; await panel.getByRole('button', { name: 'Sure', exact: true }).click(); }
+  }
+  await panel.getByRole('button', { name: /Next|Finish/ }).click();
+}
+const review = await panel.locator('.big').first().textContent();
+if (!fresh) await fail('review did not use fresh questions');
+if (!typed) await fail('no typed-answer question at level 3');
+if (!sure) await fail('no confidence tap');
+const { cards } = await sw.evaluate(() => chrome.storage.local.get('cards'));
+if (!Object.values(cards).some((c) => c.asked?.length)) await fail('asked questions not remembered');
 const badge = await sw.evaluate(() => chrome.action.getBadgeText({}));
-console.log(`ok: quiz of ${total}, results ${score}, library topic "${topic?.trim()}", badge "${badge}"`);
+console.log(`ok: quiz of ${total}, results ${score}, Feynman ok, library topic "${topic?.trim()}", review ${review} (${fresh} fresh, ${typed} typed, ${sure} sure taps), badge "${badge}"`);
 await ctx.close();

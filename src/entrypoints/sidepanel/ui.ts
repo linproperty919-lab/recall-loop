@@ -1,0 +1,33 @@
+/** Shared side panel state: the app root, the "don't re-render under me" flag, and the model. */
+import { createModel, type Model } from '@/lib/ai';
+import { SYSTEM_PROMPT } from '@/lib/schema';
+
+export const app = document.getElementById('app')!;
+
+export const ui = {
+  /** True while generating, quizzing or showing results: storage changes must not re-render. */
+  busy: false,
+  /** True on a results screen (leaving needs no confirmation). */
+  onResults: false,
+};
+
+let model: Model | null = null;
+let modelPromise: Promise<Model> | null = null;
+
+export async function getModel(onProgress?: (f: number) => void): Promise<Model> {
+  if (model) return model;
+  modelPromise ??= createModel({ system: SYSTEM_PROMPT, onDownloadProgress: onProgress }).then((m) => (model = m));
+  try {
+    return await modelPromise;
+  } catch (e) {
+    modelPromise = null;
+    throw e;
+  }
+}
+
+/** Navigation callbacks, set by main.ts (avoids circular imports). */
+export const nav = {
+  home: () => {},
+  library: () => {},
+  detail: (_videoId: string) => {},
+};

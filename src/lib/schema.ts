@@ -17,12 +17,13 @@ export const QUESTIONS_SCHEMA = {
         // line answers. Generation order matters for a small model.
         properties: {
           quote: { type: 'string' },
+          idea: { type: 'string' },
           question: { type: 'string' },
           answer: { type: 'string' },
           wrong: { type: 'array', items: { type: 'string' }, minItems: 4, maxItems: 4 },
           explanation: { type: 'string' },
         },
-        required: ['quote', 'question', 'answer', 'wrong', 'explanation'],
+        required: ['quote', 'idea', 'question', 'answer', 'wrong', 'explanation'],
       },
     },
   },
@@ -50,7 +51,8 @@ ${p.text}
 Write ${p.count} multiple-choice questions that check whether a learner understood and remembers the most important ideas in this transcript.
 For each question:
 - "quote": first copy 8 to 25 words exactly from the transcript that state one important idea.
-- "question": then ask a question that this quote answers. Ask about key concepts, explanations, causes and effects, and how ideas connect. Skip trivia: names mentioned in passing, exact numbers, jokes, sponsors, ads, and requests to like or subscribe. The question must make sense on its own: never write "according to the video", "the transcript", "the speaker" or "this part".
+- "idea": the key idea in that quote, as one plain sentence a learner should remember.
+- "question": then ask a question that this idea answers. Ask about key concepts, explanations, causes and effects, and how ideas connect. Skip trivia: names mentioned in passing, exact numbers, jokes, sponsors, ads, and requests to like or subscribe. The question must make sense on its own: never write "according to the video", "the transcript", "the speaker" or "this part".
 - "answer": the correct answer, under 15 words, supported by the quote.
 - "wrong": 4 believable but clearly wrong answers. Make all 4 options about the same length and style, so the longest option is not a giveaway. Avoid words like "only", "always" or "solely" that give wrong answers away.
 - "explanation": one sentence on why the answer is right. Do not mention "the transcript".
@@ -69,3 +71,148 @@ ${existing}
 Write "summary": one sentence (under 25 words) on what the video teaches.
 Write "topics": 1 or 2 broad subjects of 1 to 3 words each, the kind of shelf a library would file this under, like "Programming", "Machine learning", "Psychology", "Physics", "Personal finance" or "World history". Not the video's narrow subject.`;
 }
+
+// ---------- review time: fresh questions about one key idea ----------
+
+export type Format = 'mcq' | 'short' | 'explain' | 'apply' | 'connect';
+
+/** Different angles so the same idea is asked differently each time. */
+export const ANGLES = [
+  'what the idea means',
+  'why the idea is true or what causes it',
+  'a concrete example of the idea',
+  'how the idea differs from a related idea people confuse it with',
+  'what would happen if the idea were ignored',
+] as const;
+
+export const MCQ_SCHEMA = {
+  type: 'object',
+  properties: {
+    question: { type: 'string' },
+    answer: { type: 'string' },
+    wrong: { type: 'array', items: { type: 'string' }, minItems: 4, maxItems: 4 },
+    explanation: { type: 'string' },
+  },
+  required: ['question', 'answer', 'wrong', 'explanation'],
+} as const;
+
+export const OPEN_SCHEMA = {
+  type: 'object',
+  properties: {
+    question: { type: 'string' },
+    answer: { type: 'string' },
+  },
+  required: ['question', 'answer'],
+} as const;
+
+interface IdeaPromptInput {
+  title: string;
+  idea: string;
+  quote: string;
+  context: string;
+  previous: string[];
+  angle: string;
+  other?: { title: string; idea: string };
+}
+
+function ideaHeader(p: IdeaPromptInput): string {
+  const prev = p.previous.length ? `\nQuestions already asked about this idea (ask something different):\n${p.previous.map((q) => `- ${q}`).join('\n')}\n` : '';
+  return `Video title: ${p.title}
+Key idea: ${p.idea}
+From the transcript: "${p.quote}"
+Nearby transcript:
+"""
+${p.context}
+"""
+${prev}`;
+}
+
+export function freshPrompt(format: Format, p: IdeaPromptInput): string {
+  const head = ideaHeader(p);
+  const standalone = 'The question must make sense on its own: never mention "the video", "the transcript" or "the speaker".';
+  switch (format) {
+    case 'mcq':
+      return `${head}
+Write one multiple-choice question that tests ${p.angle}. ${standalone}
+- "answer": correct, under 15 words.
+- "wrong": 4 believable but wrong answers, about the same length and style as the answer. No "only", "always" or "solely" giveaways.
+- "explanation": one sentence on why the answer is right.`;
+    case 'apply':
+      return `${head}
+Write one multiple-choice question that describes a short new situation (2 sentences, not from the video) and asks the learner to apply the key idea to it. ${standalone}
+- "answer": correct, under 15 words.
+- "wrong": 4 believable but wrong answers, about the same length and style as the answer.
+- "explanation": one sentence on why the answer is right.`;
+    case 'short':
+      return `${head}
+Write one short-answer question about ${p.angle} that the learner answers in a few words. ${standalone}
+- "answer": the correct answer in under 12 words.`;
+    case 'explain':
+      return `${head}
+Write one question asking the learner to explain, in their own words, why or how the key idea works. Start with "Explain" or "Why". ${standalone}
+- "answer": a model answer in 1 or 2 sentences.`;
+    case 'connect':
+      return `${head}
+Another idea the learner studied, from "${p.other?.title}": ${p.other?.idea}
+Write one question asking the learner how these two ideas connect, are similar, or differ. ${standalone}
+- "answer": a model answer in 1 or 2 sentences.`;
+  }
+}
+
+// ---------- grading typed answers ----------
+
+export const GRADE_SCHEMA = {
+  type: 'object',
+  properties: {
+    verdict: { type: 'string', enum: ['correct', 'partly', 'incorrect'] },
+    feedback: { type: 'string' },
+  },
+  required: ['verdict', 'feedback'],
+} as const;
+
+export function gradePrompt(p: { idea: string; quote: string; question: string; reference: string; answer: string }): string {
+  return `You are grading a learner's typed answer. Be fair: accept different wording, synonyms and spelling mistakes if the meaning is right.
+Key idea: ${p.idea}
+Source: "${p.quote}"
+Question: ${p.question}
+Model answer: ${p.reference}
+Learner's answer: ${p.answer}
+
+"verdict": "correct" if the meaning matches the model answer, "partly" if it is on the right track but missing something important, "incorrect" if it is wrong, off-topic or empty.
+"feedback": one friendly sentence to the learner that says what was right or what was missing.`;
+}
+
+// ---------- Feynman mode ----------
+
+export const FEYNMAN_SCHEMA = {
+  type: 'object',
+  properties: {
+    covered: { type: 'array', items: { type: 'integer' } },
+    partly: { type: 'array', items: { type: 'integer' } },
+    mistakes: { type: 'array', items: { type: 'string' }, maxItems: 3 },
+    jargon: { type: 'array', items: { type: 'string' }, maxItems: 3 },
+    followUp: { type: 'string' },
+    praise: { type: 'string' },
+  },
+  required: ['covered', 'partly', 'mistakes', 'jargon', 'followUp', 'praise'],
+} as const;
+
+export function feynmanPrompt(p: { title: string; ideas: string[]; explanation: string }): string {
+  return `A learner watched "${p.title}" and is explaining it in their own words, as if teaching a friend.
+Key ideas of the video:
+${p.ideas.map((x, i) => `${i + 1}. ${x}`).join('\n')}
+
+Learner's explanation:
+"""
+${p.explanation}
+"""
+
+"covered": numbers of the key ideas the learner explained correctly.
+"partly": numbers of the key ideas the learner mentioned but explained vaguely or incompletely.
+"mistakes": statements by the learner that are wrong (quote them briefly). Empty if none.
+"jargon": technical words the learner used without explaining them. Empty if none.
+"followUp": one probing question that would make the learner think deeper about a weak or missing idea.
+"praise": one short sentence on what the learner explained well.`;
+}
+
+export const TRANSCRIBE_PROMPT = 'Transcribe this recording of a person speaking English. Reply with only the words they said.';

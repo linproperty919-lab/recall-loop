@@ -4,6 +4,8 @@
  */
 
 export interface RawQuestion {
+  /** The key idea, one sentence (newer prompts). */
+  idea?: string;
   question: string;
   answer: string;
   wrong: string[];
@@ -118,15 +120,22 @@ const BANNED = /\b(all|none|both) of the above\b/i;
 /** Ad reads and channel plugs: never quiz people on these. */
 const SPONSOR = /\b(sponsor(ed|s)?|promo code|discount|free trial|sign up|signing up|subscription|subscribe|patreon|merch|link in the description|\w+\.(com|org|io)\b)/i;
 
-/** Why a question should be dropped, or null if it is fine. */
-export function checkQuestion(q: unknown, index: QuoteIndex): DropReason | null {
-  if (!isRawQuestion(q)) return 'malformed';
+/** Structure checks shared by first-quiz and review-time questions (no quote check). */
+export function checkShape(q: { question: string; answer: string; wrong: string[] }): DropReason | null {
   const options = [q.answer, ...pickDistractors(q.answer, q.wrong)].map((o) => o.trim());
-  if (q.question.trim().length < 10 || q.question.length > 300) return 'bad-length';
+  if (q.question.trim().length < 10 || q.question.length > 400) return 'bad-length';
   if (options.some((o) => o.length === 0 || o.length > 200)) return 'bad-length';
   if (options.some((o) => BANNED.test(o))) return 'banned-option';
   // Same words in a different order ("A and B" vs "B and A") count as duplicates too.
   if (new Set(options.map((o) => normalize(o).split(' ').sort().join(' '))).size !== options.length) return 'duplicate-options';
+  return null;
+}
+
+/** Why a question should be dropped, or null if it is fine. */
+export function checkQuestion(q: unknown, index: QuoteIndex): DropReason | null {
+  if (!isRawQuestion(q)) return 'malformed';
+  const shape = checkShape(q);
+  if (shape) return shape;
   if (SPONSOR.test(`${q.question} ${q.answer} ${q.quote}`)) return 'sponsor';
   if (!index.has(q.quote)) return 'quote-not-found';
   return null;

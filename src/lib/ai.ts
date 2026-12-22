@@ -111,3 +111,35 @@ function wrap(base: RawSession): Model {
     },
   };
 }
+
+const AUDIO_OPTIONS = {
+  expectedInputs: [{ type: 'text', languages: ['en'] }, { type: 'audio' }],
+  expectedOutputs: [{ type: 'text', languages: ['en'] }],
+};
+
+/** Can Nano take audio here? (Needs a GPU; not every device can.) */
+export async function audioAvailability(): Promise<AiAvailability> {
+  const lm = api();
+  if (!lm) return 'unsupported';
+  try {
+    return await lm.availability(AUDIO_OPTIONS);
+  } catch {
+    return 'unavailable';
+  }
+}
+
+/** Speech to text on-device: the recording never leaves the computer. */
+export async function transcribe(audio: Blob, instruction: string, signal?: AbortSignal): Promise<string> {
+  const lm = api();
+  if (!lm) throw new Error('The Prompt API is not available in this browser');
+  const s: RawSession = await lm.create({ ...AUDIO_OPTIONS, signal });
+  try {
+    const out: string = await s.prompt(
+      [{ role: 'user', content: [{ type: 'text', value: instruction }, { type: 'audio', value: audio }] }],
+      { signal },
+    );
+    return out.trim();
+  } finally {
+    s.destroy();
+  }
+}

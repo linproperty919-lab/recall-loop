@@ -9,7 +9,8 @@ export default defineConfig({
       'Quiz yourself on YouTube videos you watched, then review them on a spaced schedule. Runs on-device with Gemini Nano.',
     // storage: library + review schedule (local only). sidePanel: the review UI.
     // alarms + notifications: daily "reviews due" reminder and the badge count.
-    permissions: ['storage', 'sidePanel', 'alarms', 'notifications'],
+    // unlimitedStorage: transcripts are kept locally so reviews can ask fresh questions (no install warning).
+    permissions: ['storage', 'unlimitedStorage', 'sidePanel', 'alarms', 'notifications'],
     // Content scripts on youtube.com read the transcript of the video you are watching,
     // only when you click "Review this video".
     host_permissions: ['https://www.youtube.com/*'],

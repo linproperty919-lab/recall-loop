@@ -2,37 +2,36 @@
  * Side panel: review the current video, run due reviews, browse the library.
  * Gemini Nano runs here (an extension page), not in the YouTube tab.
  */
-import { aiAvailability, createModel, type AiAvailability, type Model } from '@/lib/ai';
+import { aiAvailability, type AiAvailability } from '@/lib/ai';
 import { clear, dueLabel, h } from '@/lib/dom';
 import type { GetTranscriptReply, GetVideoReply } from '@/lib/messages';
-import { generateQuiz, type Question } from '@/lib/quiz';
-import { SYSTEM_PROMPT } from '@/lib/schema';
-import { INTERVAL_DAYS, mastery, nextDue, streak, type Card } from '@/lib/srs';
+import { planSession, recapLine, weekRecap } from '@/lib/plan';
+import { generateQuiz } from '@/lib/quiz';
+import { ideasOf } from '@/lib/review';
+import { mastery, nextDue, streak, type Card } from '@/lib/srs';
 import {
   allTopics,
+  answeredToday,
   deleteVideo,
   dueQuestions,
   getCards,
   getSessions,
+  getSettings,
   getVideo,
   getVideos,
   saveFirstQuiz,
-  saveReview,
-  type Answer,
+  saveTranscript,
   type VideoEntry,
 } from '@/lib/storage';
 import { fullText } from '@/lib/transcript';
-
-const app = document.getElementById('app')!;
+import { showFeynman } from './feynman-view';
+import { startSession } from './session';
+import { app, getModel, nav, ui } from './ui';
 const navHome = document.getElementById('nav-home')!;
 const navLibrary = document.getElementById('nav-library')!;
 
 type View = 'home' | 'library';
 let view: View = 'home';
-let busy = false; // true while generating, quizzing or showing results: don't re-render under the user
-let onResults = false;
-let model: Model | null = null;
-let modelPromise: Promise<Model> | null = null;
 
 function setNav(v: View) {
   view = v;
@@ -43,14 +42,14 @@ function setNav(v: View) {
 }
 
 navHome.addEventListener('click', () => {
-  if (busy && !onResults && !confirmLeave()) return;
-  busy = false;
+  if (ui.busy && !ui.onResults && !confirmLeave()) return;
+  ui.busy = false;
   setNav('home');
   renderHome();
 });
 navLibrary.addEventListener('click', () => {
-  if (busy && !onResults && !confirmLeave()) return;
-  busy = false;
+  if (ui.busy && !ui.onResults && !confirmLeave()) return;
+  ui.busy = false;
   setNav('library');
   renderLibrary();
 });
@@ -60,17 +59,6 @@ function confirmLeave(): boolean {
 }
 
 // ---------- model ----------
-
-async function getModel(onProgress?: (f: number) => void): Promise<Model> {
-  if (model) return model;
-  modelPromise ??= createModel({ system: SYSTEM_PROMPT, onDownloadProgress: onProgress }).then((m) => (model = m));
-  try {
-    return await modelPromise;
-  } catch (e) {
-    modelPromise = null;
-    throw e;
-  }
-}
 
 function aiNotice(av: AiAvailability): HTMLElement | null {
   if (av === 'available') return null;
@@ -134,16 +122,17 @@ async function sendToTab<T>(tabId: number, msg: unknown): Promise<T | undefined>
 // ---------- home ----------
 
 async function renderHome() {
-  if (busy) return;
-  const [av, tab, due, videos, cards, sessions] = await Promise.all([
+  if (ui.busy) return;
+  const [av, tab, due, videos, cards, sessions, settings] = await Promise.all([
     aiAvailability(),
     activeTab(),
     dueQuestions(),
     getVideos(),
     getCards(),
     getSessions(),
+    getSettings(),
   ]);
-  if (busy || view !== 'home') return;
+  if (ui.busy || view !== 'home') return;
   clear(app);
   const notice = aiNotice(av);
   if (notice) app.append(notice);
@@ -155,8 +144,8 @@ async function renderHome() {
   if (due.length) {
     dueBox.append(
       h('div', { class: 'big' }, String(due.length)),
-      h('div', { class: 'muted' }, `question${due.length === 1 ? '' : 's'} ready to review from ${new Set(due.map((d) => d.video.videoId)).size} video(s)`),
-      h('div', { style: 'margin-top:10px' }, h('button', { class: 'primary', onclick: () => startReview(due.map((d) => ({ question: d.question, video: d.video })), 'review') }, 'Start review')),
+      h('div', { class: 'muted' }, `idea${due.length === 1 ? '' : 's'} ready to review from ${new Set(due.map((d) => d.video.videoId)).size} video(s). Each gets a new question.`),
+      h('div', { style: 'margin-top:10px' }, h('button', { class: 'primary', onclick: () => startDueReview() }, due.length > settings.sessionSize ? `Start review (${settings.sessionSize} at a time)` : 'Start review')),
     );
   } else {
     dueBox.append(
@@ -181,8 +170,9 @@ async function renderHome() {
       here.append(
         h('div', { class: 'muted small' }, `In your library · ${Math.round(mastery(vc) * 100)}% mastered · next review ${dueLabel(nextDue(vc) ?? Date.now())}`),
         h('div', { class: 'row', style: 'margin-top:10px' },
-          h('button', { class: 'primary', onclick: () => startReview(entry.questions.map((q) => ({ question: q, video: entry })), 'review') }, 'Quiz me again'),
-          h('button', { class: 'secondary', onclick: () => showDetail(entry.videoId) }, 'See questions'),
+          h('button', { class: 'primary', onclick: () => startDueReview(entry.videoId) }, 'Quiz me again'),
+          h('button', { class: 'secondary', onclick: () => showFeynman(entry.videoId) }, 'Explain it back'),
+          h('button', { class: 'secondary', onclick: () => showDetail(entry.videoId) }, 'Details'),
         ),
       );
     } else if (!info) {
@@ -195,10 +185,20 @@ async function renderHome() {
   }
   app.append(here);
 
-  // Progress
+  // Progress: daily goal, streak, this week vs last week
   const days = sessions.filter((s) => s.total > 0).map((s) => s.at);
   const mastered = allCards.filter((c) => c.box >= 3).length;
+  const today = answeredToday(sessions);
+  const goalPct = Math.min(100, Math.round((today / Math.max(1, settings.dailyGoal)) * 100));
   app.append(
+    h('div', { class: 'card' },
+      h('div', { class: 'row', style: 'justify-content:space-between' },
+        h('span', { class: 'small' }, `Today: ${today} / ${settings.dailyGoal} reviews`),
+        h('span', { class: 'small muted' }, today >= settings.dailyGoal ? 'Goal reached ✓' : `${settings.dailyGoal - today} to go`),
+      ),
+      h('div', { class: 'progress' }, h('div', { style: `width:${goalPct}%` })),
+      h('div', { class: 'small muted' }, recapLine(weekRecap(sessions, allCards))),
+    ),
     h('div', { class: 'card stats' },
       h('div', {}, h('div', { class: 'big' }, String(streak(days))), h('div', { class: 'small muted' }, 'day streak')),
       h('div', {}, h('div', { class: 'big' }, String(Object.keys(videos).length)), h('div', { class: 'small muted' }, 'videos')),
@@ -210,7 +210,7 @@ async function renderHome() {
 // ---------- generate ----------
 
 async function reviewThisVideo(tabId: number) {
-  busy = true;
+  ui.busy = true;
   clear(app);
   const label = h('div', { class: 'muted' }, 'Reading the transcript…');
   const bar = h('div', { style: 'width:5%' });
@@ -220,14 +220,14 @@ async function reviewThisVideo(tabId: number) {
   app.append(h('div', { class: 'card' }, h('h2', {}, 'Making your quiz'), label, h('div', { class: 'progress' }, bar), cancel));
 
   const fail = (msg: string) => {
-    busy = false;
+    ui.busy = false;
     clear(app);
     app.append(h('div', { class: 'notice error' }, msg), h('button', { class: 'secondary', onclick: () => renderHome() }, 'Back'));
   };
 
   try {
     const tr = await sendToTab<GetTranscriptReply>(tabId, { type: 'getTranscript' });
-    if (controller.signal.aborted) return void (busy = false, renderHome());
+    if (controller.signal.aborted) return void ((ui.busy = false), renderHome());
     if (!tr) return fail('Could not reach the YouTube tab. Reload it and try again.');
     if (tr.status !== 'ok') return fail(tr.reason);
 
@@ -265,132 +265,43 @@ async function reviewThisVideo(tabId: number) {
       questions: quiz.questions,
     };
     await saveFirstQuiz(entry, []); // keep it even if the quiz is abandoned
-    startReview(entry.questions.map((q) => ({ question: q, video: entry })), 'first', entry);
+    await saveTranscript(entry.videoId, fullText(tr.transcript.segments)); // for fresh questions later
+    startSession({ kind: 'first', video: entry, entries: ideasOf(entry).map((idea) => ({ idea })) });
   } catch (e) {
     if ((e as Error)?.name === 'AbortError') {
-      busy = false;
+      ui.busy = false;
       return void renderHome();
     }
     fail(`Something went wrong: ${(e as Error)?.message ?? e}`);
   }
 }
 
-// ---------- quiz ----------
+// ---------- sessions ----------
 
-interface Item {
-  question: Question;
-  video: VideoEntry;
-}
-
-function startReview(items: Item[], kind: 'first' | 'review', entry?: VideoEntry) {
-  busy = true;
-  onResults = false;
-  const queue = items.slice();
-  const answers: Answer[] = [];
-  const missed = new Set<string>();
-  let i = 0;
-  let relearn = false;
-
-  const show = () => {
-    if (i >= queue.length) {
-      // Relearning: missed questions come back once at the end (the first answer is what counts).
-      if (!relearn && missed.size) {
-        relearn = true;
-        queue.push(...items.filter((it) => missed.has(it.question.id)));
-      } else return void finish();
-    }
-    const it = queue[i]!;
-    const q = it.question;
-    clear(app);
-    const pct = Math.round((i / queue.length) * 100);
-    const opts = h('div', { class: 'options' });
-    const card = h(
-      'div',
-      { class: 'card' },
-      h('div', { class: 'small muted' }, `${relearn && i >= items.length ? 'Try again · ' : ''}${Math.min(i + 1, queue.length)} of ${queue.length} · ${it.video.title}`),
-      h('div', { class: 'progress' }, h('div', { style: `width:${pct}%` })),
-      h('div', { class: 'question' }, q.question),
-      opts,
-    );
-    const buttons = q.options.map((o, j) =>
-      h('button', {
-        class: 'option',
-        onclick: () => {
-          const correct = j === q.answerIndex;
-          if (i < items.length) answers.push({ questionId: q.id, correct });
-          if (!correct) missed.add(q.id);
-          buttons.forEach((b, k) => {
-            b.disabled = true;
-            if (k === q.answerIndex) b.classList.add('correct');
-            else if (k === j) b.classList.add('wrong');
-          });
-          card.append(
-            h('div', { class: 'feedback' },
-              h('strong', {}, correct ? 'Right. ' : 'Not quite. '),
-              q.explanation,
-              q.quote ? h('blockquote', {}, `“${q.quote}”`) : null,
-            ),
-            h('div', { style: 'margin-top:12px' }, h('button', { class: 'primary', onclick: () => { i++; show(); } }, i + 1 < queue.length ? 'Next' : 'Finish')),
-          );
-        },
-      }, `${'ABCD'[j]}. ${o}`),
-    );
-    opts.append(...buttons);
-    app.append(card);
-  };
-
-  const finish = async () => {
-    const right = answers.filter((a) => a.correct).length;
-    let detail: HTMLElement;
-    if (kind === 'first' && entry) {
-      await saveFirstQuiz(entry, answers);
-      detail = h('div', { class: 'muted' }, `Saved to your library under ${entry.topics.join(' and ')}. These ${entry.questions.length} questions come back tomorrow, then less often each time you get them right.`);
-    } else {
-      const updated = await saveReview(answers);
-      const up = updated.filter((c) => c.lastCorrect);
-      const down = updated.length - up.length;
-      const furthest = Math.max(0, ...up.map((c) => INTERVAL_DAYS[c.box]!));
-      detail = h('div', { class: 'muted' },
-        up.length ? `${up.length} moved up${furthest ? `, the longest now waits ${furthest} days` : ''}. ` : '',
-        down ? `${down} missed, back tomorrow.` : 'Nothing missed.',
-      );
-    }
-    const sessions = await getSessions();
-    const st = streak(sessions.filter((s) => s.total > 0).map((s) => s.at));
-    onResults = true;
-    // Stay "busy" on the results screen so storage updates don't re-render over it.
-    clear(app);
-    app.append(
-      h('div', { class: 'card' },
-        h('div', { class: 'big' }, `${right} / ${answers.length}`),
-        h('div', {}, scoreLine(right, answers.length)),
-        h('div', { style: 'margin-top:8px' }, detail),
-        h('div', { class: 'small muted', style: 'margin-top:8px' }, `Streak: ${st} day${st === 1 ? '' : 's'}.`),
-        h('div', { class: 'row', style: 'margin-top:12px' },
-          h('button', { class: 'primary', onclick: () => { busy = false; setNav('home'); renderHome(); } }, 'Done'),
-          h('button', { class: 'secondary', onclick: () => { busy = false; setNav('library'); renderLibrary(); } }, 'Library'),
-        ),
-      ),
-    );
-  };
-
-  show();
-}
-
-function scoreLine(right: number, total: number): string {
-  if (!total) return 'No questions answered.';
-  const r = right / total;
-  if (r === 1) return 'Perfect. That one is sticking.';
-  if (r >= 0.7) return 'Solid. The misses come back sooner so they catch up.';
-  if (r >= 0.4) return 'Halfway there. Short reviews over the next few days will make the difference.';
-  return "Tough one. That's normal right after a video; the spaced reviews are where it sticks.";
+/** Due ideas, interleaved, in sessions of about `sessionSize`, with "keep going" for the rest. */
+async function startDueReview(videoId?: string) {
+  const [due, videos, settings] = await Promise.all([dueQuestions(Date.now(), videoId), getVideos(), getSettings()]);
+  if (!due.length) return renderHome();
+  const library = Object.values(videos);
+  const plan = (items: typeof due) => planSession(items, library, videoId ? items.length : settings.sessionSize);
+  const first = plan(due);
+  let later = first.later;
+  startSession({
+    kind: 'review',
+    entries: first.now,
+    remaining: async () => {
+      const next = { now: later.slice(0, settings.sessionSize), rest: later.slice(settings.sessionSize) };
+      later = next.rest;
+      return next.now;
+    },
+  });
 }
 
 // ---------- library ----------
 
 async function renderLibrary() {
   const [videos, cards] = await Promise.all([getVideos(), getCards()]);
-  if (view !== 'library' || busy) return;
+  if (view !== 'library' || ui.busy) return;
   clear(app);
   const list = Object.values(videos).sort((a, b) => b.addedAt - a.addedAt);
   if (!list.length) {
@@ -423,6 +334,8 @@ function videoRow(v: VideoEntry, cards: Card[]): HTMLElement {
   );
 }
 
+const LEVEL = ['Level 1: pick the answer', 'Level 2: pick the answer', 'Level 3: type it', 'Level 4: explain it', 'Level 5: apply and connect', 'Level 6: apply and connect'];
+
 async function showDetail(videoId: string) {
   const [v, cards] = await Promise.all([getVideo(videoId), getCards()]);
   if (!v) return renderLibrary();
@@ -438,7 +351,8 @@ async function showDetail(videoId: string) {
       v.summary ? h('div', {}, v.summary) : null,
       h('div', { class: 'small muted', style: 'margin-top:8px' }, `${Math.round(mastery(vc) * 100)}% mastered · next review ${dueLabel(nextDue(vc) ?? Date.now())}`),
       h('div', { class: 'row', style: 'margin-top:12px' },
-        h('button', { class: 'primary', onclick: () => startReview(v.questions.map((q) => ({ question: q, video: v })), 'review') }, 'Quiz me now'),
+        h('button', { class: 'primary', onclick: () => startDueReview(v.videoId) }, 'Quiz me now'),
+        h('button', { class: 'secondary', onclick: () => showFeynman(v.videoId) }, 'Explain it back'),
         h('a', { class: 'secondary', href: `https://www.youtube.com/watch?v=${encodeURIComponent(v.videoId)}`, target: '_blank', rel: 'noopener' }, 'Open video'),
         h('button', {
           class: 'secondary',
@@ -451,10 +365,10 @@ async function showDetail(videoId: string) {
       ),
     ),
     h('div', { class: 'card' },
-      h('h2', {}, 'Questions'),
-      h('ol', { class: 'qlist' }, ...v.questions.map((q) => {
-        const c = vc.find((x) => x.id === q.id);
-        return h('li', {}, h('div', {}, q.question), h('div', { class: 'small muted' }, `${q.options[q.answerIndex]}${c ? ` · next ${dueLabel(c.due)}` : ''}`));
+      h('h2', {}, 'Key ideas'),
+      h('ol', { class: 'qlist' }, ...ideasOf(v).map((idea) => {
+        const c = vc.find((x) => x.id === idea.id);
+        return h('li', {}, h('div', {}, idea.statement), h('div', { class: 'small muted' }, c ? `${LEVEL[Math.min(c.box, LEVEL.length - 1)]} · next ${dueLabel(c.due)}` : ''));
       })),
     ),
   );
@@ -468,15 +382,19 @@ browser.runtime.onMessage.addListener((msg: { type?: string }) => {
   if (msg?.type === 'videoChanged' && view === 'home') renderHome();
 });
 browser.storage.onChanged.addListener(() => {
-  if (!busy) (view === 'home' ? renderHome() : renderLibrary());
+  if (!ui.busy) (view === 'home' ? renderHome() : renderLibrary());
 });
 
-const params = new URLSearchParams(location.search);
-if (params.get('view') === 'review') {
-  dueQuestions().then((due) => {
-    if (due.length) startReview(due.map((d) => ({ question: d.question, video: d.video })), 'review');
-    else renderHome();
-  });
-} else {
+nav.home = () => {
+  setNav('home');
   renderHome();
-}
+};
+nav.library = () => {
+  setNav('library');
+  renderLibrary();
+};
+nav.detail = (id) => showDetail(id);
+
+const params = new URLSearchParams(location.search);
+if (params.get('view') === 'review') startDueReview();
+else renderHome();

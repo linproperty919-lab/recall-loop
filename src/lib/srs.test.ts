@@ -43,3 +43,34 @@ describe('spaced review', () => {
     expect(streak([d(3)], now)).toBe(0);
   });
 });
+
+describe('grades', () => {
+  it('maps answers and confidence to grades', async () => {
+    const { gradeFrom } = await import('./srs');
+    expect(gradeFrom('correct', true)).toBe('up');
+    expect(gradeFrom('correct', undefined)).toBe('up');
+    expect(gradeFrom('correct', false)).toBe('hold');
+    expect(gradeFrom('partly', true)).toBe('hold');
+    expect(gradeFrom('incorrect', true)).toBe('reset');
+  });
+  it('hold keeps the box and halves the gap', () => {
+    let c = { ...newCard('a', 'v', true, now), box: 3 };
+    c = review(c, 'hold', now);
+    expect(c.box).toBe(3);
+    expect(Math.round((c.due - startOfDay(now)) / 86_400_000)).toBe(8);
+  });
+  it('remembers recent questions and confident misses', () => {
+    let c = newCard('a', 'v', true, now);
+    c = review(c, 'reset', now, { asked: 'Q1', confidentMiss: true });
+    c = review(c, 'up', now, { asked: 'Q2' });
+    expect(c.asked).toEqual(['Q1', 'Q2']);
+    expect(c.confidentMisses).toBe(1);
+  });
+  it('interleaves videos', async () => {
+    const { interleave } = await import('./srs');
+    const items = ['a', 'a', 'a', 'b', 'b', 'c'].map((videoId, i) => ({ videoId, i }));
+    const order = interleave(items).map((x) => x.videoId);
+    expect(order).toHaveLength(6);
+    for (let i = 1; i < order.length; i++) expect(order[i]).not.toBe(order[i - 1]);
+  });
+});

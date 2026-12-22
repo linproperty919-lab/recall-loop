@@ -21,6 +21,8 @@ export interface Question {
   answerIndex: number;
   explanation: string;
   quote: string;
+  /** The key idea this question tests; reviews ask fresh questions about it. */
+  idea: string;
   /** Which transcript chunk it came from (0-based), roughly where in the video. */
   part: number;
 }
@@ -113,6 +115,7 @@ function toQuestion(raw: RawQuestion, id: string, part: number, random: () => nu
       .trim()
       .replace(/\b(the|this) (transcript|passage|text)\b/gi, (m) => (m[0] === m[0]!.toUpperCase() ? 'The video' : 'the video')),
     quote: raw.quote.trim(),
+    idea: (typeof raw.idea === 'string' && raw.idea.trim()) || raw.explanation.trim(),
     part,
   };
 }

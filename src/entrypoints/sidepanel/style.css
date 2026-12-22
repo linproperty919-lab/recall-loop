@@ -64,3 +64,14 @@ details.topic summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 .chip { display: inline-block; background: var(--violet-soft); color: var(--violet); border-radius: 999px; padding: 2px 8px; font-size: 12px; margin-right: 4px; }
 ol.qlist { padding-left: 18px; }
 ol.qlist li { margin-bottom: 8px; }
+.option.picked { border-color: var(--violet); }
+.confidence { margin-top: 12px; }
+textarea { width: 100%; font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; resize: vertical; }
+textarea:focus { outline: none; border-color: var(--violet); }
+.ideas { margin-top: 10px; }
+.ideas ul { margin: 4px 0 0; padding-left: 18px; }
+.ideas li { margin-bottom: 6px; }
+.ideas.good li::marker { color: var(--ok); }
+.ideas.partly li::marker { color: var(--violet); }
+.ideas.missed li::marker { color: var(--bad); }
+.notice ul { margin: 4px 0; padding-left: 18px; }

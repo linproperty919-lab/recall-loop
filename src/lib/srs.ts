@@ -21,6 +21,24 @@ export interface Card {
   lapses: number;
   lastReviewed?: number;
   lastCorrect?: boolean;
+  /** Last few questions asked about this idea, so fresh questions don't repeat. */
+  asked?: string[];
+  /** Times the learner was sure and still wrong (the strongest "review this" signal). */
+  confidentMisses?: number;
+}
+
+/**
+ * How an answer moves a card:
+ *  up    = right and sure: next box
+ *  hold  = right but unsure, or partly right: same box, back in half the usual gap
+ *  reset = wrong: box 0, back tomorrow
+ */
+export type Grade = 'up' | 'hold' | 'reset';
+
+export function gradeFrom(result: 'correct' | 'partly' | 'incorrect', sure: boolean | undefined): Grade {
+  if (result === 'incorrect') return 'reset';
+  if (result === 'partly' || sure === false) return 'hold';
+  return 'up';
 }
 
 export function startOfDay(ms: number): number {
@@ -40,18 +58,37 @@ export function newCard(id: string, videoId: string, correct: boolean, now = Dat
   return { id, videoId, box: 0, due: addDays(now, INTERVAL_DAYS[0]), reps: 1, lapses: correct ? 0 : 1, lastReviewed: now, lastCorrect: correct };
 }
 
-/** Apply one review answer. */
-export function review(card: Card, correct: boolean, now = Date.now()): Card {
-  const box = correct ? Math.min(card.box + 1, MAX_BOX) : 0;
+/** Apply one review answer (`true`/`false` = up/reset, for the first quiz and old callers). */
+export function review(card: Card, grade: Grade | boolean, now = Date.now(), extra: { asked?: string; confidentMiss?: boolean } = {}): Card {
+  const g: Grade = grade === true ? 'up' : grade === false ? 'reset' : grade;
+  const box = g === 'up' ? Math.min(card.box + 1, MAX_BOX) : g === 'reset' ? 0 : card.box;
+  const days = g === 'hold' ? Math.max(1, Math.ceil(INTERVAL_DAYS[box]! / 2)) : INTERVAL_DAYS[box]!;
+  const asked = extra.asked ? [...(card.asked ?? []), extra.asked].slice(-6) : card.asked;
   return {
     ...card,
     box,
-    due: addDays(now, INTERVAL_DAYS[box]!),
+    due: addDays(now, days),
     reps: card.reps + 1,
-    lapses: card.lapses + (correct ? 0 : 1),
+    lapses: card.lapses + (g === 'reset' ? 1 : 0),
     lastReviewed: now,
-    lastCorrect: correct,
+    lastCorrect: g !== 'reset',
+    asked,
+    confidentMisses: (card.confidentMisses ?? 0) + (extra.confidentMiss ? 1 : 0),
   };
+}
+
+/** Interleave: order due cards so the same video rarely appears twice in a row. */
+export function interleave<T extends { videoId: string }>(items: T[]): T[] {
+  const groups = new Map<string, T[]>();
+  for (const it of items) groups.set(it.videoId, [...(groups.get(it.videoId) ?? []), it]);
+  const out: T[] = [];
+  let last = '';
+  while (out.length < items.length) {
+    const pick = [...groups.entries()].filter(([, g]) => g.length).sort((a, b) => (a[0] === last ? 1 : 0) - (b[0] === last ? 1 : 0) || b[1].length - a[1].length)[0]!;
+    out.push(pick[1].shift()!);
+    last = pick[0];
+  }
+  return out;
 }
 
 export function isDue(card: Card, now = Date.now()): boolean {

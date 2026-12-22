@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Recall Loop: microphone</title>
+    <style>
+      body { font: 15px/1.5 system-ui, sans-serif; max-width: 420px; margin: 80px auto; padding: 0 20px; color-scheme: light dark; }
+      button { font: inherit; padding: 10px 16px; border-radius: 10px; border: 0; background: #6d4aff; color: #fff; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <h1>Speak your answers</h1>
+    <p>Recall Loop can turn what you say into text with Gemini Nano, right on this computer. Your voice is never uploaded.</p>
+    <p>Chrome needs your OK once. Click the button, then choose <strong>Allow</strong>.</p>
+    <button id="allow">Allow microphone</button>
+    <p id="status"></p>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
