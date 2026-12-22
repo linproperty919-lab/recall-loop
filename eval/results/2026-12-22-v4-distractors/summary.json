@@ -1,0 +1,39 @@
+{
+  "summary": {
+    "videos": 1,
+    "transcriptOk": 1,
+    "transcriptNone": 0,
+    "transcriptError": 0,
+    "quizzed": 1,
+    "fullQuizzes": 1,
+    "totalKept": 4,
+    "totalGenerated": 5,
+    "keepRate": 0.8,
+    "longestIsAnswer": 0.25,
+    "medianSeconds": 28.8,
+    "maxSeconds": 28.8,
+    "dropped": {},
+    "sources": {
+      "capture": 1
+    }
+  },
+  "videos": [
+    {
+      "videoId": "vo4pMVb0R6M",
+      "title": "Intro to Psychology: Crash Course Psychology #1",
+      "minutes": 11,
+      "transcript": "ok",
+      "errors": [],
+      "source": "capture",
+      "estTokens": 3043,
+      "chunks": 1,
+      "target": 4,
+      "kept": 4,
+      "generated": 5,
+      "keepRate": 0.8,
+      "dropped": {},
+      "longestIsAnswer": 0.25,
+      "seconds": 28.8
+    }
+  ]
+}

@@ -104,7 +104,11 @@ function aiNotice(av: AiAvailability): HTMLElement | null {
 
 // ---------- tabs ----------
 
+// ?tab=<id> pins the panel to one tab (used by the smoke test, which opens the panel as a page).
+const pinnedTab = Number(new URLSearchParams(location.search).get('tab')) || undefined;
+
 async function activeTab() {
+  if (pinnedTab) return browser.tabs.get(pinnedTab);
   const [tab] = await browser.tabs.query({ active: true, lastFocusedWindow: true });
   return tab;
 }

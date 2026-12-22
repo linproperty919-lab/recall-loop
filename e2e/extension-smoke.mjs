@@ -1,0 +1,79 @@
+// Loads the built extension in Chromium with a fake YouTube page and a fake Gemini Nano, then
+// drives the side panel: Review this video -> answer the quiz -> results -> library -> due review.
+//   npm run build && node e2e/extension-smoke.mjs
+import { chromium } from 'playwright';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+
+const ext = resolve(import.meta.dirname, '../.output/chrome-mv3');
+const sentences = Array.from({ length: 60 }, (_, i) => `Fact ${i}: spaced practice over several days beats cramming the night before an exam number ${i}.`);
+const json3 = JSON.stringify({ events: sentences.map((s, i) => ({ tStartMs: i * 4000, segs: [{ utf8: s }] })) });
+const page = `<!doctype html><title>Spacing - YouTube</title><div id="movie_player"></div><script>
+  const pr = { videoDetails: { videoId: 'abc123', title: 'Why spacing works', author: 'Fake Channel', lengthSeconds: '600' },
+    captions: { playerCaptionsTracklistRenderer: { captionTracks: [{ baseUrl: '/api/timedtext?v=abc123&lang=en', languageCode: 'en' }] } } };
+  const p = document.getElementById('movie_player');
+  p.getPlayerResponse = () => pr; p.getOption = () => ({}); p.loadModule = () => {}; p.unloadModule = () => {};
+  p.setOption = (m, k, v) => { if (v && v.languageCode) setTimeout(() => fetch('/api/timedtext?v=abc123&lang=en&pot=T'), 100); };
+</script>`;
+// Fake Nano for extension pages.
+const fakeNano = () => {
+  const q = (i) => ({ quote: `Fact ${i}: spaced practice over several days beats cramming the night before an exam number ${i}.`,
+    question: ['Why does memory fade', 'What makes reviews stick', 'How often should learners revisit', 'Which habit beats cramming', 'When should the first review happen', 'Who benefits from retrieval'][i % 6] + ` (${i})?`, answer: `Right answer ${i}`,
+    wrong: [`Wrong one ${i}`, `Wrong two ${i}`, `Wrong three ${i}`, `Wrong four ${i}`], explanation: 'Because spacing works.' });
+  globalThis.LanguageModel = {
+    availability: async () => 'available',
+    create: async () => { const s = { contextWindow: 9216, measureContextUsage: async (t) => t.length / 4, clone: async () => s, destroy() {},
+      prompt: async (t) => t.includes('"topics"') ? JSON.stringify({ summary: 'Spacing beats cramming.', topics: ['learning science'] })
+        : JSON.stringify({ questions: [0, 1, 2, 3, 4].map((i) => q(i)) }) }; return s; },
+  };
+};
+
+const ctx = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), 'rl-')), {
+  ...(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : { channel: 'chromium' }),
+  headless: true,
+  args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`],
+});
+await ctx.route('https://www.youtube.com/**', (route) => {
+  const u = new URL(route.request().url());
+  if (u.pathname === '/watch') return route.fulfill({ contentType: 'text/html', body: page });
+  if (u.pathname === '/api/timedtext') return route.fulfill({ contentType: 'application/json', body: u.searchParams.get('pot') ? json3 : '' });
+  return route.fulfill({ status: 404, body: '' });
+});
+let sw = ctx.serviceWorkers()[0] ?? (await ctx.waitForEvent('serviceworker'));
+const extId = new URL(sw.url()).host;
+const yt = await ctx.newPage();
+await yt.goto('https://www.youtube.com/watch?v=abc123');
+await yt.waitForTimeout(500);
+const tabId = await sw.evaluate(async () => (await chrome.tabs.query({ url: 'https://www.youtube.com/*' }))[0].id);
+
+const panel = await ctx.newPage();
+await panel.addInitScript(fakeNano);
+await panel.goto(`chrome-extension://${extId}/sidepanel.html?tab=${tabId}`);
+const fail = async (m) => { console.error('FAIL:', m, '\n', (await panel.textContent('main'))?.slice(0, 500)); await ctx.close(); process.exit(1); };
+
+await panel.getByRole('button', { name: 'Review this video' }).click({ timeout: 10_000 }).catch(() => fail('no Review button'));
+await panel.locator('.question').first().waitFor({ timeout: 20_000 }).catch(() => fail('quiz did not start'));
+const total = Number((await panel.locator('.small.muted').first().textContent()).match(/of (\d+)/)?.[1]);
+// Answer every question: first option each time (some right, some wrong), then the relearn round.
+for (let i = 0; i < 30; i++) {
+  if (await panel.getByText(/^\d+ \/ \d+$/).count()) break;
+  await panel.locator('.option').first().click();
+  await panel.getByRole('button', { name: /Next|Finish/ }).click();
+}
+const score = await panel.locator('.big').first().textContent();
+if (!/^\d+ \/ \d+$/.test(score ?? '')) await fail('no results screen');
+await panel.locator('#app').getByRole('button', { name: 'Library' }).click();
+await panel.getByText('Why spacing works').waitFor({ timeout: 5000 }).catch(() => fail('video not in library'));
+const topic = await panel.locator('details.topic summary').first().textContent();
+// Jump a day ahead: every card should be due.
+await sw.evaluate(async () => {
+  const { cards } = await chrome.storage.local.get('cards');
+  for (const c of Object.values(cards)) c.due = Date.now() - 1000;
+  await chrome.storage.local.set({ cards });
+});
+await panel.locator('#nav-home').click();
+await panel.getByRole('button', { name: 'Start review' }).waitFor({ timeout: 5000 }).catch(() => fail('no due reviews'));
+const badge = await sw.evaluate(() => chrome.action.getBadgeText({}));
+console.log(`ok: quiz of ${total}, results ${score}, library topic "${topic?.trim()}", badge "${badge}"`);
+await ctx.close();

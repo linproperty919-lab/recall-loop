@@ -18,3 +18,4 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e:fake
+      - run: npm run e2e:ext

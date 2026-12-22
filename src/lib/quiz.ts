@@ -109,7 +109,9 @@ function toQuestion(raw: RawQuestion, id: string, part: number, random: () => nu
     question: tidyQuestion(raw.question),
     options,
     answerIndex: options.indexOf(correct),
-    explanation: raw.explanation.trim().replace(/\b(the|this) (transcript|passage|text)\b/gi, 'the video'),
+    explanation: raw.explanation
+      .trim()
+      .replace(/\b(the|this) (transcript|passage|text)\b/gi, (m) => (m[0] === m[0]!.toUpperCase() ? 'The video' : 'the video')),
     quote: raw.quote.trim(),
     part,
   };

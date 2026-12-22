@@ -1,0 +1,106 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "CrashCourse",
+    "lengthSeconds": 654,
+    "title": "Intro to Psychology: Crash Course Psychology #1"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 3,
+        "explanation": "the video highlights the inherent difficulty in comprehending the human mind due to its complexity; it is a major frontier of scientific inquiry.",
+        "id": "vo4pMVb0R6M:0",
+        "options": [
+          "External factors have little influence on mental processes.",
+          "Understanding the mind is a relatively straightforward process.",
+          "Simple biological processes fully explain how minds operate.",
+          "Our minds are extremely complex and difficult to fully grasp."
+        ],
+        "part": 0,
+        "question": "What makes the human mind so complex and challenging to fully understand?",
+        "quote": "Excluding other human minds, your mind is the most complicated piece of the universe..."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "the video emphasizes psychology's breadth, noting diverse questions, methods, and schools of thought.",
+        "id": "vo4pMVb0R6M:1",
+        "options": [
+          "Psychology is concerned only with observable behaviors.",
+          "Psychology primarily relies on mathematical models.",
+          "Psychology is a highly diverse field with many approaches.",
+          "Psychology is a relatively narrow discipline with few approaches."
+        ],
+        "part": 0,
+        "question": "What distinguishes psychology from other sciences?",
+        "quote": "Psychology is one of the most wildly diverse sciences in terms of the questions it proposes..."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "Free association, championed by Freud, was central to unlocking the unconscious via patient-generated associations.",
+        "id": "vo4pMVb0R6M:2",
+        "options": [
+          "Free association allowed patients to uncover unconscious thoughts.",
+          "Mindfulness meditation promoted present-moment awareness.",
+          "Structured therapy focused on specific behavioral changes.",
+          "Behavioral therapy emphasized systematic reinforcement."
+        ],
+        "part": 0,
+        "question": "What therapeutic technique did Freud develop that became a cornerstone of psychoanalysis?",
+        "quote": "Freud encouraged his patients to talk freely about whatever came to mind, to free associate."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "Behaviorism shifted the focus to observable actions, rejecting introspection as a method of studying the mind.",
+        "id": "vo4pMVb0R6M:3",
+        "options": [
+          "Functionalism emphasized the purpose of behaviors.",
+          "Humanism emphasized personal growth and self-actualization.",
+          "Behaviorism emphasized observable behaviors and their outcomes.",
+          "Structuralism focused on the mental structures of consciousness."
+        ],
+        "part": 0,
+        "question": "Which school of thought focused on observable behaviors as the primary subject of study?",
+        "quote": "next big shake-up rolled in during the first half of the 20th century"
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "generated": 5,
+      "ms": {
+        "questions": 27167,
+        "topics": 1644,
+        "total": 28811
+      },
+      "promptTokens": [
+        2745
+      ],
+      "repairedQuotes": 1,
+      "target": 4
+    },
+    "summary": "This video introduces the complexity of the human mind and distinguishes psychology from other sciences, highlighting key schools of thought.",
+    "topics": [
+      "Psychology",
+      "Behaviorism"
+    ]
+  },
+  "startedAt": "2026-12-22T02:21:06.846Z",
+  "totalMs": 36624,
+  "transcript": {
+    "chars": 12172,
+    "estTokens": 3043,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 362,
+    "segments": 150,
+    "source": "capture",
+    "status": "ok",
+    "text": "That dream about the dinosaur in the leotard, those times that you said that thing that you know you shouldn't have said"
+  },
+  "videoId": "vo4pMVb0R6M",
+  "url": "https://www.youtube.com/watch?v=vo4pMVb0R6M"
+}
