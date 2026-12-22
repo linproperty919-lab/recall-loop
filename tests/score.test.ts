@@ -13,7 +13,7 @@ const ok = (id: string, kept: number, generated: number, ms: number): EvalRecord
     questions: Array.from({ length: kept }, (_, i) => ({ id: `${id}:${i}`, question: 'q', options: ['a', 'b', 'c', 'd'], answerIndex: 0, explanation: '', quote: '', part: 0 })),
     summary: '',
     topics: ['X'],
-    stats: { chunks: 1, chunkChars: 1, target: 3, generated, dropped: { 'quote-not-found': generated - kept }, promptTokens: [], contextWindow: 9000, ms: { questions: ms, topics: 0, total: ms }, errors: [] },
+    stats: { chunks: 1, chunkChars: 1, target: 3, generated, repairedQuotes: 0, dropped: { 'quote-not-found': generated - kept }, promptTokens: [], contextWindow: 9000, ms: { questions: ms, topics: 0, total: ms }, errors: [] },
   },
   totalMs: ms,
 });

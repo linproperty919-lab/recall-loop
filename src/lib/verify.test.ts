@@ -64,3 +64,17 @@ describe('sponsor filter', () => {
     expect(checkQuestion({ question: 'What do the first 200 viewers get?', answer: '20% off', wrong: ['a', 'b', 'c'], explanation: 'x', quote: 'the first 200 of you to sign up will get 20% off' }, i)).toBe('sponsor');
   });
 });
+
+describe('quote repair', () => {
+  const t = 'We pretend that what we do does not have an effect on people. We do that in our personal lives. We do that corporate.';
+  const i = new QuoteIndex(t);
+  it('swaps a paraphrased quote for the real words', () => {
+    expect(i.repair('We pretend that what we do doesn\'t have an impact on other people. We do that in our personal lives.')).toBe(
+      'We pretend that what we do does not have an effect on people. We do that in our personal lives.',
+    );
+  });
+  it('keeps verbatim quotes and rejects invented ones', () => {
+    expect(i.repair('We do that in our personal lives.')).toBe('We do that in our personal lives.');
+    expect(i.repair('Courage comes from the Latin word for heart, cor.')).toBeNull();
+  });
+});

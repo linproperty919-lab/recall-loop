@@ -1,0 +1,178 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "Veritasium",
+    "lengthSeconds": 1634,
+    "title": "The Most Misunderstood Concept in Physics"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 0,
+        "explanation": "The quote highlights the balance between incoming and outgoing energy, indicating a fundamental principle of Earth's energy budget.",
+        "id": "DxL2HoqLbyA:0",
+        "options": [
+          "Energy balance at Earth is maintained by radiation and absorption.",
+          "The sun's intensity dictates how much energy Earth retains.",
+          "The amount is not important because Earth generates its own energy.",
+          "The amount of energy is determined by Earth's atmospheric composition."
+        ],
+        "part": 0,
+        "question": "What determines the amount of energy Earth reflects back into space, considering the energy it receives from the sun?",
+        "quote": "Every day, the earth gets a certain amount of energy from the sun. And then how much energy does the earth radiate back into space relative to that amount that it gets from the sun?"
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "Carnot's engine's efficiency is determined by the temperature difference between its hot and cold reservoirs, regardless of its construction.",
+        "id": "DxL2HoqLbyA:1",
+        "options": [
+          "Efficiency depends primarily on the temperatures of hot and cold sides.",
+          "Efficiency is directly related to the engine's size.",
+          "Efficiency depends greatly on piston material strength.",
+          "Efficiency relies on the number of cycles per second."
+        ],
+        "part": 0,
+        "question": "What are the key factors affecting the efficiency of a heat engine according to Carnot's ideal engine?",
+        "quote": "The efficiency of an ideal heat engine doesn't depend on the materials or the design of the engine, but fundamentally on the temperatures of the hot and cold sides."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The ideal engine is reversible, implying 100% efficiency, which is unattainable due to practical limitations like irreversible processes.",
+        "id": "DxL2HoqLbyA:2",
+        "options": [
+          "Carnot's engine is 100% efficient, but theoretically not achievable.",
+          "Carnot's engine achieves 100% efficiency through friction reduction.",
+          "Carnot's engine is only efficient during its initial state.",
+          "Carnot's engine requires a specific piston material to operate."
+        ],
+        "part": 0,
+        "question": "What is the efficiency of Carnot's ideal engine, and why is it a theoretical maximum?",
+        "quote": "Since it's fully reversible, you can always undo what you did. So what is the efficiency of this engine?"
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The second law dictates that energy cannot be created nor destroyed, only transformed, and that disorder (entropy) generally increases.",
+        "id": "DxL2HoqLbyA:3",
+        "options": [
+          "Energy losses reduce efficiency but never change in the entire Universe.",
+          "The second law suggests a decreasing order of the Universe.",
+          "Energy can be destroyed, but the Universe’s amount always stays the same.",
+          "The total energy of the universe remains constant, and entropy increases."
+        ],
+        "part": 0,
+        "question": "What are the two primary consequences of the second law of thermodynamics for the universe?",
+        "quote": "First, the energy of the universe is constant. And second, the entropy of the universe tends to a maximum."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The Rubik's Cube analogy effectively demonstrates how random actions lead to a more disordered state, paralleling entropy increase.",
+        "id": "DxL2HoqLbyA:4",
+        "options": [
+          "A completed puzzle illustrates lower entropy from a messy pile of parts.",
+          "A billiard game represents the efficient use of stored energy.",
+          "A Rubik's Cube illustrates increasing disorder over randomized turns.",
+          "A complex equation shows how disorder is mathematically fixed."
+        ],
+        "part": 0,
+        "question": "What analogy illustrates how entropy increases over time in a closed system?",
+        "quote": "Think of it like this Rubik's cube. Right now, it is completely solved, but I'm gonna close my eyes and make some turns at random. If I keep doing this, it will get further and further from being solved."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The air conditioning example illustrates how entropy increases locally by necessitating energy input from elsewhere.",
+        "id": "DxL2HoqLbyA:5",
+        "options": [
+          "It is irrelevant to how appliances operate.",
+          "It increases the amount of usable energy available.",
+          "It makes energy disappear, requiring a larger input.",
+          "Air conditioning decreases entropy by increasing it elsewhere."
+        ],
+        "part": 1,
+        "question": "How does this tendency influence the efficiency of processes like air conditioning?",
+        "quote": "The natural tendency of energy is to spread out and for things to get messier."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The Sun’s continuous influx of low entropy energy prevents complete entropy increase on Earth.",
+        "id": "DxL2HoqLbyA:6",
+        "options": [
+          "The Sun provides a constant stream of low-entropy energy.",
+          "Geological processes counteract entropy increases.",
+          "Earth's atmosphere maintains a stable environment.",
+          "Wind and water redistribute energy effectively."
+        ],
+        "part": 1,
+        "question": "Why doesn't Earth's entropy increase endlessly, leading to a lifeless state?",
+        "quote": "Earth is not a closed system, because we have the sun."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "Gravity's ability to clump matter resulted in a more ordered, lower entropy state.",
+        "id": "DxL2HoqLbyA:7",
+        "options": [
+          "Gravitational forces promoted uniform distribution of energy.",
+          "Gravity increases energy dispersal, creating chaos.",
+          "Gravity always leads to destructive events.",
+          "Gravity caused matter to clump, reducing entropy."
+        ],
+        "part": 1,
+        "question": "How does gravity contribute to the low entropy of the early universe?",
+        "quote": "Gravity tends to clump matter together."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "Life accelerates the inevitable increase of entropy by converting concentrated energy into dispersed energy.",
+        "id": "DxL2HoqLbyA:8",
+        "options": [
+          "Life is completely unaffected by the second law of thermodynamics.",
+          "Life creates order from disorder.",
+          "Life conserves energy and decreases entropy.",
+          "Life converts low entropy into high entropy."
+        ],
+        "part": 1,
+        "question": "In what way does life contribute to the increase of entropy?",
+        "quote": "Life offers a way to accelerate that natural tendency."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 2,
+      "contextWindow": 9216,
+      "dropped": {
+        "quote-not-found": 1
+      },
+      "errors": [],
+      "generated": 12,
+      "ms": {
+        "questions": 56903,
+        "topics": 1995,
+        "total": 58898
+      },
+      "promptTokens": [
+        3103,
+        2594
+      ],
+      "target": 9
+    },
+    "summary": "The video explains thermodynamics, including energy balance, engine efficiency, entropy, and its role in the universe and life.",
+    "topics": [
+      "Physics",
+      "Thermodynamics"
+    ]
+  },
+  "startedAt": "2026-12-22T02:13:01.282Z",
+  "totalMs": 59792,
+  "transcript": {
+    "chars": 23472,
+    "estTokens": 5868,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 400,
+    "segments": 566,
+    "source": "capture",
+    "status": "ok",
+    "text": "- This is a video about one of the most important, yet least understood concepts in all of physics. It governs everythin"
+  },
+  "videoId": "DxL2HoqLbyA",
+  "url": "https://www.youtube.com/watch?v=DxL2HoqLbyA"
+}

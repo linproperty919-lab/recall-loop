@@ -38,23 +38,64 @@ function trigrams(words: string[]): string[] {
 /** Index of a transcript for repeated quote lookups. */
 export class QuoteIndex {
   private readonly norm: string;
-  private readonly grams: Set<string>;
+  private readonly tokens: string[]; // original words, as shown to the user
+  private readonly normTokens: string[]; // same positions, normalized ('' for punctuation)
+  private readonly keep: number[]; // positions with a non-empty normalized token
+  private readonly gramPos = new Map<string, number[]>(); // trigram -> index into `keep`
+
   constructor(text: string) {
     this.norm = normalize(text);
-    this.grams = new Set(trigrams(this.norm.split(' ')));
+    this.tokens = text.split(/\s+/).filter(Boolean);
+    this.normTokens = this.tokens.map((t) => normalize(t).replace(/ /g, ''));
+    this.keep = this.normTokens.flatMap((t, i) => (t ? [i] : []));
+    const w = this.keep.map((i) => this.normTokens[i]!);
+    trigrams(w).forEach((g, i) => this.gramPos.set(g, [...(this.gramPos.get(g) ?? []), i]));
   }
+
+  /**
+   * The transcript passage that best matches a (possibly paraphrased) quote, and how well:
+   * score = share of the quote's word trigrams found in that passage (1 = verbatim).
+   */
+  match(quote: string): { score: number; text: string } {
+    const q = quote.split(/\s+/).map((t) => normalize(t).replace(/ /g, '')).filter(Boolean);
+    if (q.length < 4) return { score: 0, text: '' };
+    const grams = trigrams(q);
+    const starts = new Set<number>();
+    grams.forEach((g, o) => this.gramPos.get(g)?.forEach((p) => starts.add(Math.max(0, p - o))));
+    let best = { score: 0, text: '' };
+    const w = this.keep.map((i) => this.normTokens[i]!);
+    for (const st of starts) {
+      const span = w.slice(st, st + q.length + 3); // a little slack for inserted words
+      const have = new Set(trigrams(span));
+      const score = grams.filter((g) => have.has(g)).length / grams.length;
+      if (score > best.score) {
+        const from = this.keep[st]!;
+        const to = this.keep[Math.min(st + q.length, this.keep.length) - 1]!;
+        best = { score, text: this.tokens.slice(from, to + 1).join(' ') };
+      }
+    }
+    return best;
+  }
+
   /**
    * True if the quote is on the page: an exact (normalized) match, or at least 60% of its
-   * word trigrams appear (auto captions and a small model's copying both blur exact wording).
+   * word trigrams appear together (auto captions and a small model's copying both blur wording).
    */
   has(quote: string): boolean {
     const q = normalize(quote);
-    const words = q.split(' ').filter(Boolean);
-    if (words.length < 4) return false;
+    if (q.split(' ').filter(Boolean).length < 4) return false;
     if (this.norm.includes(q)) return true;
-    const grams = trigrams(words);
-    const hit = grams.filter((g) => this.grams.has(g)).length;
-    return hit / grams.length >= 0.6;
+    return this.match(quote).score >= 0.6;
+  }
+
+  /**
+   * Swap a loosely copied quote for the real transcript words, so what we show is verbatim.
+   * Returns null if nothing in the transcript is close enough (under 40% trigram overlap).
+   */
+  repair(quote: string): string | null {
+    if (this.norm.includes(normalize(quote)) && normalize(quote).split(' ').length >= 4) return quote;
+    const m = this.match(quote);
+    return m.score >= 0.4 ? m.text : null;
   }
 }
 

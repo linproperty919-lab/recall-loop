@@ -12,7 +12,7 @@
 import type { Model } from './ai';
 import { QUESTIONS_SCHEMA, TOPICS_SCHEMA, questionsPrompt, topicsPrompt } from './schema';
 import { chunkText, questionTarget } from './transcript';
-import { QuoteIndex, checkQuestion, normalize, parseJson, similarity, tidyQuestion, type DropReason, type RawQuestion } from './verify';
+import { QuoteIndex, checkQuestion, isRawQuestion, normalize, parseJson, similarity, tidyQuestion, type DropReason, type RawQuestion } from './verify';
 
 export interface Question {
   id: string;
@@ -38,6 +38,8 @@ export interface QuizStats {
   chunkChars: number;
   target: number;
   generated: number;
+  /** Quotes the model paraphrased that we swapped for the real transcript words. */
+  repairedQuotes: number;
   dropped: Partial<Record<DropReason | 'chunk-failed', number>>;
   /** Prompt-size measurements per chunk (tokens), when the browser can count. */
   promptTokens: Array<number | undefined>;
@@ -156,6 +158,7 @@ export async function generateQuiz(model: Model, input: QuizInput, opts: QuizOpt
     chunkChars,
     target,
     generated: 0,
+    repairedQuotes: 0,
     dropped: {},
     promptTokens: [],
     contextWindow: model.contextWindow,
@@ -184,6 +187,14 @@ export async function generateQuiz(model: Model, input: QuizInput, opts: QuizOpt
     const index = new QuoteIndex(text);
     for (const item of items) {
       stats.generated++;
+      // Small models paraphrase their quotes; show the real transcript words instead.
+      if (isRawQuestion(item)) {
+        const fixed = index.repair(item.quote);
+        if (fixed && fixed !== item.quote) {
+          item.quote = fixed;
+          stats.repairedQuotes++;
+        }
+      }
       const reason = checkQuestion(item, index);
       if (reason) {
         drop(reason);

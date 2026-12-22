@@ -1,0 +1,17 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "Rick Astley",
+    "lengthSeconds": 213,
+    "title": "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)"
+  },
+  "startedAt": "2026-12-22T02:14:43.964Z",
+  "totalMs": 356,
+  "transcript": {
+    "ms": 356,
+    "reason": "This looks like a music video. Recall Loop works best on videos that explain or teach something.",
+    "status": "none"
+  },
+  "videoId": "dQw4w9WgXcQ",
+  "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+}

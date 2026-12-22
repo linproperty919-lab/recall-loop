@@ -1,0 +1,91 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "Fireship",
+    "lengthSeconds": 149,
+    "title": "Rust in 100 Seconds"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 3,
+        "explanation": "The core concept of ownership and borrowing, enabling compile-time memory safety is central to Rust's design.",
+        "id": "5C_HPTJg5ek:0",
+        "options": [
+          "Rust uses virtual memory to prevent memory errors.",
+          "Rust relies on runtime checks for memory integrity.",
+          "Developers manually allocate and deallocate all memory.",
+          "Ownership and borrowing manage memory safety at compile time."
+        ],
+        "part": 0,
+        "question": "How does Rust guarantee memory safety without using a garbage collector?",
+        "quote": "Rust takes a different approach: it has no garbage collector but achieves memory safety with a concept known as ownership and borrowing."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "Immutability as default is a fundamental feature that reduces memory allocation overhead, benefiting performance.",
+        "id": "5C_HPTJg5ek:1",
+        "options": [
+          "Variables are immutable by default, improving stack memory performance.",
+          "Mutability is enabled through a separate compiler flag.",
+          "Variables are mutable by default, allowing flexible updates.",
+          "Variables allocate memory on the heap for optimal performance."
+        ],
+        "part": 0,
+        "question": "What is the default state of variables in Rust, and how does this affect performance?",
+        "quote": "By default every variable in Rust is immutable this allows values to be used in the stack memory which has minimal performance overhead."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "Borrowing provides a way to access data without transferring ownership, ensuring data safety and flexibility.",
+        "id": "5C_HPTJg5ek:2",
+        "options": [
+          "Borrowing allows accessing data without taking ownership.",
+          "Borrowing enables direct manipulation of data in memory.",
+          "Borrowing is used to allocate memory dynamically.",
+          "Borrowing creates copies of data to prevent modification."
+        ],
+        "part": 0,
+        "question": "What is borrowing in Rust, and why would someone use it?",
+        "quote": "You might want to pass a reference to a different part of the program borrowing allows you to access a reference in memory without taking ownership of it."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "generated": 4,
+      "ms": {
+        "questions": 19408,
+        "topics": 1648,
+        "total": 21056
+      },
+      "promptTokens": [
+        789
+      ],
+      "target": 3
+    },
+    "summary": "This video introduces Rust's memory safety features, ownership, borrowing, and default immutability for performance.",
+    "topics": [
+      "Programming",
+      "Computer Science"
+    ]
+  },
+  "startedAt": "2026-12-22T02:11:59.481Z",
+  "totalMs": 29813,
+  "transcript": {
+    "chars": 2785,
+    "estTokens": 697,
+    "kind": "asr",
+    "lang": "en",
+    "ms": 344,
+    "segments": 37,
+    "source": "capture",
+    "status": "ok",
+    "text": "rust a memory safe compiled programming language that delivers highlevel Simplicity with low-level performance it's a po"
+  },
+  "videoId": "5C_HPTJg5ek",
+  "url": "https://www.youtube.com/watch?v=5C_HPTJg5ek"
+}

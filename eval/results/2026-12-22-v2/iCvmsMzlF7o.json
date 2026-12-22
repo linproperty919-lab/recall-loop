@@ -1,0 +1,107 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "TED",
+    "lengthSeconds": 1250,
+    "title": "The Power of Vulnerability | Brené Brown | TED"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 0,
+        "explanation": "The quote directly identifies shame as the emotion connected to the fear of disconnection being universal.",
+        "id": "iCvmsMzlF7o:0",
+        "options": [
+          "Shame, stemming from fear of disconnection.",
+          "Sadness, arising from loss or disappointment.",
+          "Guilt, resulting from breaking societal rules.",
+          "Jealousy, caused by others' perceived advantages."
+        ],
+        "part": 0,
+        "question": "What is the core emotional experience rooted in the fear of not being worthy of connection?",
+        "quote": "The fear of disconnection is shame. The things I can tell you about it: it's universal; we all have it."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The quote argues that a parent’s primary obligation is to provide unconditional love and belonging, even when they are imperfect.",
+        "id": "iCvmsMzlF7o:1",
+        "options": [
+          "Preventing all discomfort and difficult experiences.",
+          "Recognising and affirming a child’s inherent worth, despite imperfections.",
+          "Ensuring academic achievement and extracurricular success.",
+          "Maximizing a child's opportunities for social advancement."
+        ],
+        "part": 0,
+        "question": "What should be the primary focus of parenting instead of perfectionism?",
+        "quote": "Our job is not to keep children perfect. Our job is to look and say, 'You know what? You're imperfect, and you're wired for struggle, but you are worthy of love and belonging.'"
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The quote identifies the main actions involved in connecting, emphasizing openness and vulnerability.",
+        "id": "iCvmsMzlF7o:2",
+        "options": [
+          "Prioritising intellect over emotion in relationships.",
+          "Maintaining a strong facade to avoid judgment.",
+          "Vulnerability, self-compassion, and wholeheartedly loving others.",
+          "Keeping thoughts and feelings private for safety."
+        ],
+        "part": 0,
+        "question": "What key actions are crucial for fostering authentic connection?",
+        "quote": "This is what I learned: to let ourselves be seen, deeply seen, vulnerably seen, to love with our whole hearts."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The quote highlights the tendency to deflect accountability for actions, often for personal advantage.",
+        "id": "iCvmsMzlF7o:3",
+        "options": [
+          "Accepting responsibility for societal problems, regardless of personal influence.",
+          "Avoiding accountability for the impact we have on others.",
+          "Promoting empathy as a primary motivator for social action.",
+          "Acknowledging limitations while prioritizing personal pursuits."
+        ],
+        "part": 0,
+        "question": "What is a common human tendency that hinders authentic connection and social responsibility?",
+        "quote": "We pretend that what we do doesn't have an impact on other people. We do that in our personal lives. We do that corporate."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {
+        "quote-not-found": 4
+      },
+      "errors": [],
+      "generated": 8,
+      "ms": {
+        "questions": 42865,
+        "topics": 1626,
+        "total": 44492
+      },
+      "promptTokens": [
+        4343
+      ],
+      "target": 7
+    },
+    "summary": "This TED Talk explores how vulnerability, self-compassion, and accountability are key to building authentic human connection.",
+    "topics": [
+      "Psychology",
+      "Relationships"
+    ]
+  },
+  "startedAt": "2026-12-22T02:16:45.919Z",
+  "totalMs": 45301,
+  "transcript": {
+    "chars": 16923,
+    "estTokens": 4231,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 368,
+    "segments": 391,
+    "source": "capture",
+    "status": "ok",
+    "text": "So, I'll start with this: a couple years ago, an event planner called me because I was going to do a speaking event. And"
+  },
+  "videoId": "iCvmsMzlF7o",
+  "url": "https://www.youtube.com/watch?v=iCvmsMzlF7o"
+}

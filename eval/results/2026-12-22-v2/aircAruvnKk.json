@@ -1,0 +1,133 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "3Blue1Brown",
+    "lengthSeconds": 1120,
+    "title": "But what is a neural network? | Deep learning chapter 1"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 0,
+        "explanation": "The quote describes how complex objects are recognized by decomposing them into simpler components like loops and lines, reflecting a human problem-solving strategy.",
+        "id": "aircAruvnKk:0",
+        "options": [
+          "By breaking down the image into simpler, recognizable components.",
+          "By creating a single, unified representation of the image.",
+          "By focusing exclusively on color and brightness values.",
+          "By relying on innate mathematical formulas."
+        ],
+        "part": 0,
+        "question": "How do humans often decompose complex visual recognition tasks like identifying handwritten digits?",
+        "quote": "Recognizing a loop can also break down into subproblems. A 9 has a loop up top and a line on the right. An 8 also has a loop up top, but it's paired with another loop down low."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "Sigmoid ensures the output stays within a specific range, providing a bounded activation value.",
+        "id": "aircAruvnKk:1",
+        "options": [
+          "To linearly transform the data without bounds.",
+          "To sort the activations in ascending order.",
+          "To amplify the weighted sum indefinitely.",
+          "To squash the weighted sum into a range between 0 and 1."
+        ],
+        "part": 0,
+        "question": "What is the function of the sigmoid activation function in a neural network layer?",
+        "quote": "When you compute a weighted sum like this, you might come out with any number, but for this network what we want is for activations to be some value between 0 and 1."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The weights and biases are parameters that the network learns during training to identify specific patterns and influence neuron activation.",
+        "id": "aircAruvnKk:2",
+        "options": [
+          "Biases fix the network’s parameters.",
+          "Weights capture patterns, while biases control neuron activation thresholds.",
+          "Both are irrelevant during training.",
+          "Weights determine the output format."
+        ],
+        "part": 0,
+        "question": "What role do weights and biases play in a neural network's learning process?",
+        "quote": "The weights tell you what pixel pattern this neuron in the second layer is picking up on, and the bias tells you how high the weighted sum needs to be before the neuron starts getting meaningfully active."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "Hidden layers learn abstract representations by combining lower-level features, enabling complex pattern recognition.",
+        "id": "aircAruvnKk:3",
+        "options": [
+          "To directly output the final classification decision.",
+          "To store the original input image.",
+          "To progressively extract higher-level features from raw pixel data.",
+          "To perform simple arithmetic calculations on the input."
+        ],
+        "part": 0,
+        "question": "What is the primary function of the hidden layers within a neural network?",
+        "quote": "The goal is to have some mechanism that could conceivably combine pixels into edges, or edges into patterns, or patterns into digits."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "Matrix notation provides a compact mathematical framework for representing matrix multiplication, a core operation in neural networks.",
+        "id": "aircAruvnKk:4",
+        "options": [
+          "It obfuscates the internal workings of the network.",
+          "It replaces activation functions with linear models.",
+          "It increases computational complexity.",
+          "It allows concise and efficient expression of layer-to-layer activations."
+        ],
+        "part": 0,
+        "question": "How can matrix notation simplify the representation of neural network computations?",
+        "quote": "So once you write down this weight matrix and these vectors as their own symbols, you can communicate the full transition of activations from one layer to the next in an extremely tight and neat little expression."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "Neural networks function as mappings from input to output, leveraging complex transformations via weights and activation functions.",
+        "id": "aircAruvnKk:5",
+        "options": [
+          "It's a function that transforms input data into output probabilities.",
+          "It's an encyclopedia of known digits.",
+          "It’s a brute-force calculator.",
+          "It's a random generator of numbers."
+        ],
+        "part": 0,
+        "question": "What fundamental concept describes a neural network's overall operation?",
+        "quote": "This entire network is just a function, one that takes in 784 numbers as an input and spits out 10 numbers as an output."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "generated": 8,
+      "ms": {
+        "questions": 45548,
+        "topics": 1742,
+        "total": 47290
+      },
+      "promptTokens": [
+        4166
+      ],
+      "target": 6
+    },
+    "summary": "This video explains how neural networks mimic human visual processing to classify data by learning hierarchical features.",
+    "topics": [
+      "Machine learning",
+      "Neural Networks"
+    ]
+  },
+  "startedAt": "2026-12-22T02:15:10.384Z",
+  "totalMs": 56076,
+  "transcript": {
+    "chars": 18430,
+    "estTokens": 4608,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 350,
+    "segments": 286,
+    "source": "capture",
+    "status": "ok",
+    "text": "This is a 3. It's sloppily written and rendered at an extremely low resolution of 28x28 pixels, but your brain has no tr"
+  },
+  "videoId": "aircAruvnKk",
+  "url": "https://www.youtube.com/watch?v=aircAruvnKk"
+}
