@@ -10,8 +10,8 @@ import type { Model } from './ai';
 import type { Question } from './quiz';
 import { ANGLES, GRADE_SCHEMA, MCQ_SCHEMA, OPEN_SCHEMA, freshPrompt, gradePrompt, type Format } from './schema';
 import type { Card } from './srs';
-import { QuoteIndex, checkShape, parseJson, pickDistractors, tidyQuestion } from './verify';
-import { shuffle } from './quiz';
+import { QuoteIndex, checkShape, parseJson, pickDistractors, sameAnswer, tidyExplanation, tidyQuestion } from './verify';
+import { fixDistractors, shuffle } from './quiz';
 
 export interface Idea {
   id: string;
@@ -106,7 +106,8 @@ export async function freshItem(model: Model, input: FreshInput): Promise<Review
       const raw = parseJson(await model.ask(prompt, MCQ_SCHEMA, input.signal)) as { question: string; answer: string; wrong: string[]; explanation: string };
       if (!raw || typeof raw.question !== 'string' || typeof raw.answer !== 'string' || !Array.isArray(raw.wrong) || raw.wrong.length < 3 || checkShape(raw)) return fallbackItem(idea);
       const correct = raw.answer.trim();
-      const options = shuffle([correct, ...pickDistractors(correct, raw.wrong).map((w) => String(w).trim())], input.random);
+      const better = await fixDistractors(model, raw, input.signal);
+      const options = shuffle([correct, ...pickDistractors(correct, better ?? raw.wrong).map((w) => String(w).trim())], input.random);
       return {
         kind: 'choice',
         format,
@@ -114,7 +115,7 @@ export async function freshItem(model: Model, input: FreshInput): Promise<Review
         question: tidyQuestion(raw.question),
         options,
         answerIndex: options.indexOf(correct),
-        explanation: String(raw.explanation ?? '').trim(),
+        explanation: tidyExplanation(String(raw.explanation ?? '')),
         quote: idea.quote,
         fresh: true,
       };
@@ -138,6 +139,7 @@ export async function gradeAnswer(
   if (!answer || /^(i )?(don'?t|do not) know\.?$|^idk$|^\?+$/i.test(answer)) {
     return { verdict: 'incorrect', feedback: 'No worries. Read the answer below; it comes back tomorrow.' };
   }
+  if (sameAnswer(answer, p.reference)) return { verdict: 'correct', feedback: 'Exactly right.' };
   try {
     const raw = parseJson(await model.ask(gradePrompt({ ...p, answer }), GRADE_SCHEMA, signal)) as { verdict?: string; feedback?: string };
     const verdict: Verdict = raw.verdict === 'correct' || raw.verdict === 'partly' ? raw.verdict : 'incorrect';

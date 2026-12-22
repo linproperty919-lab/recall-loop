@@ -1,7 +1,7 @@
 /** Pure scoring for eval records. Used by report.ts and unit-tested. */
 import type { EvalRecord } from './page-entry';
 import type { Extras } from './extras';
-import { similarity } from '../src/lib/verify';
+import { lengthGiveaway, similarity } from '../src/lib/verify';
 
 export interface VideoScore {
   videoId: string;
@@ -17,6 +17,9 @@ export interface VideoScore {
   keepRate?: number;
   /** Share of questions whose right answer is the longest option (a giveaway if high; 25% is chance). */
   longestIsAnswer?: number;
+  /** Share of questions whose right answer is much shorter/longer than every wrong one. */
+  lengthGiveaway?: number;
+  fixedDistractors?: number;
   dropped?: Record<string, number>;
   seconds?: number;
   errors: string[];
@@ -34,6 +37,8 @@ export interface RunSummary {
   totalGenerated: number;
   keepRate: number;
   longestIsAnswer: number;
+  lengthGiveaway: number;
+  fixedDistractors: number;
   medianSeconds: number;
   maxSeconds: number;
   dropped: Record<string, number>;
@@ -66,6 +71,8 @@ export function scoreVideo(r: EvalRecord): VideoScore {
     s.longestIsAnswer = qs.length
       ? qs.filter((q) => q.options.every((o, j) => j === q.answerIndex || o.length < q.options[q.answerIndex]!.length)).length / qs.length
       : 0;
+    s.lengthGiveaway = qs.length ? qs.filter((q) => lengthGiveaway(q.options[q.answerIndex]!, q.options.filter((_, j) => j !== q.answerIndex))).length / qs.length : 0;
+    s.fixedDistractors = st.fixedDistractors ?? 0;
     s.seconds = Math.round(st.ms.total / 100) / 10;
   }
   return s;
@@ -100,6 +107,8 @@ export function summarize(scores: VideoScore[]): RunSummary {
     totalGenerated,
     keepRate: totalGenerated ? totalKept / totalGenerated : 0,
     longestIsAnswer: totalKept ? quizzed.reduce((a, s) => a + (s.longestIsAnswer ?? 0) * (s.kept ?? 0), 0) / totalKept : 0,
+    lengthGiveaway: totalKept ? quizzed.reduce((a, s) => a + (s.lengthGiveaway ?? 0) * (s.kept ?? 0), 0) / totalKept : 0,
+    fixedDistractors: quizzed.reduce((a, s) => a + (s.fixedDistractors ?? 0), 0),
     medianSeconds: median(secs),
     maxSeconds: secs.length ? Math.max(...secs) : 0,
     dropped,
@@ -111,7 +120,7 @@ export function summarize(scores: VideoScore[]): RunSummary {
 
 
 const EXPECTED_FORMAT: Record<number, string[]> = { 0: ['mcq'], 2: ['short'], 3: ['explain'], 4: ['apply', 'connect'] };
-const MENTIONS_SOURCE = /\b(the|this) (video|transcript|speaker|talk|lecture|clip|text|passage)\b/i;
+const MENTIONS_SOURCE = /\b(the|this) (video|transcript|speaker|talk|lecture|clip|text|passage|provided information|information presented)\b|according to the information/i;
 
 export interface ExtrasScore {
   fresh: number;
@@ -121,6 +130,8 @@ export interface ExtrasScore {
   freshMentionsSource: number;
   /** Fresh questions too close to the original (word overlap >= 0.6). */
   freshRepeats: number;
+  /** Fresh multiple-choice items whose right answer's length gives it away. */
+  freshGiveaways: number;
   /** Answers with a clear right verdict: correct, wrong and off-topic. */
   graded: number;
   /** correct->correct, wrong/offtopic->incorrect. */
@@ -141,7 +152,7 @@ export interface ExtrasScore {
 }
 
 export function scoreExtras(x: Extras | undefined, questions: Array<{ id: string; question: string }> = []): ExtrasScore {
-  const s: ExtrasScore = { fresh: 0, freshOk: 0, freshMentionsSource: 0, freshRepeats: 0, graded: 0, graderAgree: 0, partial: 0, partialPassed: 0, graderFalsePass: 0, graderFalseFail: 0, feynman: 0, feynmanHits: 0, feynmanExpected: 0, feynmanFalseCovers: 0 };
+  const s: ExtrasScore = { fresh: 0, freshOk: 0, freshMentionsSource: 0, freshRepeats: 0, freshGiveaways: 0, graded: 0, graderAgree: 0, partial: 0, partialPassed: 0, graderFalsePass: 0, graderFalseFail: 0, feynman: 0, feynmanHits: 0, feynmanExpected: 0, feynmanFalseCovers: 0 };
   if (!x) return s;
   for (const f of x.fresh) {
     s.fresh++;
@@ -150,6 +161,7 @@ export function scoreExtras(x: Extras | undefined, questions: Array<{ id: string
     if (isFresh && MENTIONS_SOURCE.test(f.item.question)) s.freshMentionsSource++;
     const orig = questions.find((q) => q.id === f.ideaId)?.question ?? '';
     if (isFresh && orig && similarity(orig, f.item.question) >= 0.6) s.freshRepeats++;
+    if (f.item.kind === 'choice' && f.item.fresh && lengthGiveaway(f.item.options[f.item.answerIndex]!, f.item.options.filter((_, j) => j !== (f.item as { answerIndex: number }).answerIndex))) s.freshGiveaways++;
   }
   for (const g of x.grader) {
     if (g.kind === 'partly') {

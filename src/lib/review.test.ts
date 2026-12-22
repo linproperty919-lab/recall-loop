@@ -65,3 +65,17 @@ describe('contextAround', () => {
     expect(c.length).toBeLessThanOrEqual(200);
   });
 });
+
+describe('grading shortcuts', () => {
+  it('accepts an answer that matches the model answer without asking Nano', async () => {
+    const { gradeAnswer } = await import('./review');
+    let calls = 0;
+    const m = { contextWindow: 1, measure: async () => 1, destroy() {}, ask: async () => { calls++; return JSON.stringify({ verdict: 'incorrect', feedback: '' }); } };
+    const p = { idea: 'i', quote: 'q', question: 'Which structure stores new memories?', reference: 'Hippocampus' };
+    expect((await gradeAnswer(m, { ...p, answer: 'the hippocampus.' })).verdict).toBe('correct');
+    expect((await gradeAnswer(m, { ...p, answer: 'Hipocampus' })).verdict).toBe('correct');
+    expect(calls).toBe(0);
+    expect((await gradeAnswer(m, { ...p, answer: 'The amygdala' })).verdict).toBe('incorrect');
+    expect(calls).toBe(1);
+  });
+});

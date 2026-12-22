@@ -27,7 +27,7 @@ function extrasLines(e: ExtrasScore): string[] {
   if (!e.fresh && !e.graded) return [];
   const r = (a: number, b: number) => (b ? `${a}/${b} (${pct(a / b)})` : 'n/a');
   return [
-    `- Fresh review questions: right format ${r(e.freshOk, e.fresh)}; mention "the video" ${e.freshMentionsSource}; too close to the original ${e.freshRepeats}.`,
+    `- Fresh review questions: right format ${r(e.freshOk, e.fresh)}; mention "the video" ${e.freshMentionsSource}; too close to the original ${e.freshRepeats}; length giveaways ${e.freshGiveaways}.`,
     `- Grader: agrees ${r(e.graderAgree, e.graded)}; passed a wrong answer ${e.graderFalsePass}; failed a right answer ${e.graderFalseFail}; cut-off answers marked fully right ${r(e.partialPassed, e.partial)}.`,
     `- Feynman: explained ideas seen ${r(e.feynmanHits, e.feynmanExpected)}; ideas wrongly marked covered ${e.feynmanFalseCovers} (in ${e.feynman} videos).`,
   ];
@@ -37,7 +37,7 @@ lines.push(`# Eval run ${dir.split('/').pop()}`, '');
 lines.push(
   `- Videos: ${sum.videos}. Transcripts: ${sum.transcriptOk} ok, ${sum.transcriptNone} none, ${sum.transcriptError} failed (sources: ${Object.entries(sum.sources).map(([k, v]) => `${k} ${v}`).join(', ') || 'n/a'}).`,
   `- Quizzes: ${sum.quizzed}, full length ${sum.fullQuizzes}. Questions kept ${sum.totalKept} of ${sum.totalGenerated} generated (${pct(sum.keepRate)}).`,
-  `- Right answer is the longest option: ${pct(sum.longestIsAnswer)} of questions (25% would be chance).`,
+  `- Right answer is the longest option: ${pct(sum.longestIsAnswer)} of questions (25% would be chance). Length gives it away (much shorter or longer than all wrong ones): ${pct(sum.lengthGiveaway)}; wrong answers rewritten to fix that: ${sum.fixedDistractors}.`,
   `- Time per video: median ${sum.medianSeconds}s, max ${sum.maxSeconds}s.`,
   `- Dropped: ${Object.entries(sum.dropped).map(([k, v]) => `${k} ${v}`).join(', ') || 'none'}.`,
   ...extrasLines(ex),

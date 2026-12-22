@@ -115,3 +115,24 @@ describe('chunk planning', () => {
     expect(allocate(['x'.repeat(5000), 'x'.repeat(5000)], 6)).toEqual([4, 4]);
   });
 });
+
+describe('length giveaways', () => {
+  it('spots a right answer much shorter or longer than every wrong one', async () => {
+    const { lengthGiveaway } = await import('./verify');
+    expect(lengthGiveaway('Maintaining regular sleep and wake times.', ['Consistency hinders sleep quality by creating an unstable circadian rhythm.', 'Varied schedules allow for a better understanding of individual sleep cycles.', 'It is unnecessary to have a strictly fixed sleep plan, as sleep adapts naturally.'])).toBe(true);
+    expect(lengthGiveaway('Ownership and borrowing.', ['Dynamic memory allocation with a heap.', "Manual memory management using 'malloc' and 'free'.", 'Referential counting to track object usage.'])).toBe(true);
+    expect(lengthGiveaway('Variables are immutable by default.', ['Rust variables can only be immutable.', 'Variables can be mutable by default.', 'Rust variables are automatically mutable.'])).toBe(false);
+  });
+  it('asks Nano for wrong answers of matching length, and keeps the old ones if the new ones are no better', async () => {
+    const { fixDistractors } = await import('./quiz');
+    const raw = { question: 'What anchors sleep?', answer: 'Regular sleep and wake times.', wrong: ['Consistency hinders sleep quality by creating an unstable circadian rhythm.', 'Varied schedules allow for a better understanding of individual sleep cycles.', 'It is unnecessary to have a strictly fixed sleep plan, as sleep adapts naturally.'] };
+    const good = fakeModel([JSON.stringify({ wrong: ['Sleeping in on weekends.', 'A warm room at night.', 'Long naps after lunch.'] })]);
+    expect(await fixDistractors(good, raw)).toEqual(['Sleeping in on weekends.', 'A warm room at night.', 'Long naps after lunch.']);
+    expect(good.prompts[0]).toContain('Regular sleep and wake times.');
+    const bad = fakeModel([JSON.stringify({ wrong: ['Still a very long wrong answer that goes on and on about circadian things.', 'x', 'Regular sleep and wake times.'] })]);
+    expect(await fixDistractors(bad, raw)).toBeNull();
+    const fine = fakeModel([]);
+    expect(await fixDistractors(fine, { ...raw, answer: 'Consistency anchors sleep, improving both quantity and quality of sleep.' })).toBeNull();
+    expect(fine.prompts).toHaveLength(0);
+  });
+});

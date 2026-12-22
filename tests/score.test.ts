@@ -50,7 +50,7 @@ describe('extras scoring', () => {
       },
       [{ id: 'a', question: 'orig question here' }],
     );
-    expect(s).toMatchObject({ fresh: 3, freshOk: 2, freshMentionsSource: 1, freshRepeats: 0, graded: 3, graderAgree: 1, partial: 1, partialPassed: 0, graderFalsePass: 1, graderFalseFail: 1, feynmanHits: 2, feynmanExpected: 2, feynmanFalseCovers: 1 });
+    expect(s).toMatchObject({ fresh: 3, freshOk: 2, freshMentionsSource: 1, freshRepeats: 0, freshGiveaways: 0, graded: 3, graderAgree: 1, partial: 1, partialPassed: 0, graderFalsePass: 1, graderFalseFail: 1, feynmanHits: 2, feynmanExpected: 2, feynmanFalseCovers: 1 });
     expect(scoreRubric({ x: { idea: 1, key: 1, distractors: 0, standalone: 1 }, y: { idea: 1, key: 1, distractors: 1, standalone: 1 } })).toMatchObject({ questions: 2, distractors: 0.5, allFour: 0.5 });
   });
 });

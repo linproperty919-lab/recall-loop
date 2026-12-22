@@ -129,7 +129,7 @@ ${prev}`;
 
 export function freshPrompt(format: Format, p: IdeaPromptInput): string {
   const head = ideaHeader(p);
-  const standalone = 'The question must make sense on its own: never mention "the video", "the transcript" or "the speaker".';
+  const standalone = 'The question must make sense on its own: never mention "the video", "the transcript", "the text", "the information" or "the speaker".';
   switch (format) {
     case 'mcq':
       return `${head}
@@ -157,6 +157,24 @@ Another idea the learner studied, from "${p.other?.title}": ${p.other?.idea}
 Write one question asking the learner how these two ideas connect, are similar, or differ. ${standalone}
 - "answer": a model answer in 1 or 2 sentences.`;
   }
+}
+
+// ---------- fixing giveaway wrong answers ----------
+
+export const DISTRACTORS_SCHEMA = {
+  type: 'object',
+  properties: { wrong: { type: 'array', items: { type: 'string' }, minItems: 3, maxItems: 4 } },
+  required: ['wrong'],
+} as const;
+
+export function distractorsPrompt(p: { question: string; answer: string; wrong: string[] }): string {
+  const words = p.answer.trim().split(/\s+/).length;
+  return `This multiple-choice question gives the answer away, because the wrong answers look different from the right one.
+Question: ${p.question}
+Right answer: ${p.answer}
+Current wrong answers: ${p.wrong.map((w) => `"${w}"`).join('; ')}
+
+Write 4 new wrong answers. Each must be about ${words} words long (between ${Math.max(1, words - 3)} and ${words + 3} words), written in the same style and grammar as the right answer, believable to someone who half-remembers the topic, and clearly wrong.`;
 }
 
 // ---------- grading typed answers ----------

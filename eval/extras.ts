@@ -87,9 +87,10 @@ export async function runExtras(model: Model, video: { videoId: string; title: s
     const wrong = idea.original.options.find((_, j) => j !== idea.original.answerIndex) ?? 'I am not sure';
     const answers: Array<[GradeCheck['kind'], string]> = [
       ['correct', reference.toLowerCase().replace(/[.!]$/, '')],
-      ['partly', partial(reference)],
       ['wrong', wrong],
     ];
+    // A cut-off answer only makes sense when the model answer has a few words to cut.
+    if (reference.trim().split(/\s+/).length >= 5) answers.splice(1, 0, ['partly', partial(reference)]);
     if (other && other.id !== idea.id) answers.push(['offtopic', other.statement]);
     for (const [kind, answer] of answers) {
       onProgress?.(`grade ${idea.id} ${kind}`);

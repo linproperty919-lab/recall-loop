@@ -10,9 +10,9 @@
  * 5. One more prompt for a one-line summary and 1-2 library topics.
  */
 import type { Model } from './ai';
-import { QUESTIONS_SCHEMA, TOPICS_SCHEMA, questionsPrompt, topicsPrompt } from './schema';
+import { QUESTIONS_SCHEMA, TOPICS_SCHEMA, questionsPrompt, topicsPrompt, DISTRACTORS_SCHEMA, distractorsPrompt } from './schema';
 import { chunkText, questionTarget } from './transcript';
-import { QuoteIndex, checkQuestion, isRawQuestion, normalize, parseJson, pickDistractors, similarity, tidyQuestion, type DropReason, type RawQuestion } from './verify';
+import { QuoteIndex, checkQuestion, checkShape, isRawQuestion, lengthGiveaway, normalize, parseJson, pickDistractors, similarity, tidyExplanation, tidyQuestion, type DropReason, type RawQuestion } from './verify';
 
 export interface Question {
   id: string;
@@ -42,6 +42,8 @@ export interface QuizStats {
   generated: number;
   /** Quotes the model paraphrased that we swapped for the real transcript words. */
   repairedQuotes: number;
+  /** Questions whose wrong answers were rewritten because of a length giveaway. */
+  fixedDistractors?: number;
   dropped: Partial<Record<DropReason | 'chunk-failed', number>>;
   /** Prompt-size measurements per chunk (tokens), when the browser can count. */
   promptTokens: Array<number | undefined>;
@@ -111,13 +113,31 @@ function toQuestion(raw: RawQuestion, id: string, part: number, random: () => nu
     question: tidyQuestion(raw.question),
     options,
     answerIndex: options.indexOf(correct),
-    explanation: raw.explanation
-      .trim()
-      .replace(/\b(the|this) (transcript|passage|text)\b/gi, (m) => (m[0] === m[0]!.toUpperCase() ? 'The video' : 'the video')),
+    explanation: tidyExplanation(raw.explanation),
     quote: raw.quote.trim(),
     idea: (typeof raw.idea === 'string' && raw.idea.trim()) || raw.explanation.trim(),
     part,
   };
+}
+
+/**
+ * If the right answer's length gives it away, ask Nano once for wrong answers that match it.
+ * Returns the new wrong answers, or null to keep the old ones (no giveaway, or no better).
+ */
+export async function fixDistractors(model: Model, raw: { question: string; answer: string; wrong: string[] }, signal?: AbortSignal): Promise<string[] | null> {
+  if (!lengthGiveaway(raw.answer, pickDistractors(raw.answer, raw.wrong))) return null;
+  try {
+    const reply = parseJson(await model.ask(distractorsPrompt(raw), DISTRACTORS_SCHEMA, signal)) as { wrong?: unknown };
+    const wrong = Array.isArray(reply?.wrong) ? reply.wrong.filter((w): w is string => typeof w === 'string' && !!w.trim()).map((w) => w.trim()) : [];
+    if (wrong.length < 3) return null;
+    if (wrong.some((w) => normalize(w) === normalize(raw.answer))) return null;
+    if (lengthGiveaway(raw.answer, pickDistractors(raw.answer, wrong))) return null;
+    if (checkShape({ ...raw, wrong })) return null;
+    return wrong;
+  } catch (e) {
+    if ((e as Error)?.name === 'AbortError') throw e;
+    return null;
+  }
 }
 
 /** Round-robin across chunks so the quiz covers the whole video, not just the start. */
@@ -164,6 +184,7 @@ export async function generateQuiz(model: Model, input: QuizInput, opts: QuizOpt
     target,
     generated: 0,
     repairedQuotes: 0,
+    fixedDistractors: 0,
     dropped: {},
     promptTokens: [],
     contextWindow: model.contextWindow,
@@ -209,6 +230,11 @@ export async function generateQuiz(model: Model, input: QuizInput, opts: QuizOpt
       if (kept.some((k) => similarity(k.question, raw.question) > 0.7 || normalize(k.quote) === normalize(raw.quote))) {
         drop('duplicate-question');
         continue;
+      }
+      const better = await fixDistractors(model, raw, opts.signal);
+      if (better) {
+        raw.wrong = better;
+        stats.fixedDistractors = (stats.fixedDistractors ?? 0) + 1;
       }
       kept.push(toQuestion(raw, `${input.videoId}:${kept.length}`, i, random));
     }

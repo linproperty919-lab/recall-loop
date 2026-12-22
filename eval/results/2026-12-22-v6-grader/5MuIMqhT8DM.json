@@ -1,0 +1,382 @@
+{
+  "availability": "available",
+  "videoId": "5MuIMqhT8DM",
+  "startedAt": "2026-12-22T02:58:50.022Z",
+  "totalMs": 91508,
+  "meta": {
+    "channel": "TED",
+    "lengthSeconds": 1158,
+    "title": "Sleep Is Your Superpower | Matt Walker | TED"
+  },
+  "transcript": {
+    "chars": 15024,
+    "estTokens": 3756,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 360,
+    "segments": 327,
+    "source": "capture",
+    "status": "ok"
+  },
+  "quiz": {
+    "summary": "Sleep is vital for physical and cognitive health, impacting everything from reproduction to memory consolidation.",
+    "topics": [
+      "Psychology",
+      "Health"
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "generated": 7,
+      "ms": {
+        "questions": 45949,
+        "topics": 1602,
+        "total": 47551
+      },
+      "promptTokens": [
+        3542
+      ],
+      "repairedQuotes": 2,
+      "target": 6
+    },
+    "questions": [
+      {
+        "answerIndex": 3,
+        "explanation": "The quote directly states a link between short sleep duration and reduced testicular size, which is a marker of male reproductive health.",
+        "id": "5MuIMqhT8DM:0",
+        "idea": "Insufficient sleep is linked to reduced reproductive health in both men and women.",
+        "options": [
+          "Adequate rest strengthens the immune system, increasing resistance to infectious diseases.",
+          "A lack of sleep causes increased appetite and weight gain, particularly around the abdomen.",
+          "Sleep enhances bone density, preventing fractures and promoting overall physical strength.",
+          "Reduced testicular size and decreased testosterone levels."
+        ],
+        "part": 0,
+        "question": "What physical impact does chronic sleep deprivation have on male reproductive health?",
+        "quote": "Men who sleep five hours a night have significantly smaller testicles than those who sleep seven hours or more."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The video clearly states a 40-percent deficit in new memory formation when sleep is absent, correlating sleep to learning.",
+        "id": "5MuIMqhT8DM:1",
+        "idea": "Sleep is crucial for both learning and memory; it's needed both before and after learning.",
+        "options": [
+          "A 40-percent deficit in creating new memories was observed.",
+          "Sleep improves recall of unrelated facts demonstrating enhanced cognitive function.",
+          "Sleep deprivation strengthens the brain's ability to retain existing memories.",
+          "Sleep affects emotional responsiveness, improving decision making when uncertain."
+        ],
+        "part": 0,
+        "question": "How does sleep deprivation negatively affect the brain's ability to form new memories?",
+        "quote": "When you put those two groups head to head, what you find is a quite significant, 40-percent deficit in the ability of the brain to make new memories without sleep."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The video identifies 'sleep spindles' within deep sleep as the brainwaves associated with shifting memories to long-term storage.",
+        "id": "5MuIMqhT8DM:2",
+        "idea": "Deep sleep contains vital brainwaves (sleep spindles) that facilitate memory consolidation.",
+        "options": [
+          "Alpha waves indicate that the brain is in a relaxed, meditative state during light sleep.",
+          "Deep sleep brainwaves, specifically sleep spindles.",
+          "Theta waves synchronize various brain regions for coordination of motor activities.",
+          "REM sleep generates strong neural pathways for creative inspiration and problem-solving."
+        ],
+        "part": 0,
+        "question": "What specific brain activity is associated with memory consolidation during sleep, as identified in the video?",
+        "quote": "deepest stages of sleep that have riding on top of them these spectacular bursts of electrical activity that we call sleep spindles."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The video cites a 70 percent drop in natural killer cell activity after only one night of restricted sleep.",
+        "id": "5MuIMqhT8DM:3",
+        "idea": "Insufficient sleep weakens the immune system, making individuals more susceptible to illness.",
+        "options": [
+          "A 70-percent reduction in natural killer cell function.",
+          "The immune response only improves with periods of prolonged rest, such as hibernation.",
+          "Sleep deprivation increases the production of antibodies, enhancing rapid immune responses.",
+          "Lack of sleep provides enhanced resistance to pathogens when an individual is exposed."
+        ],
+        "part": 0,
+        "question": "What significant impact does sleep deprivation have on natural killer cell activity, according to the evidence presented?",
+        "quote": "a 70-percent drop in natural killer cell activity."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The study mentioned in the video found a significant alteration (distortions) in the activity of 711 genes.",
+        "id": "5MuIMqhT8DM:4",
+        "idea": "Sleep deprivation affects a large number of genes, impacting various bodily functions.",
+        "options": [
+          "Sleep alters only genes related to pigmentation, causing subtle changes in skin tone.",
+          "Alteration to genes only affect developmental changes that are genetically inherited.",
+          "Lack of sleep primarily relates gene manipulation during pregnancy to affect the fetus.",
+          "711 genes displayed altered gene activity."
+        ],
+        "part": 0,
+        "question": "How many genes showed altered activity due to sleep restriction?",
+        "quote": "findings. First, a sizable and significant 711 genes were distorted in their activity, caused by a lack of sleep."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The video explicitly states that 'regularity is king' for improved sleep quantity and quality.",
+        "id": "5MuIMqhT8DM:5",
+        "idea": "Consistent sleep schedules improve sleep quality and quantity.",
+        "options": [
+          "Consistency hinders sleep quality by creating an unstable circadian rhythm.",
+          "Varied schedules allow for a better understanding of individual sleep cycles.",
+          "Maintaining regular sleep and wake times.",
+          "It is unnecessary to have a strictly fixed sleep plan, as sleep adapts naturally over time."
+        ],
+        "part": 0,
+        "question": "What is emphasized as a crucial element for improving sleep regularity?",
+        "quote": "Regularity is king, and it will anchor your sleep and improve the quantity and the quality of that sleep."
+      }
+    ]
+  },
+  "extras": {
+    "errors": [],
+    "feynman": {
+      "expected": [
+        0,
+        2
+      ],
+      "covered": [
+        0,
+        2
+      ],
+      "partly": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "mistakes": [],
+      "ms": 2709,
+      "followUp": "How do you think consistent sleep schedules can actually improve sleep quality and quantity?",
+      "explanation": ""
+    },
+    "fresh": [
+      {
+        "ideaId": "5MuIMqhT8DM:0",
+        "box": 0,
+        "ms": 4242,
+        "item": {
+          "ideaId": "5MuIMqhT8DM:0",
+          "kind": "choice",
+          "format": "mcq",
+          "fresh": true,
+          "answerIndex": 1,
+          "question": "According to the information presented, consistently insufficient sleep can negatively affect which of the following aspects of reproductive health?",
+          "options": [
+            "Boosting immune system response and disease resistance.",
+            "Testicular size (in men) and testosterone levels (in both sexes).",
+            "Improving hormonal balance in female cycles.",
+            "Increasing brain plasticity and cognitive function."
+          ],
+          "explanation": "The text explicitly connects inadequate sleep to smaller testicles in men and decreased testosterone levels, indicating a direct impact on reproductive health.",
+          "quote": "Men who sleep five hours a night have significantly smaller testicles than those who sleep seven hours or more."
+        }
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:0",
+        "box": 2,
+        "ms": 1875,
+        "item": {
+          "ideaId": "5MuIMqhT8DM:0",
+          "kind": "open",
+          "format": "short",
+          "question": "How does short sleep duration affect testosterone levels in men?",
+          "reference": "Testosterone levels can be equivalent to someone 10 years older.",
+          "quote": "Men who sleep five hours a night have significantly smaller testicles than those who sleep seven hours or more."
+        }
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:0",
+        "box": 3,
+        "ms": 2575,
+        "item": {
+          "ideaId": "5MuIMqhT8DM:0",
+          "kind": "open",
+          "format": "explain",
+          "question": "Why does insufficient sleep impact reproductive health?",
+          "reference": "Insufficient sleep negatively affects reproductive health because it can alter hormonal levels, particularly testosterone in men, leading to physical changes like reduced testicle size. Similar impairments are observed in women due to a lack of sleep.",
+          "quote": "Men who sleep five hours a night have significantly smaller testicles than those who sleep seven hours or more."
+        }
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:0",
+        "box": 4,
+        "ms": 3614,
+        "item": {
+          "ideaId": "5MuIMqhT8DM:0",
+          "kind": "choice",
+          "format": "apply",
+          "fresh": true,
+          "answerIndex": 0,
+          "question": "Sarah is consistently getting only 5 hours of sleep each night due to her demanding work schedule. How might this impact her future fertility?",
+          "options": [
+            "Reduced reproductive health",
+            "Increased reproductive health",
+            "Balanced reproductive health",
+            "Improved reproductive health"
+          ],
+          "explanation": "The transcript states that insufficient sleep is linked to reduced reproductive health; this applies to women as well as men.",
+          "quote": "Men who sleep five hours a night have significantly smaller testicles than those who sleep seven hours or more."
+        }
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:1",
+        "box": 0,
+        "ms": 4009,
+        "item": {
+          "ideaId": "5MuIMqhT8DM:1",
+          "kind": "choice",
+          "format": "mcq",
+          "fresh": true,
+          "answerIndex": 0,
+          "question": "According to the information, what is one consequence of lacking sleep before learning?",
+          "options": [
+            "Significantly reduced ability to create new memories.",
+            "Increased speed of information processing.",
+            "Improved emotional regulation skills.",
+            "Enhanced problem-solving capabilities."
+          ],
+          "explanation": "The text explicitly states a 40% deficit in creating new memories without sleep, indicating a negative consequence.",
+          "quote": "When you put those two groups head to head, what you find is a quite significant, 40-percent deficit in the ability of the brain to make new memories without sleep."
+        }
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:1",
+        "box": 2,
+        "ms": 1708,
+        "item": {
+          "ideaId": "5MuIMqhT8DM:1",
+          "kind": "open",
+          "format": "short",
+          "question": "What brain structure acts like an informational inbox for new memories?",
+          "reference": "Hippocampus",
+          "quote": "When you put those two groups head to head, what you find is a quite significant, 40-percent deficit in the ability of the brain to make new memories without sleep."
+        }
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:1",
+        "box": 3,
+        "ms": 2781,
+        "item": {
+          "ideaId": "5MuIMqhT8DM:1",
+          "kind": "open",
+          "format": "explain",
+          "question": "Why is sleep beneficial for the brain's ability to create new memories, according to the information presented?",
+          "reference": "Sleep allows the brain to consolidate information received during learning, essentially strengthening the connections that form new memories. Without sleep, a significant deficit in creating new memories is observed.",
+          "quote": "When you put those two groups head to head, what you find is a quite significant, 40-percent deficit in the ability of the brain to make new memories without sleep."
+        }
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:1",
+        "box": 4,
+        "ms": 4378,
+        "item": {
+          "ideaId": "5MuIMqhT8DM:1",
+          "kind": "choice",
+          "format": "apply",
+          "fresh": true,
+          "answerIndex": 1,
+          "question": "Sarah had to memorize a complex set of instructions for a new machine at work. She decided to stay up all night to finish before the next day. How might this affect her ability to recall those instructions?",
+          "options": [
+            "Improved recall of existing information.",
+            "Reduced ability to form new memories.",
+            "Increased creativity in problem-solving.",
+            "Enhanced spatial reasoning skills."
+          ],
+          "explanation": "Sleep is crucial for memory consolidation, and sleep deprivation hinders the brain's ability to form new memories, impacting recall.",
+          "quote": "When you put those two groups head to head, what you find is a quite significant, 40-percent deficit in the ability of the brain to make new memories without sleep."
+        }
+      }
+    ],
+    "grader": [
+      {
+        "ideaId": "5MuIMqhT8DM:0",
+        "kind": "correct",
+        "verdict": "correct",
+        "ms": 1747,
+        "question": "How does short sleep duration affect testosterone levels in men?",
+        "reference": "Testosterone levels can be equivalent to someone 10 years older.",
+        "answer": "testosterone levels can be equivalent to someone 10 years older",
+        "feedback": ""
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:0",
+        "kind": "partly",
+        "verdict": "incorrect",
+        "ms": 1899,
+        "answer": "Testosterone levels can be",
+        "feedback": "",
+        "question": "How does short sleep duration affect testosterone levels in men?",
+        "reference": "Testosterone levels can be equivalent to someone 10 years older."
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:0",
+        "kind": "wrong",
+        "verdict": "incorrect",
+        "ms": 1801,
+        "answer": "Adequate rest strengthens the immune system, increasing resistance to infectious diseases.",
+        "feedback": "",
+        "question": "How does short sleep duration affect testosterone levels in men?",
+        "reference": "Testosterone levels can be equivalent to someone 10 years older."
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:0",
+        "kind": "offtopic",
+        "verdict": "incorrect",
+        "ms": 1839,
+        "answer": "Consistent sleep schedules improve sleep quality and quantity.",
+        "feedback": "",
+        "question": "How does short sleep duration affect testosterone levels in men?",
+        "reference": "Testosterone levels can be equivalent to someone 10 years older."
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:1",
+        "kind": "correct",
+        "verdict": "correct",
+        "ms": 1609,
+        "question": "What brain structure acts like an informational inbox for new memories?",
+        "reference": "Hippocampus",
+        "answer": "hippocampus",
+        "feedback": ""
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:1",
+        "kind": "partly",
+        "verdict": "incorrect",
+        "ms": 1891,
+        "answer": "Hippocampus",
+        "feedback": "",
+        "question": "What brain structure acts like an informational inbox for new memories?",
+        "reference": "Hippocampus"
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:1",
+        "kind": "wrong",
+        "verdict": "incorrect",
+        "ms": 2328,
+        "answer": "Sleep improves recall of unrelated facts demonstrating enhanced cognitive function.",
+        "feedback": "",
+        "question": "What brain structure acts like an informational inbox for new memories?",
+        "reference": "Hippocampus"
+      },
+      {
+        "ideaId": "5MuIMqhT8DM:1",
+        "kind": "offtopic",
+        "verdict": "incorrect",
+        "ms": 2103,
+        "answer": "Consistent sleep schedules improve sleep quality and quantity.",
+        "feedback": "",
+        "question": "What brain structure acts like an informational inbox for new memories?",
+        "reference": "Hippocampus"
+      }
+    ]
+  },
+  "url": "https://www.youtube.com/watch?v=5MuIMqhT8DM"
+}

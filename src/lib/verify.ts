@@ -164,11 +164,54 @@ export function parseJson(raw: string): unknown {
 /** Remove "according to the video/speaker/transcript" style phrasing the prompt asks the model to avoid. */
 export function tidyQuestion(q: string): string {
   return q
-    .replace(/,?\s*(according to|based on|as (described|explained|mentioned|stated|discussed) (in|by)|in the context of) (the |this )?(video|speaker|transcript|text|passage|excerpt|talk|lecture|part|narrator|presenter|author)('s [a-z]+)?,?/gi, '')
+    .replace(/,?\s*(according to|based on|as (described|explained|mentioned|stated|discussed) (in|by)|in the context of) (the |this )?(provided information|provided text|information presented|information|video|speaker|transcript|text|passage|excerpt|talk|lecture|part|narrator|presenter|author|evidence presented)('s [a-z]+)?,?/gi, '')
     .replace(/\s+([?.!])/g, '$1')
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/^[a-z]/, (c) => c.toUpperCase());
+}
+
+/** "The text says" -> "The video says": explanations are shown next to the video. */
+export function tidyExplanation(e: string): string {
+  return e
+    .trim()
+    .replace(/\b(the|this) (transcript|passage|text|provided information|information presented|information)\b/gi, (m) => (m[0] === m[0]!.toUpperCase() ? 'The video' : 'the video'));
+}
+
+/**
+ * The right answer is much shorter or longer than every wrong one: a giveaway, even when the
+ * longest option isn't the answer. (Nano sometimes writes full-sentence wrong answers for a
+ * short right one.)
+ */
+export function lengthGiveaway(answer: string, wrong: string[]): boolean {
+  const lens = wrong.map((w) => w.trim().length).filter((n) => n > 0);
+  if (!lens.length) return false;
+  const a = answer.trim().length;
+  return a < 0.65 * Math.min(...lens) || a > 1.55 * Math.max(...lens);
+}
+
+function editDistance(a: string, b: string): number {
+  const d = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    let prev = d[0]!;
+    d[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const tmp = d[j]!;
+      d[j] = Math.min(d[j]! + 1, d[j - 1]! + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = tmp;
+    }
+  }
+  return d[b.length]!;
+}
+
+/** A typed answer that is the model answer, give or take an article, punctuation or a typo. */
+export function sameAnswer(answer: string, reference: string): boolean {
+  const clean = (x: string) => normalize(x).replace(/^(the|a|an) /, '');
+  const a = clean(answer);
+  const r = clean(reference);
+  if (!a || !r) return false;
+  if (a === r) return true;
+  return r.length >= 5 && editDistance(a, r) <= Math.floor(r.length / 8);
 }
 
 /**

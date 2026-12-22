@@ -2,10 +2,10 @@
 
 - Videos: 2. Transcripts: 2 ok, 0 none, 0 failed (sources: capture 2).
 - Quizzes: 2, full length 2. Questions kept 6 of 8 generated (75%).
-- Right answer is the longest option: 33% of questions (25% would be chance).
+- Right answer is the longest option: 33% of questions (25% would be chance). Length gives it away (much shorter or longer than all wrong ones): 0%; wrong answers rewritten to fix that: 0.
 - Time per video: median 21.4s, max 23s.
 - Dropped: none.
-- Fresh review questions: right format 16/16 (100%); mention "the video" 2; too close to the original 0.
+- Fresh review questions: right format 16/16 (100%); mention "the video" 2; too close to the original 0; length giveaways 2.
 - Grader: agrees 8/12 (67%); passed a wrong answer 1; failed a right answer 0; cut-off answers marked fully right 4/4 (100%).
 - Feynman: explained ideas seen 4/4 (100%); ideas wrongly marked covered 0 (in 2 videos).
 

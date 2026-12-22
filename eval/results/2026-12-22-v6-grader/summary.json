@@ -1,0 +1,79 @@
+{
+  "summary": {
+    "videos": 2,
+    "transcriptOk": 2,
+    "transcriptNone": 0,
+    "transcriptError": 0,
+    "quizzed": 2,
+    "fullQuizzes": 2,
+    "totalKept": 9,
+    "totalGenerated": 11,
+    "keepRate": 0.8181818181818182,
+    "longestIsAnswer": 0.1111111111111111,
+    "lengthGiveaway": 0.5555555555555556,
+    "fixedDistractors": 0,
+    "medianSeconds": 36.1,
+    "maxSeconds": 47.6,
+    "dropped": {},
+    "sources": {
+      "capture": 2
+    }
+  },
+  "extras": {
+    "fresh": 16,
+    "freshOk": 16,
+    "freshMentionsSource": 4,
+    "freshRepeats": 0,
+    "freshGiveaways": 0,
+    "graded": 12,
+    "graderAgree": 11,
+    "partial": 4,
+    "partialPassed": 1,
+    "graderFalsePass": 0,
+    "graderFalseFail": 0,
+    "feynman": 2,
+    "feynmanHits": 3,
+    "feynmanExpected": 4,
+    "feynmanFalseCovers": 1
+  },
+  "videos": [
+    {
+      "videoId": "5MuIMqhT8DM",
+      "title": "Sleep Is Your Superpower | Matt Walker | TED",
+      "minutes": 19,
+      "transcript": "ok",
+      "errors": [],
+      "source": "capture",
+      "estTokens": 3756,
+      "chunks": 1,
+      "target": 6,
+      "kept": 6,
+      "generated": 7,
+      "keepRate": 0.8571428571428571,
+      "dropped": {},
+      "longestIsAnswer": 0,
+      "lengthGiveaway": 0.8333333333333334,
+      "fixedDistractors": 0,
+      "seconds": 47.6
+    },
+    {
+      "videoId": "zQGOcOUBi6s",
+      "title": "The Immune System Explained I – Bacteria Infection",
+      "minutes": 8,
+      "transcript": "ok",
+      "errors": [],
+      "source": "capture",
+      "estTokens": 1625,
+      "chunks": 1,
+      "target": 3,
+      "kept": 3,
+      "generated": 4,
+      "keepRate": 0.75,
+      "dropped": {},
+      "longestIsAnswer": 0.3333333333333333,
+      "lengthGiveaway": 0,
+      "fixedDistractors": 0,
+      "seconds": 24.6
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "availability": "available",
+  "videoId": "zQGOcOUBi6s",
+  "startedAt": "2026-12-22T02:56:47.612Z",
+  "totalMs": 76449,
+  "meta": {
+    "channel": "Kurzgesagt – In a Nutshell",
+    "lengthSeconds": 469,
+    "title": "The Immune System Explained I – Bacteria Infection"
+  },
+  "transcript": {
+    "chars": 6500,
+    "estTokens": 1625,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 361,
+    "segments": 96,
+    "source": "capture",
+    "status": "ok"
+  },
+  "quiz": {
+    "summary": "The video explains how the immune system defends the body against bacterial infections, highlighting the roles of macrophages and helper T cells.",
+    "topics": [
+      "Immunology",
+      "Biology"
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "generated": 4,
+      "ms": {
+        "questions": 22874,
+        "topics": 1688,
+        "total": 24562
+      },
+      "promptTokens": [
+        1627
+      ],
+      "repairedQuotes": 3,
+      "target": 3
+    },
+    "questions": [
+      {
+        "answerIndex": 1,
+        "explanation": "The immune system's core role is to fight off harmful microorganisms, thus safeguarding the body's health.",
+        "id": "zQGOcOUBi6s:0",
+        "idea": "The immune system protects the body from various pathogens.",
+        "options": [
+          "To provide structural support for tissues.",
+          "To defend the body against harmful invaders.",
+          "To facilitate bodily functions like digestion.",
+          "To maintain internal body temperature."
+        ],
+        "part": 0,
+        "question": "What is the primary purpose of the body’s immune system?",
+        "quote": "Billions of bacteria, viruses, and fungi are trying to make you their home, so our bodies have developed a super complex little army..."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "Macrophages directly destroy invaders by engulfing them, a key function of their role in the immune system.",
+        "id": "zQGOcOUBi6s:1",
+        "idea": "Macrophages are a first line of defense that engulf and destroy invaders.",
+        "options": [
+          "They produce harmful chemicals to weaken the invaders.",
+          "They directly attack and kill invaders with toxins.",
+          "They create a barrier to prevent invaders from entering.",
+          "They engulf and destroy invaders by trapping them inside."
+        ],
+        "part": 0,
+        "question": "How do macrophages primarily combat invading bacteria or other pathogens?",
+        "quote": "They are huge cells that guard every border region of the body. Most of the time, they alone can suffocate an attack"
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "Helper T cells orchestrate the antibody production process by activating B cells, enabling targeted pathogen elimination.",
+        "id": "zQGOcOUBi6s:2",
+        "idea": "Helper T cells stimulate B cells to produce antibodies.",
+        "options": [
+          "They directly kill pathogens without B cell assistance.",
+          "They provide structural support for B cells.",
+          "They stimulate B cells to create antibody weapons.",
+          "They regulate the flow of blood to the infection site."
+        ],
+        "part": 0,
+        "question": "What role do helper T cells play in the production of antibodies?",
+        "quote": "lymph node to activate a very powerful weapons factory."
+      }
+    ]
+  },
+  "extras": {
+    "errors": [],
+    "feynman": {
+      "expected": [
+        0,
+        2
+      ],
+      "covered": [
+        1
+      ],
+      "partly": [
+        0
+      ],
+      "mistakes": [],
+      "ms": 2515,
+      "followUp": "Could you explain what antibodies do once they've been produced?",
+      "explanation": ""
+    },
+    "fresh": [
+      {
+        "ideaId": "zQGOcOUBi6s:0",
+        "box": 0,
+        "ms": 3812,
+        "item": {
+          "ideaId": "zQGOcOUBi6s:0",
+          "kind": "choice",
+          "format": "mcq",
+          "fresh": true,
+          "answerIndex": 0,
+          "question": "What is the initial response of immune cells like macrophages when encountering bacteria in a wound?",
+          "options": [
+            "Macrophages intervene to stop bacteria from damaging the body.",
+            "Macrophages boost the bacteria to multiply.",
+            "Macrophages repair the damaged tissue first.",
+            "Macrophages communicate with other cells directly."
+          ],
+          "explanation": "The text states that macrophages, acting as guard cells, are the first responders to incoming bacteria in a wound.",
+          "quote": "Billions of bacteria, viruses, and fungi are trying to make you their home, so our bodies have developed a super complex little army..."
+        }
+      },
+      {
+        "ideaId": "zQGOcOUBi6s:0",
+        "box": 2,
+        "ms": 1808,
+        "item": {
+          "ideaId": "zQGOcOUBi6s:0",
+          "kind": "open",
+          "format": "short",
+          "question": "What is the first response when bacteria enter a wound?",
+          "reference": "Macrophage cells intervene to stop the bacteria's growth.",
+          "quote": "Billions of bacteria, viruses, and fungi are trying to make you their home, so our bodies have developed a super complex little army..."
+        }
+      },
+      {
+        "ideaId": "zQGOcOUBi6s:0",
+        "box": 3,
+        "ms": 2778,
+        "item": {
+          "ideaId": "zQGOcOUBi6s:0",
+          "kind": "open",
+          "format": "explain",
+          "question": "Why does the body develop such a complex system to defend against bacteria, viruses, and fungi?",
+          "reference": "To protect the body from harmful invaders that are trying to establish themselves and consume its resources, the body's immune system evolves into a complex army with various roles to eliminate threats.",
+          "quote": "Billions of bacteria, viruses, and fungi are trying to make you their home, so our bodies have developed a super complex little army..."
+        }
+      },
+      {
+        "ideaId": "zQGOcOUBi6s:0",
+        "box": 4,
+        "ms": 4427,
+        "item": {
+          "ideaId": "zQGOcOUBi6s:0",
+          "kind": "choice",
+          "format": "apply",
+          "fresh": true,
+          "answerIndex": 2,
+          "question": "You accidentally leave a plate of food out at room temperature for several hours. Bacteria quickly begin to multiply on the food. What will the body’s defense system likely do?",
+          "options": [
+            "Transport the food to a safer location.",
+            "Automatically expel the bacteria from the body.",
+            "Activate immune system to fight infection.",
+            "Ignore the bacteria; they won’t cause harm."
+          ],
+          "explanation": "The immune system's role is to protect against pathogens, including bacteria, to prevent harm to the body.",
+          "quote": "Billions of bacteria, viruses, and fungi are trying to make you their home, so our bodies have developed a super complex little army..."
+        }
+      },
+      {
+        "ideaId": "zQGOcOUBi6s:1",
+        "box": 0,
+        "ms": 3596,
+        "item": {
+          "ideaId": "zQGOcOUBi6s:1",
+          "kind": "choice",
+          "format": "mcq",
+          "fresh": true,
+          "answerIndex": 0,
+          "question": "What is a key characteristic of macrophages' role in immune defense?",
+          "options": [
+            "They engulf and destroy invaders.",
+            "They directly kill healthy cells to neutralize threats.",
+            "They stimulate inflammation throughout the entire body.",
+            "They reinforce damaged skin barriers immediately."
+          ],
+          "explanation": "Macrophages directly destroy intruders by swallowing them and breaking them down internally.",
+          "quote": "They are huge cells that guard every border region of the body. Most of the time, they alone can suffocate an attack"
+        }
+      },
+      {
+        "ideaId": "zQGOcOUBi6s:1",
+        "box": 2,
+        "ms": 1704,
+        "item": {
+          "ideaId": "zQGOcOUBi6s:1",
+          "kind": "open",
+          "format": "short",
+          "question": "What do macrophages do with invaders after engulfing them?",
+          "reference": "Break down invaders using enzymes to kill them.",
+          "quote": "They are huge cells that guard every border region of the body. Most of the time, they alone can suffocate an attack"
+        }
+      },
+      {
+        "ideaId": "zQGOcOUBi6s:1",
+        "box": 3,
+        "ms": 2922,
+        "item": {
+          "ideaId": "zQGOcOUBi6s:1",
+          "kind": "open",
+          "format": "explain",
+          "question": "Why are macrophages considered a critical first responder to an invasion, according to the provided information?",
+          "reference": "Macrophages act as guards at the body's borders, and can often eliminate threats on their own because they can consume a significant number of invaders, breaking them down through enzymes and triggering inflammation to aid in the fight.",
+          "quote": "They are huge cells that guard every border region of the body. Most of the time, they alone can suffocate an attack"
+        }
+      },
+      {
+        "ideaId": "zQGOcOUBi6s:1",
+        "box": 4,
+        "ms": 4292,
+        "item": {
+          "ideaId": "zQGOcOUBi6s:1",
+          "kind": "choice",
+          "format": "apply",
+          "fresh": true,
+          "answerIndex": 3,
+          "question": "A small cut develops on your arm after accidentally touching a rusty metal object. What role do the macrophages play in your body's response to prevent infection from bacteria entering through the cut?",
+          "options": [
+            "Deliver enzymes to break down invading bacteria.",
+            "Signal other immune cells to join the fight.",
+            "Generate a physical barrier to prevent bacterial entry.",
+            "Engulf and destroy invading bacteria."
+          ],
+          "explanation": "Macrophages directly engulf and destroy bacteria, acting as a first line of defense.",
+          "quote": "They are huge cells that guard every border region of the body. Most of the time, they alone can suffocate an attack"
+        }
+      }
+    ],
+    "grader": [
+      {
+        "ideaId": "zQGOcOUBi6s:0",
+        "kind": "correct",
+        "verdict": "correct",
+        "ms": 1700,
+        "question": "What is the first response when bacteria enter a wound?",
+        "reference": "Macrophage cells intervene to stop the bacteria's growth.",
+        "answer": "macrophage cells intervene to stop the bacteria's growth",
+        "feedback": ""
+      },
+      {
+        "ideaId": "zQGOcOUBi6s:0",
+        "kind": "partly",
+        "verdict": "partly",
+        "ms": 1832,
+        "answer": "Macrophage cells intervene to",
+        "feedback": "",
+        "question": "What is the first response when bacteria enter a wound?",
+        "reference": "Macrophage cells intervene to stop the bacteria's growth."
+      },
+      {
+        "ideaId": "zQGOcOUBi6s:0",
+        "kind": "wrong",
+        "verdict": "incorrect",
+        "ms": 1848,
+        "answer": "To provide structural support for tissues.",
+        "feedback": "",
+        "question": "What is the first response when bacteria enter a wound?",
+        "reference": "Macrophage cells intervene to stop the bacteria's growth."
+      },
+      {
+        "ideaId": "zQGOcOUBi6s:0",
+        "kind": "offtopic",
+        "verdict": "incorrect",
+        "ms": 2236,
+        "answer": "Helper T cells stimulate B cells to produce antibodies.",
+        "feedback": "",
+        "question": "What is the first response when bacteria enter a wound?",
+        "reference": "Macrophage cells intervene to stop the bacteria's growth."
+      },
+      {
+        "ideaId": "zQGOcOUBi6s:1",
+        "kind": "correct",
+        "verdict": "correct",
+        "ms": 1754,
+        "question": "What do macrophages do with invaders after engulfing them?",
+        "reference": "Break down invaders using enzymes to kill them.",
+        "answer": "break down invaders using enzymes to kill them",
+        "feedback": ""
+      },
+      {
+        "ideaId": "zQGOcOUBi6s:1",
+        "kind": "partly",
+        "verdict": "correct",
+        "ms": 1371,
+        "answer": "Break down invaders using",
+        "feedback": "",
+        "question": "What do macrophages do with invaders after engulfing them?",
+        "reference": "Break down invaders using enzymes to kill them."
+      },
+      {
+        "ideaId": "zQGOcOUBi6s:1",
+        "kind": "wrong",
+        "verdict": "partly",
+        "ms": 2035,
+        "answer": "They produce harmful chemicals to weaken the invaders.",
+        "feedback": "",
+        "question": "What do macrophages do with invaders after engulfing them?",
+        "reference": "Break down invaders using enzymes to kill them."
+      },
+      {
+        "ideaId": "zQGOcOUBi6s:1",
+        "kind": "offtopic",
+        "verdict": "incorrect",
+        "ms": 1854,
+        "answer": "Helper T cells stimulate B cells to produce antibodies.",
+        "feedback": "",
+        "question": "What do macrophages do with invaders after engulfing them?",
+        "reference": "Break down invaders using enzymes to kill them."
+      }
+    ]
+  },
+  "url": "https://www.youtube.com/watch?v=zQGOcOUBi6s"
+}

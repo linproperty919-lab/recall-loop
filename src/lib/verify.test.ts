@@ -57,6 +57,8 @@ describe('tidyQuestion', () => {
     expect(tidyQuestion('According to the text, what is the defining characteristic of grit?')).toBe('What is the defining characteristic of grit?');
     expect(tidyQuestion('What does grit involve, as described in the passage?')).toBe('What does grit involve?');
     expect(tidyQuestion('Based on the talk, why does sleep matter?')).toBe('Why does sleep matter?');
+    expect(tidyQuestion('According to the information presented, what does sleep affect?')).toBe('What does sleep affect?');
+    expect(tidyQuestion('Why are macrophages first responders, according to the provided information?')).toBe('Why are macrophages first responders?');
   });
 });
 

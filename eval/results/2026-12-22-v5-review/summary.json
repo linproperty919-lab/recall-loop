@@ -10,6 +10,8 @@
     "totalGenerated": 8,
     "keepRate": 0.75,
     "longestIsAnswer": 0.3333333333333333,
+    "lengthGiveaway": 0,
+    "fixedDistractors": 0,
     "medianSeconds": 21.4,
     "maxSeconds": 23,
     "dropped": {},
@@ -22,6 +24,7 @@
     "freshOk": 16,
     "freshMentionsSource": 2,
     "freshRepeats": 0,
+    "freshGiveaways": 2,
     "graded": 12,
     "graderAgree": 8,
     "partial": 4,
@@ -49,6 +52,8 @@
       "keepRate": 0.75,
       "dropped": {},
       "longestIsAnswer": 0.3333333333333333,
+      "lengthGiveaway": 0,
+      "fixedDistractors": 0,
       "seconds": 23
     },
     {
@@ -66,6 +71,8 @@
       "keepRate": 0.75,
       "dropped": {},
       "longestIsAnswer": 0.3333333333333333,
+      "lengthGiveaway": 0,
+      "fixedDistractors": 0,
       "seconds": 19.8
     }
   ]
