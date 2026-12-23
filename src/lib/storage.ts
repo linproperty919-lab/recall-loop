@@ -66,15 +66,18 @@ export async function allTopics(): Promise<string[]> {
   return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t);
 }
 
-/** Save a new video + the answers from its first quiz; creates its review cards. */
-export async function saveFirstQuiz(entry: VideoEntry, answers: Answer[], now = Date.now()): Promise<void> {
+/**
+ * Save a new video + the answers from its first quiz; creates its review cards.
+ * Pass `log: false` to save the video before the quiz starts (answers are then applied one by one).
+ */
+export async function saveFirstQuiz(entry: VideoEntry, answers: Answer[], now = Date.now(), opts: { log?: boolean } = {}): Promise<void> {
   const [videos, cards, sessions] = await Promise.all([getVideos(), getCards(), getSessions()]);
   videos[entry.videoId] = entry;
   for (const q of entry.questions) {
     const a = answers.find((x) => x.questionId === q.id);
     cards[q.id] = newCard(q.id, entry.videoId, a?.correct ?? false, now);
   }
-  sessions.push({ at: now, kind: 'first', total: answers.length, correct: answers.filter((a) => a.correct).length });
+  if (opts.log !== false) sessions.push({ at: now, kind: 'first', total: answers.length, correct: answers.filter((a) => a.correct).length });
   await browser.storage.local.set({ videos, cards, sessions });
 }
 
@@ -107,6 +110,50 @@ export async function saveReview(answers: GradedAnswer[], now = Date.now(), kind
   });
   await browser.storage.local.set({ cards, sessions });
   return updated;
+}
+
+export interface AnswerResult {
+  before: Card;
+  after: Card;
+  /** The card wasn't due yet: a practice answer that doesn't move the schedule (a miss brings it to tomorrow). */
+  practice: boolean;
+}
+
+/**
+ * Where one answer leaves a card (pure).
+ *  - first quiz: the card stays at box 0, due tomorrow; only whether it was right is recorded.
+ *  - due card (due by `dueBy`, the session start): normal spaced review.
+ *  - not due yet ("Quiz me again"): practice. The schedule doesn't move, so cramming can't skip the gaps;
+ *    a miss brings the idea back tomorrow at the latest.
+ */
+export function nextCardState(card: Card, a: GradedAnswer, o: { dueBy: number; first?: boolean; now?: number }): AnswerResult {
+  const now = o.now ?? Date.now();
+  if (o.first) return { before: card, after: newCard(card.id, card.videoId, a.grade !== 'reset', card.lastReviewed ?? now), practice: false };
+  if (card.due <= o.dueBy) return { before: card, after: review(card, a.grade, now, { asked: a.asked, confidentMiss: a.confidentMiss }), practice: false };
+  const asked = a.asked ? [...(card.asked ?? []), a.asked].slice(-6) : card.asked;
+  const tomorrow = startOfDay(now) + 86_400_000;
+  const due = a.grade === 'reset' ? Math.min(card.due, tomorrow) : card.due;
+  return { before: card, after: { ...card, asked, due }, practice: true };
+}
+
+/**
+ * Save one answer as soon as it's given, and keep the session's log row up to date, so leaving a
+ * review halfway keeps everything answered so far. `session` is updated in place (one row per session, by `at`).
+ */
+export async function applyAnswer(a: GradedAnswer, session: SessionLog, o: { dueBy: number; first?: boolean }, now = Date.now()): Promise<AnswerResult | undefined> {
+  const [cards, sessions] = await Promise.all([getCards(), getSessions()]);
+  const c = cards[a.ideaId];
+  if (!c) return undefined;
+  const r = nextCardState(c, a, { ...o, now });
+  cards[a.ideaId] = r.after;
+  session.total += 1;
+  if (a.grade !== 'reset') session.correct += 1;
+  if (r.after.box > r.before.box) session.up = (session.up ?? 0) + 1;
+  const i = sessions.findIndex((s) => s.at === session.at && s.kind === session.kind);
+  if (i >= 0) sessions[i] = { ...session };
+  else sessions.push({ ...session });
+  await browser.storage.local.set({ cards, sessions });
+  return r;
 }
 
 /** Bring ideas back tomorrow (used when Feynman mode shows they were missed). */
@@ -174,4 +221,71 @@ export async function getSettings(): Promise<Settings> {
 
 export async function saveSettings(s: Settings): Promise<void> {
   await browser.storage.sync.set({ settings: s });
+}
+
+// ---------- backup ----------
+
+export const BACKUP_APP = 'recall-loop';
+export const SCHEMA_VERSION = 1;
+
+export interface Backup {
+  app: typeof BACKUP_APP;
+  schemaVersion: number;
+  exportedAt: number;
+  /** Everything in storage.local: videos, cards, sessions and transcripts (`t:<videoId>`). */
+  data: Record<string, unknown>;
+}
+
+export function buildBackup(data: Record<string, unknown>, now = Date.now()): Backup {
+  return { app: BACKUP_APP, schemaVersion: SCHEMA_VERSION, exportedAt: now, data };
+}
+
+/** Parse a backup file; throws an Error with a message for the user if it isn't one. */
+export function parseBackup(text: string): Backup {
+  let b: Partial<Backup>;
+  try {
+    b = JSON.parse(text);
+  } catch {
+    throw new Error("That file isn't a Recall Loop backup.");
+  }
+  if (!b || b.app !== BACKUP_APP || typeof b.data !== 'object' || !b.data) throw new Error("That file isn't a Recall Loop backup.");
+  if ((b.schemaVersion ?? 0) > SCHEMA_VERSION) throw new Error('This backup is from a newer version of Recall Loop. Update the extension, then try again.');
+  const d = b.data as Record<string, unknown>;
+  const isObj = (v: unknown) => v === undefined || (typeof v === 'object' && v !== null && !Array.isArray(v));
+  if (!isObj(d.videos) || !isObj(d.cards) || !(d.sessions === undefined || Array.isArray(d.sessions))) throw new Error('This backup file is damaged.');
+  return b as Backup;
+}
+
+/**
+ * Merge a backup into what's stored now. Videos and their progress from the backup are added
+ * (a video in both keeps the backup's copy); session history is combined without duplicates.
+ */
+export function mergeBackup(current: Record<string, unknown>, backup: Backup): Record<string, unknown> {
+  const d = backup.data;
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(d)) if (k.startsWith('t:') && typeof v === 'string') out[k] = v;
+  out.videos = { ...((current.videos as Videos) ?? {}), ...((d.videos as Videos) ?? {}) };
+  out.cards = { ...((current.cards as Cards) ?? {}), ...((d.cards as Cards) ?? {}) };
+  const seen = new Set<string>();
+  out.sessions = [...((current.sessions as SessionLog[]) ?? []), ...((d.sessions as SessionLog[]) ?? [])]
+    .filter((s) => {
+      const key = `${s.at}:${s.kind}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .sort((a, b) => a.at - b.at);
+  return out;
+}
+
+export async function exportBackup(): Promise<Backup> {
+  return buildBackup(await browser.storage.local.get(null));
+}
+
+/** Import a backup file's text; returns how many videos it brought in. */
+export async function importBackup(text: string): Promise<number> {
+  const b = parseBackup(text);
+  const current = await browser.storage.local.get(['videos', 'cards', 'sessions']);
+  await browser.storage.local.set(mergeBackup(current, b));
+  return Object.keys((b.data.videos as Videos) ?? {}).length;
 }

@@ -23,10 +23,14 @@ export function clear(el: HTMLElement): HTMLElement {
 
 /** "today", "tomorrow", "in 3 days", "Jan 4". */
 export function dueLabel(due: number, now = Date.now()): string {
-  const day = 24 * 3600 * 1000;
-  const start = new Date(now);
-  start.setHours(0, 0, 0, 0);
-  const diff = Math.round((due - start.getTime()) / day);
+  if (due <= now) return 'today';
+  const day = (ms: number) => {
+    const d = new Date(ms);
+    d.setHours(0, 0, 0, 0);
+    return d.getTime();
+  };
+  // Whole calendar days between the two dates (rounded only to absorb daylight-saving hours).
+  const diff = Math.round((day(due) - day(now)) / (24 * 3600 * 1000));
   if (diff <= 0) return 'today';
   if (diff === 1) return 'tomorrow';
   if (diff < 7) return `in ${diff} days`;

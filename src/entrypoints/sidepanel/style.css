@@ -20,6 +20,8 @@
     --violet-soft: #2a2347;
     --ok-soft: #12301f;
     --bad-soft: #3a1714;
+    --ok: #4cc685;
+    --bad: #f0766b;
     background: #17151d;
   }
 }
@@ -52,7 +54,10 @@ button:disabled { opacity: 0.5; cursor: default; }
 .option:hover:not(:disabled) { border-color: var(--violet); }
 .option.correct { border-color: var(--ok); background: var(--ok-soft); }
 .option.wrong { border-color: var(--bad); background: var(--bad-soft); }
-.option:disabled { cursor: default; }
+.option:disabled { cursor: default; opacity: 1; }
+.option .mark { font-size: 12px; font-weight: 600; white-space: nowrap; }
+.option.correct .mark { color: var(--ok); }
+.option.wrong .mark { color: var(--bad); }
 .feedback { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--violet-soft); }
 blockquote { margin: 8px 0 0; padding-left: 10px; border-left: 3px solid var(--violet); color: var(--muted); font-style: italic; }
 details.topic { margin-bottom: 8px; }
@@ -75,3 +80,13 @@ textarea:focus { outline: none; border-color: var(--violet); }
 .ideas.partly li::marker { color: var(--violet); }
 .ideas.missed li::marker { color: var(--bad); }
 .notice ul { margin: 4px 0; padding-left: 18px; }
+.field { display: flex; flex-direction: column; gap: 4px; margin: 10px 0; }
+.field label { font-size: 13px; }
+select { font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; max-width: 240px; }
+select option { background: Canvas; color: CanvasText; }
+input[type='checkbox'] { accent-color: var(--violet); }
+.welcome { max-width: 640px; }
+.welcome h1 { font-size: 24px; margin: 8px 0 4px; }
+.welcome ol { padding-left: 20px; }
+.welcome ol li { margin-bottom: 8px; }
+.check.ok { background: var(--ok-soft); }

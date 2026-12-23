@@ -7,7 +7,7 @@ import { aiAvailability } from '@/lib/ai';
 import { clear, h } from '@/lib/dom';
 import { FORMAT_LABEL, fallbackItem, freshItem, gradeAnswer, type Idea, type ReviewItem, type Verdict } from '@/lib/review';
 import { INTERVAL_DAYS, gradeFrom, streak, type Card, type Grade } from '@/lib/srs';
-import { answeredToday, getSessions, getSettings, getTranscript, saveFirstQuiz, saveReview, type GradedAnswer, type VideoEntry } from '@/lib/storage';
+import { answeredToday, applyAnswer, getSessions, getSettings, getTranscript, type AnswerResult, type SessionLog, type VideoEntry } from '@/lib/storage';
 import { app, getJudge, getModel, nav, ui } from './ui';
 import { voiceButton } from './voice';
 
@@ -63,6 +63,11 @@ export async function startSession(spec: SessionSpec): Promise<void> {
 
   const outcomes: Outcome[] = [];
   const missed: SessionEntry[] = [];
+  // Each answer is saved as soon as it's given (in order), so leaving halfway keeps it.
+  const started = Date.now();
+  const log: SessionLog = { at: started, kind: spec.kind, total: 0, correct: 0, up: 0 };
+  const results: AnswerResult[] = [];
+  let saving: Promise<unknown> = Promise.resolve();
   let relearn = false;
   let i = 0;
 
@@ -103,6 +108,11 @@ export async function startSession(spec: SessionSpec): Promise<void> {
       if (!first) return;
       outcomes.push({ ideaId: entry.idea.id, grade, question: item.question, confidentMiss, statement: entry.idea.statement });
       if (grade === 'reset') missed.push(entry);
+      const answer = { ideaId: entry.idea.id, grade, asked: item.question, confidentMiss };
+      saving = saving
+        .then(() => applyAnswer(answer, log, { dueBy: started, first: spec.kind === 'first' }))
+        .then((r) => r && results.push(r))
+        .catch(() => {});
     };
     const next = (before?: () => void) =>
       h('div', { style: 'margin-top:12px' }, h('button', { class: 'primary', onclick: () => { before?.(); i++; show(); } }, i + 1 < queue.length || (!relearn && missed.length) || item.kind === 'open' ? 'Next' : 'Finish'));
@@ -118,9 +128,10 @@ export async function startSession(spec: SessionSpec): Promise<void> {
             buttons[j]!.classList.add('picked');
             const correct = j === choice.answerIndex;
             const reveal = (sure: boolean | undefined) => {
+              // Mark right/wrong in words too, not only by colour.
               buttons.forEach((b, k) => {
-                if (k === choice.answerIndex) b.classList.add('correct');
-                else if (k === j) b.classList.add('wrong');
+                if (k === choice.answerIndex) b.classList.add('correct'), b.append(h('span', { class: 'mark' }, k === j ? ' ✓ Your answer' : ' ✓ Correct answer'));
+                else if (k === j) b.classList.add('wrong'), b.append(h('span', { class: 'mark' }, ' ✗ Your answer'));
               });
               record(gradeFrom(correct ? 'correct' : 'incorrect', sure), !correct && sure === true);
               card.append(feedback(correct ? 'Right.' : sure ? 'Not quite, and you were sure. Worth a close look:' : 'Not quite.', choice.explanation, choice.quote), next());
@@ -180,22 +191,23 @@ export async function startSession(spec: SessionSpec): Promise<void> {
   };
 
   const finish = async () => {
-    const answers: GradedAnswer[] = outcomes.map((o) => ({ ideaId: o.ideaId, grade: o.grade, asked: o.question, confidentMiss: o.confidentMiss }));
+    await saving;
     const right = outcomes.filter((o) => o.grade !== 'reset').length;
     let detail: HTMLElement;
     if (spec.kind === 'first' && spec.video) {
-      await saveFirstQuiz(spec.video, outcomes.map((o) => ({ questionId: o.ideaId, correct: o.grade !== 'reset' })));
       detail = h('div', { class: 'muted' }, `Saved under ${spec.video.topics.join(' and ')}. Tomorrow you'll get new questions on these ${spec.video.questions.length} ideas, and they get harder as you master them.`);
     } else {
-      const updated = await saveReview(answers);
-      const up = updated.filter((u) => u.after.box > u.before.box);
-      const held = updated.filter((u) => u.after.lastCorrect && u.after.box === u.before.box);
-      const reset = updated.filter((u) => !u.after.lastCorrect);
+      const scheduled = results.filter((r) => !r.practice);
+      const practice = results.filter((r) => r.practice);
+      const up = scheduled.filter((u) => u.after.box > u.before.box);
+      const held = scheduled.filter((u) => u.after.lastCorrect && u.after.box === u.before.box);
+      const reset = scheduled.filter((u) => !u.after.lastCorrect);
       const furthest = Math.max(0, ...up.map((u) => INTERVAL_DAYS[u.after.box]!));
       detail = h('div', { class: 'muted' },
         up.length ? `${up.length} moved up${furthest ? ` (the longest now waits ${furthest} days)` : ''}. ` : '',
         held.length ? `${held.length} stay at their level. ` : '',
-        reset.length ? `${reset.length} back tomorrow.` : 'Nothing missed.',
+        scheduled.length ? (reset.length ? `${reset.length} back tomorrow. ` : 'Nothing missed. ') : '',
+        practice.length ? `${practice.length} weren't due yet, so this was practice: their schedule didn't change${practice.some((p) => p.after.due < p.before.due) ? ', except misses come back tomorrow' : ''}.` : '',
       );
     }
     ui.onResults = true; // stay "busy" so storage updates don't re-render over the results

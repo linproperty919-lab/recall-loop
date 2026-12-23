@@ -115,5 +115,62 @@ if (!sure) await fail('no confidence tap');
 const { cards } = await sw.evaluate(() => chrome.storage.local.get('cards'));
 if (!Object.values(cards).some((c) => c.asked?.length)) await fail('asked questions not remembered');
 const badge = await sw.evaluate(() => chrome.action.getBadgeText({}));
+
+// --- launch checks ---
+const getCardsNow = async () => (await sw.evaluate(() => chrome.storage.local.get('cards'))).cards;
+const answerOne = async () => {
+  await panel.locator('.question').first().waitFor({ timeout: 10_000 });
+  if (await panel.locator('textarea').count()) {
+    await panel.locator('textarea').fill('the interval');
+    await panel.getByRole('button', { name: 'Check' }).click();
+    await panel.locator('.feedback').waitFor();
+  } else {
+    await panel.locator('.option').first().click();
+    const sureBtn = panel.getByRole('button', { name: 'Sure', exact: true });
+    if (await sureBtn.count()) await sureBtn.click();
+  }
+};
+// Welcome page opens on install.
+if (!ctx.pages().some((p) => p.url().endsWith('/welcome.html'))) await fail('no welcome page on install');
+// Answered options stay readable and say which one was right.
+await panel.getByRole('button', { name: 'Done' }).click();
+// Practice: nothing is due, so "Practice this video" must not move any card up.
+const beforePractice = await getCardsNow();
+await panel.getByRole('button', { name: 'Practice this video' }).click({ timeout: 5000 }).catch(() => fail('no practice button'));
+for (let i = 0; i < 30; i++) {
+  await panel.locator('.question, .big').first().waitFor({ timeout: 10_000 });
+  if (await panel.getByText(/^\d+ \/ \d+$/).count()) break;
+  await answerOne();
+  await panel.getByRole('button', { name: /Next|Finish/ }).click();
+}
+const afterPractice = await getCardsNow();
+if (Object.values(afterPractice).some((c) => c.box !== beforePractice[c.id].box || c.due > beforePractice[c.id].due)) await fail('practice moved the schedule');
+if (!(await panel.getByText(/this was practice/).count())) await fail('practice not explained on results');
+await panel.getByRole('button', { name: 'Done' }).click();
+// Leaving a review halfway keeps the answers given so far.
+await sw.evaluate(async () => {
+  const { cards } = await chrome.storage.local.get('cards');
+  Object.values(cards).forEach((c) => { c.due = Date.now() - 1000; c.box = 1; });
+  await chrome.storage.local.set({ cards });
+});
+const sessionsBefore = (await sw.evaluate(() => chrome.storage.local.get('sessions'))).sessions.length;
+await panel.locator('#nav-home').click();
+await panel.getByRole('button', { name: /Start review/ }).click({ timeout: 5000 }).catch(() => fail('no due reviews (2)'));
+await answerOne();
+panel.once('dialog', (d) => d.accept());
+await panel.locator('#nav-library').click();
+await panel.waitForTimeout(300);
+const kept = Object.values(await getCardsNow()).filter((c) => c.due > Date.now()).length;
+const sessionsAfter = (await sw.evaluate(() => chrome.storage.local.get('sessions'))).sessions.length;
+if (kept !== 1 || sessionsAfter !== sessionsBefore + 1) await fail(`answers lost when leaving (kept ${kept}, sessions ${sessionsBefore}->${sessionsAfter})`);
+// Settings: turning the reminder off clears the daily alarm; export writes a backup file.
+await panel.locator('#nav-settings').click();
+await panel.locator('#set-notify').uncheck();
+await panel.waitForTimeout(500);
+if (await sw.evaluate(() => chrome.alarms.get('daily'))) await fail('daily alarm still set after turning reminders off');
+const [dl] = await Promise.all([panel.waitForEvent('download'), panel.getByRole('button', { name: 'Export backup' }).click()]);
+const backup = JSON.parse(await (await import('node:fs/promises')).readFile(await dl.path(), 'utf8'));
+if (backup.app !== 'recall-loop' || !backup.data.videos.abc123) await fail('export missing the library');
+console.log('ok: welcome page, practice keeps schedule, answers kept on leave, reminder switch, export');
 console.log(`ok: quiz of ${total}, results ${score}, Feynman ok, library topic "${topic?.trim()}", review ${review} (${fresh} fresh, ${typed} typed, ${sure} sure taps), badge "${badge}"`);
 await ctx.close();
