@@ -65,13 +65,28 @@ await panel.getByRole('button', { name: 'Review this video' }).click({ timeout: 
 await panel.locator('.question').first().waitFor({ timeout: 20_000 }).catch(() => fail('quiz did not start'));
 const total = Number((await panel.locator('.small.muted').first().textContent()).match(/of (\d+)/)?.[1]);
 // Answer every question: first option each time (some right, some wrong), then the relearn round.
+let watched = false;
 for (let i = 0; i < 30; i++) {
   if (await panel.getByText(/^\d+ \/ \d+$/).count()) break;
-  await panel.locator('.option').first().click();
-  await panel.getByRole('button', { name: /Next|Finish/ }).click();
+  if (i === 0) await panel.keyboard.press('1'); // keyboard answer
+  else await panel.locator('.option').first().click();
+  if (i === 0) {
+    // The quote links back to the moment in the video (no <video> on the fake page, so it opens one at &t=).
+    const watch = panel.locator('.watch');
+    await watch.waitFor({ timeout: 3000 }).catch(() => fail('no "Watch this part" button'));
+    const [opened] = await Promise.all([ctx.waitForEvent('page', { timeout: 5000 }).catch(() => null), watch.click()]);
+    watched = !!opened && (await opened.waitForURL(/[?&]t=\d+s/, { timeout: 5000 }).then(() => true, () => false));
+    await opened?.close();
+    await panel.bringToFront();
+  }
+  if (i === 1) await panel.getByRole('button', { name: 'This question is wrong or unclear' }).click();
+  if (i <= 1) await panel.getByRole('button', { name: /Next|Finish/ }).click();
+  else await panel.keyboard.press('Enter'); // Next has focus after answering
 }
+if (!watched) await fail('Watch this part did not open the video at the quote');
 const score = await panel.locator('.big').first().textContent();
 if (!/^\d+ \/ \d+$/.test(score ?? '')) await fail('no results screen');
+if (!(await panel.getByText(/1 question you flagged didn't count/).count())) await fail('disputed question was scored');
 
 // Feynman: explain it back, get coverage feedback.
 await panel.getByRole('button', { name: /Explain it back/ }).click();

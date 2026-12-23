@@ -88,7 +88,7 @@ const page = await ctx.newPage();
 const shots = [
   ['1-home.png', home, 'Remember what you watch', 'Recall Loop brings back the ideas from YouTube videos you learned from, right when you\u2019re about to forget them.'],
   ['2-review.png', review, 'A fresh question every review', 'Each idea comes back on a spaced schedule (1, 3, 7, 16, 35 days) with a new question, so you recall it instead of recognizing it.'],
-  ['3-library.png', library, 'Your learning library', 'Videos sorted into topics automatically, with how much of each you\u2019ve mastered.'],
+  ['3-library.png', library, 'Your learning library', 'Videos sorted into topics automatically, with how strong each one is.'],
   ['4-private.png', settings, 'Private by design', 'Questions are written on your computer by Chrome\u2019s built-in Gemini Nano. No account, no servers, nothing uploaded.'],
 ];
 await page.setViewportSize({ width: 1280, height: 800 });

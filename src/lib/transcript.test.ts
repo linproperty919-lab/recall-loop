@@ -69,3 +69,15 @@ describe('looksLikeMusic', () => {
     expect(looksLikeMusic([...talk, lyric[0]!])).toBe(false);
   });
 });
+
+import { timeAtOffset, timeMarks } from './transcript';
+describe('time marks', () => {
+  it('maps a place in the saved text back to the segment start', () => {
+    const segs = [{ start: 0, text: 'Hello there.' }, { start: 4.6, text: 'Spacing works.' }, { start: 9.2, text: 'Sleep helps too.' }];
+    const text = fullText(segs);
+    const marks = timeMarks(segs);
+    expect(timeAtOffset(marks, text.indexOf('Spacing'))).toBe(4);
+    expect(timeAtOffset(marks, text.indexOf('helps'))).toBe(9);
+    expect(timeAtOffset(marks, 0)).toBe(0);
+  });
+});

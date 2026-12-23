@@ -25,6 +25,8 @@ export interface VideoMeta {
   channel: string;
   /** Length in seconds (0 if unknown). */
   lengthSeconds: number;
+  /** Whether the player lists any caption track (undefined if we couldn't tell). */
+  captions?: boolean;
 }
 
 export type TranscriptResult =
@@ -64,6 +66,35 @@ export function cleanText(s: string): string {
 /** Whole transcript as one string. */
 export function fullText(segments: Segment[]): string {
   return cleanText(segments.map((s) => s.text).join(' '));
+}
+
+/**
+ * Where each segment starts in `fullText(segments)`: [character offset, seconds] pairs, so a quote
+ * found in the saved text can be turned back into a moment in the video.
+ */
+export function timeMarks(segments: Segment[]): Array<[number, number]> {
+  const out: Array<[number, number]> = [];
+  let at = 0;
+  for (const s of segments) {
+    const t = cleanText(s.text);
+    if (!t) continue;
+    out.push([at, Math.floor(s.start)]);
+    at += t.length + 1;
+  }
+  return out;
+}
+
+/** Seconds into the video for a character offset (the last segment that starts before it). */
+export function timeAtOffset(marks: Array<[number, number]>, offset: number): number {
+  let lo = 0;
+  let hi = marks.length - 1;
+  let best = marks[0]?.[1] ?? 0;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (marks[mid]![0] <= offset) (best = marks[mid]![1]), (lo = mid + 1);
+    else hi = mid - 1;
+  }
+  return best;
 }
 
 /** Rough token estimate for English (~4 chars per token). Used when the API cannot count. */

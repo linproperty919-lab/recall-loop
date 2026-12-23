@@ -4,12 +4,13 @@
  * come back once at the end.
  */
 import { aiAvailability } from '@/lib/ai';
-import { clear, h } from '@/lib/dom';
+import { clear, dueLabel, h } from '@/lib/dom';
 import { FORMAT_LABEL, fallbackItem, freshItem, gradeAnswer, type Idea, type ReviewItem, type Verdict } from '@/lib/review';
 import { INTERVAL_DAYS, gradeFrom, streak, type Card, type Grade } from '@/lib/srs';
 import { answeredToday, applyAnswer, getSessions, getSettings, getTranscript, type AnswerResult, type SessionLog, type VideoEntry } from '@/lib/storage';
 import { app, getJudge, getModel, nav, ui } from './ui';
 import { voiceButton } from './voice';
+import { watchButton } from './jump';
 
 export interface SessionEntry {
   idea: Idea;
@@ -33,6 +34,8 @@ interface Outcome {
   question: string;
   confidentMiss: boolean;
   statement: string;
+  /** The learner flagged the question as wrong or unclear: it isn't scored. */
+  disputed?: boolean;
 }
 
 export async function startSession(spec: SessionSpec): Promise<void> {
@@ -101,12 +104,20 @@ export async function startSession(spec: SessionSpec): Promise<void> {
     prep(i + 1); // get the next one ready while they answer this one
     if (!ui.busy) return;
     clear(card).append(head, h('div', { class: 'progress' }, h('div', { style: `width:${pct}%` })));
-    head.textContent = `${!first ? 'Try again · ' : ''}${Math.min(i + 1, queue.length)} of ${queue.length} · ${FORMAT_LABEL[item.format]} · ${entry.idea.title}`;
-    card.append(h('div', { class: 'question' }, item.question));
+    const mainCount = spec.entries.length;
+    head.textContent = first
+      ? `${i + 1} of ${mainCount} · ${FORMAT_LABEL[item.format]} · ${entry.idea.title}`
+      : `Try again · ${i - mainCount + 1} of ${queue.length - mainCount} · ${entry.idea.title}`;
+    const qEl = h('div', { class: 'question', tabindex: '-1' }, item.question);
+    card.append(qEl);
+    qEl.focus({ preventScroll: true }); // keep keyboard and screen-reader users on the new question
+    window.scrollTo(0, 0);
 
-    const record = (grade: Grade, confidentMiss = false) => {
+    const record = (grade: Grade, confidentMiss = false, disputed = false) => {
       if (!first) return;
-      outcomes.push({ ideaId: entry.idea.id, grade, question: item.question, confidentMiss, statement: entry.idea.statement });
+      // A disputed question holds the idea where it is (no penalty) and gets a fresh question next time.
+      if (disputed) grade = 'hold';
+      outcomes.push({ ideaId: entry.idea.id, grade, question: item.question, confidentMiss: confidentMiss && !disputed, statement: entry.idea.statement, disputed });
       if (grade === 'reset') missed.push(entry);
       const answer = { ideaId: entry.idea.id, grade, asked: item.question, confidentMiss };
       saving = saving
@@ -114,8 +125,21 @@ export async function startSession(spec: SessionSpec): Promise<void> {
         .then((r) => r && results.push(r))
         .catch(() => {});
     };
-    const next = (before?: () => void) =>
-      h('div', { style: 'margin-top:12px' }, h('button', { class: 'primary', onclick: () => { before?.(); i++; show(); } }, i + 1 < queue.length || (!relearn && missed.length) || item.kind === 'open' ? 'Next' : 'Finish'));
+    let advanced = false;
+    const next = (before?: () => void) => {
+      let saved = false;
+      const commit = () => { if (saved) return; saved = true; ui.pending = null; before?.(); };
+      ui.pending = commit;
+      const btn = h('button', { class: 'primary next', onclick: () => { if (advanced) return; advanced = true; commit(); i++; show(); } }, i + 1 < queue.length || (!relearn && missed.length) || item.kind === 'open' ? 'Next' : 'Finish');
+      setTimeout(() => btn.focus({ preventScroll: true }));
+      return h('div', { style: 'margin-top:12px' }, btn);
+    };
+    // "This question is wrong or unclear": not scored, and the retry round skips it.
+    const disputeLink = (onDispute: () => void) => {
+      const b = h('button', { class: 'tab small dispute', type: 'button' }, 'This question is wrong or unclear');
+      b.addEventListener('click', () => { onDispute(); b.replaceWith(h('div', { class: 'small muted dispute' }, "Thanks. It won't count, and you'll get a different question on this idea next time.")); });
+      return b;
+    };
 
     if (item.kind === 'choice') {
       const choice = item;
@@ -133,8 +157,9 @@ export async function startSession(spec: SessionSpec): Promise<void> {
                 if (k === choice.answerIndex) b.classList.add('correct'), b.append(h('span', { class: 'mark' }, k === j ? ' ✓ Your answer' : ' ✓ Correct answer'));
                 else if (k === j) b.classList.add('wrong'), b.append(h('span', { class: 'mark' }, ' ✗ Your answer'));
               });
-              record(gradeFrom(correct ? 'correct' : 'incorrect', sure), !correct && sure === true);
-              card.append(feedback(correct ? 'Right.' : sure ? 'Not quite, and you were sure. Worth a close look:' : 'Not quite.', choice.explanation, choice.quote), next());
+              let disputed = false;
+              const fb = feedback(correct ? 'Right.' : sure ? 'Not quite, and you were sure. Worth a close look:' : 'Not quite.', choice.explanation, choice.quote, entry.idea.videoId, undefined, correct ? undefined : choice.options[choice.answerIndex]);
+              card.append(fb, h('div', {}, disputeLink(() => (disputed = true))), next(() => record(gradeFrom(correct ? 'correct' : 'incorrect', sure), !correct && sure === true, disputed)));
             };
             // Confidence tap (reviews only): being sure and wrong is the strongest signal to review.
             if (spec.kind === 'review' && first) {
@@ -147,7 +172,21 @@ export async function startSession(spec: SessionSpec): Promise<void> {
         }, `${'ABCD'[j]}. ${o}`),
       );
       opts.append(...buttons);
-      card.append(opts);
+      card.append(opts, h('div', { class: 'small muted kbd-hint' }, `Keys: 1–${buttons.length} to answer, Enter for next.`));
+      const onKey = (e: KeyboardEvent) => {
+        if (!card.isConnected) return void document.removeEventListener('keydown', onKey);
+        if ((e.target as HTMLElement)?.tagName === 'TEXTAREA') return;
+        const t = e.target as HTMLElement | null;
+        // Enter goes to Next unless another control has focus (an answered option doesn't count).
+        if (e.key === 'Enter' && !(t?.closest?.('button:not(.option), a'))) {
+          const nx = card.querySelector<HTMLButtonElement>('button.next');
+          if (nx) { e.preventDefault(); nx.click(); }
+          return;
+        }
+        const n = Number(e.key);
+        if (n >= 1 && n <= buttons.length && !buttons[n - 1]!.disabled) { e.preventDefault(); buttons[n - 1]!.click(); }
+      };
+      document.addEventListener('keydown', onKey);
     } else {
       const open = item;
       const box = h('textarea', { rows: open.format === 'short' ? '2' : '4', placeholder: open.format === 'short' ? 'Type your answer' : 'Explain it in your own words' }) as HTMLTextAreaElement;
@@ -172,30 +211,35 @@ export async function startSession(spec: SessionSpec): Promise<void> {
         row.remove();
         let verdict = result.verdict;
         const title = { correct: 'Right.', partly: 'Partly right.', incorrect: 'Not quite.' }[verdict];
-        const fb = feedback(title, result.feedback, open.quote, open.reference);
+        const fb = feedback(title, result.feedback, open.quote, entry.idea.videoId, open.reference);
         card.append(fb);
+        let disputed = false;
         if (verdict !== 'correct' && answer.trim()) {
-          const override = h('button', { class: 'tab small' }, 'I was right');
+          const override = h('button', { class: 'secondary' }, 'I was right');
           override.addEventListener('click', () => {
             verdict = 'correct';
             override.replaceWith(h('span', { class: 'small muted' }, 'Marked as right.'));
           });
           fb.append(h('div', { style: 'margin-top:6px' }, override));
         }
-        // Record on Next, so an override counts.
-        card.append(next(() => record(gradeFrom(verdict, undefined))));
+        card.append(h('div', {}, disputeLink(() => (disputed = true))));
+        // Record on Next, so an override or a dispute counts.
+        card.append(next(() => record(gradeFrom(verdict, undefined), false, disputed)));
       };
       check.addEventListener('click', () => submit(box.value));
+      box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && !check.disabled) { e.preventDefault(); check.click(); } });
       idk.addEventListener('click', () => submit(''));
     }
   };
 
   const finish = async () => {
     await saving;
-    const right = outcomes.filter((o) => o.grade !== 'reset').length;
+    const scored = outcomes.filter((o) => !o.disputed);
+    const right = scored.filter((o) => o.grade !== 'reset').length;
+    const flagged = outcomes.length - scored.length;
     let detail: HTMLElement;
     if (spec.kind === 'first' && spec.video) {
-      detail = h('div', { class: 'muted' }, `Saved under ${spec.video.topics.join(' and ')}. Tomorrow you'll get new questions on these ${spec.video.questions.length} ideas, and they get harder as you master them.`);
+      detail = h('div', { class: 'muted' }, `That was your first recall. Saved under ${spec.video.topics.join(' and ')}. The review tomorrow is what makes it stick: you'll get new questions on these ${spec.video.questions.length} ideas, and they get harder as they settle in.`);
     } else {
       const scheduled = results.filter((r) => !r.practice);
       const practice = results.filter((r) => r.practice);
@@ -216,24 +260,37 @@ export async function startSession(spec: SessionSpec): Promise<void> {
     const today = answeredToday(sessions);
     const confident = outcomes.filter((o) => o.confidentMiss);
     const more = spec.remaining ? await spec.remaining() : [];
+    const missedOnes = scored.filter((o) => o.grade === 'reset' && !o.confidentMiss);
+    const missedList = () =>
+      missedOnes.length
+        ? h('div', { style: 'margin-top:10px' }, h('strong', {}, 'To look at again:'), h('ul', { class: 'missed' }, ...missedOnes.map((o) => h('li', {}, o.statement))))
+        : null;
+    const nextReview = () => {
+      const dues = results.map((r) => r.after.due);
+      if (!dues.length) return null;
+      return h('div', { class: 'small', style: 'margin-top:8px' }, `Next review: ${dueLabel(Math.min(...dues))}.`);
+    };
     clear(app);
     app.append(
       h('div', { class: 'card' },
-        h('div', { class: 'big' }, `${right} / ${outcomes.length}`),
-        h('div', {}, scoreLine(right, outcomes.length)),
+        h('div', { class: 'big' }, `${right} / ${scored.length}`),
+        h('div', {}, scoreLine(right, scored.length)),
         h('div', { style: 'margin-top:8px' }, detail),
+        flagged ? h('div', { class: 'small muted', style: 'margin-top:4px' }, `${flagged} question${flagged === 1 ? '' : 's'} you flagged didn't count.`) : null,
+        missedList(),
+        nextReview(),
         confident.length
           ? h('div', { class: 'notice', style: 'margin-top:10px' }, h('strong', {}, 'You were sure, but these slipped: '), h('ul', {}, ...confident.map((c) => h('li', {}, c.statement))), h('div', { class: 'small muted' }, 'Confident mistakes are the ones you fix fastest when you look at them now.'))
           : null,
         h('div', { class: 'small muted', style: 'margin-top:8px' }, `Today: ${today} / ${settings.dailyGoal} reviews${today >= settings.dailyGoal ? ' ✓' : ''} · streak ${st} day${st === 1 ? '' : 's'}`),
         h('div', { class: 'row', style: 'margin-top:12px' },
           spec.kind === 'first' && spec.video
-            ? h('button', { class: 'primary', onclick: () => { ui.busy = false; import('./feynman-view').then((m) => m.showFeynman(spec.video!.videoId)); } }, 'Explain it back (2 min)')
+            ? h('button', { class: 'secondary', onclick: () => { ui.busy = false; import('./feynman-view').then((m) => m.showFeynman(spec.video!.videoId)); } }, 'Explain it back (2 min)')
             : null,
           more.length
             ? h('button', { class: spec.kind === 'first' ? 'secondary' : 'primary', onclick: () => startSession({ ...spec, entries: more }) }, `Keep going (${more.length} more)`)
             : null,
-          h('button', { class: 'secondary', onclick: () => { ui.busy = false; nav.home(); } }, 'Done'),
+          h('button', { class: spec.kind === 'first' || !more.length ? 'primary' : 'secondary', onclick: () => { ui.busy = false; nav.home(); } }, 'Done'),
         ),
       ),
     );
@@ -242,12 +299,15 @@ export async function startSession(spec: SessionSpec): Promise<void> {
   await show();
 }
 
-function feedback(title: string, body: string, quote: string, reference?: string): HTMLElement {
-  return h('div', { class: 'feedback' },
+function feedback(title: string, body: string, quote: string, videoId: string, reference?: string, rightAnswer?: string): HTMLElement {
+  // role=status: screen readers announce "Right." / "Not quite." as soon as it appears.
+  return h('div', { class: 'feedback', role: 'status' },
     h('strong', {}, `${title} `),
+    rightAnswer ? h('span', { class: 'sr-only' }, `The right answer is: ${rightAnswer}. `) : null,
     body,
     reference ? h('div', { style: 'margin-top:6px' }, h('span', { class: 'small muted' }, 'Answer: '), reference) : null,
     quote ? h('blockquote', {}, `“${quote}”`) : null,
+    quote ? watchButton(videoId, quote) : null,
   );
 }
 

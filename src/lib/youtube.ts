@@ -74,6 +74,7 @@ export function readMeta(videoId: string): VideoMeta {
     title: d.title ?? vd.title ?? document.title.replace(/ - YouTube$/, ''),
     channel: d.author ?? vd.author ?? '',
     lengthSeconds: Number(d.lengthSeconds) || Math.round(player()?.getDuration?.() ?? 0),
+    captions: pr ? (pr.captions?.playerCaptionsTracklistRenderer?.captionTracks ?? []).length > 0 : undefined,
   };
 }
 

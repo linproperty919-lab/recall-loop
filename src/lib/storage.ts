@@ -171,18 +171,23 @@ export async function logSession(entry: SessionLog): Promise<void> {
 }
 
 // Transcripts are kept on this device so later reviews can ask new questions from the video.
-export async function saveTranscript(videoId: string, text: string): Promise<void> {
-  await browser.storage.local.set({ [`t:${videoId}`]: text });
+export async function saveTranscript(videoId: string, text: string, marks?: Array<[number, number]>): Promise<void> {
+  await browser.storage.local.set({ [`t:${videoId}`]: text, ...(marks ? { [`tm:${videoId}`]: marks } : {}) });
+}
+
+/** Segment start times for a saved transcript (see `timeMarks`); missing for videos saved before v0.3. */
+export async function getTimeMarks(videoId: string): Promise<Array<[number, number]> | undefined> {
+  return getLocal<Array<[number, number]> | undefined>(`tm:${videoId}`, undefined);
 }
 
 export async function getTranscript(videoId: string): Promise<string | undefined> {
   return getLocal<string | undefined>(`t:${videoId}`, undefined);
 }
 
-/** Reviews answered today (for the daily goal). */
+/** Reviews answered today (for the daily goal). Explain-it-back sessions count separately, as in the weekly recap. */
 export function answeredToday(sessions: SessionLog[], now = Date.now()): number {
   const start = startOfDay(now);
-  return sessions.filter((s) => s.at >= start).reduce((a, s) => a + s.total, 0);
+  return sessions.filter((s) => s.at >= start && s.kind !== 'feynman').reduce((a, s) => a + s.total, 0);
 }
 
 export async function deleteVideo(videoId: string): Promise<void> {
@@ -190,7 +195,7 @@ export async function deleteVideo(videoId: string): Promise<void> {
   delete videos[videoId];
   for (const id of Object.keys(cards)) if (cards[id]!.videoId === videoId) delete cards[id];
   await browser.storage.local.set({ videos, cards });
-  await browser.storage.local.remove(`t:${videoId}`);
+  await browser.storage.local.remove([`t:${videoId}`, `tm:${videoId}`]);
 }
 
 /** Due questions across the library (oldest first), with the question text attached. */
@@ -263,7 +268,10 @@ export function parseBackup(text: string): Backup {
 export function mergeBackup(current: Record<string, unknown>, backup: Backup): Record<string, unknown> {
   const d = backup.data;
   const out: Record<string, unknown> = {};
-  for (const [k, v] of Object.entries(d)) if (k.startsWith('t:') && typeof v === 'string') out[k] = v;
+  for (const [k, v] of Object.entries(d)) {
+    if (k.startsWith('t:') && typeof v === 'string') out[k] = v;
+    if (k.startsWith('tm:') && Array.isArray(v)) out[k] = v;
+  }
   out.videos = { ...((current.videos as Videos) ?? {}), ...((d.videos as Videos) ?? {}) };
   out.cards = { ...((current.cards as Cards) ?? {}), ...((d.cards as Cards) ?? {}) };
   const seen = new Set<string>();

@@ -66,3 +66,11 @@ describe('backup', () => {
     expect(m['t:b']).toBe('tb');
   });
 });
+
+describe('answeredToday', () => {
+  it('counts reviews, not explain-it-back sessions (same as the weekly recap)', async () => {
+    const { answeredToday } = await import('./storage');
+    const now = Date.now();
+    expect(answeredToday([{ at: now, kind: 'review', total: 5, correct: 4 }, { at: now, kind: 'feynman', total: 4, correct: 2 }], now)).toBe(5);
+  });
+});

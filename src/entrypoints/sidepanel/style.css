@@ -1,6 +1,7 @@
 :root {
   --violet: #6d4aff;
   --violet-soft: #efeaff;
+  --on-violet: #fff;
   --ink: #1d1b26;
   --muted: #6b6878;
   --line: #e6e3ee;
@@ -17,6 +18,8 @@
     --ink: #ece9f5;
     --muted: #a5a1b5;
     --line: #34313f;
+    --violet: #a48bff;
+    --on-violet: #17151d;
     --violet-soft: #2a2347;
     --ok-soft: #12301f;
     --bad-soft: #3a1714;
@@ -38,7 +41,7 @@ main { padding: 14px; max-width: 640px; margin: 0 auto; }
 .small { font-size: 12px; }
 .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 button.primary, button.secondary, a.secondary { font: inherit; border-radius: 10px; padding: 9px 14px; cursor: pointer; border: 1px solid var(--violet); text-decoration: none; display: inline-block; }
-button.primary { background: var(--violet); color: #fff; font-weight: 600; }
+button.primary { background: var(--violet); color: var(--on-violet); font-weight: 600; }
 button.secondary, a.secondary { background: transparent; color: var(--violet); }
 button:disabled { opacity: 0.5; cursor: default; }
 .big { font-size: 28px; font-weight: 700; line-height: 1.1; }
@@ -90,3 +93,9 @@ input[type='checkbox'] { accent-color: var(--violet); }
 .welcome ol { padding-left: 20px; }
 .welcome ol li { margin-bottom: 8px; }
 .check.ok { background: var(--ok-soft); }
+button:focus-visible, a:focus-visible, textarea:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+.watch { margin-top: 6px; color: var(--violet); padding-left: 0; }
+.dispute { margin-top: 8px; }
+.kbd-hint { margin-top: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.missed li { margin-bottom: 4px; }

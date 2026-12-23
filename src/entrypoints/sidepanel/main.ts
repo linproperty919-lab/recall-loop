@@ -23,7 +23,7 @@ import {
   saveTranscript,
   type VideoEntry,
 } from '@/lib/storage';
-import { fullText } from '@/lib/transcript';
+import { fullText, timeMarks } from '@/lib/transcript';
 import { showFeynman } from './feynman-view';
 import { renderSettings } from './settings-view';
 import { startSession } from './session';
@@ -66,8 +66,12 @@ navSettings.addEventListener('click', () => {
 });
 
 function confirmLeave(): boolean {
-  return window.confirm('Leave this quiz? Answers so far are kept for questions you finished.');
+  if (!window.confirm('Leave this quiz? Answers so far are kept for questions you finished.')) return false;
+  ui.pending?.();
+  return true;
 }
+// Closing the panel mid-question keeps an answer that was already shown.
+addEventListener('pagehide', () => ui.pending?.());
 
 // ---------- model ----------
 
@@ -203,7 +207,7 @@ async function renderHome() {
       const vc = allCards.filter((c) => c.videoId === vid);
       const vidDue = vc.some((c) => c.due <= Date.now());
       here.append(
-        h('div', { class: 'muted small' }, `In your library · ${Math.round(mastery(vc) * 100)}% mastered · next review ${dueLabel(nextDue(vc) ?? Date.now())}`),
+        h('div', { class: 'muted small' }, `In your library · ${Math.round(mastery(vc) * 100)}% strong · next review ${dueLabel(nextDue(vc) ?? Date.now())}`),
         h('div', { class: 'row', style: 'margin-top:10px' },
           h('button', { class: due.length ? 'secondary' : 'primary', onclick: () => startDueReview(entry.videoId) }, vidDue ? 'Review this video now' : 'Practice this video'),
           h('button', { class: 'secondary', onclick: () => showFeynman(entry.videoId) }, 'Explain it back'),
@@ -213,10 +217,16 @@ async function renderHome() {
       if (!vidDue) here.append(h('div', { class: 'small muted', style: 'margin-top:6px' }, "Practice doesn't change your review schedule."));
     } else if (!info) {
       here.append(h('div', { class: 'muted' }, 'Reload the YouTube tab so Recall Loop can read it (only needed once after installing).'));
+    } else if (info.meta?.captions === false) {
+      here.append(h('div', { class: 'muted' }, "This video has no captions, so there's no transcript to make a quiz from. Try a video with a CC button."));
     } else {
       const btn = h('button', { class: 'primary', disabled: av !== 'available' && av !== 'downloadable' && av !== 'downloading' }, 'Review this video');
       btn.addEventListener('click', () => reviewThisVideo(tab.id!));
-      here.append(h('div', { class: 'muted small' }, 'Writes a short quiz from the transcript, then brings the questions back over the next weeks.'), h('div', { style: 'margin-top:10px' }, btn));
+      const mins = Math.ceil((info.meta?.lengthSeconds ?? 0) / 600);
+      here.append(
+        h('div', { class: 'muted small' }, `Writes a short quiz from the transcript, then brings the questions back over the next weeks.${mins >= 2 ? ` For a video this long it takes about ${mins} minutes.` : ''}`),
+        h('div', { style: 'margin-top:10px' }, btn),
+      );
     }
   }
 
@@ -229,20 +239,16 @@ async function renderHome() {
     const days = sessions.filter((s) => s.total > 0).map((s) => s.at);
     const mastered = allCards.filter((c) => c.box >= 3).length;
     const today = answeredToday(sessions);
-    const goalPct = Math.min(100, Math.round((today / Math.max(1, settings.dailyGoal)) * 100));
+    const goalMet = today >= settings.dailyGoal;
+    // One small scoreboard: streak, today's goal, and strong ideas; the weekly line sits under it.
     out.append(
       h('div', { class: 'card' },
-        h('div', { class: 'row', style: 'justify-content:space-between' },
-          h('span', { class: 'small' }, `Today: ${today} / ${settings.dailyGoal} reviews`),
-          h('span', { class: 'small muted' }, today >= settings.dailyGoal ? 'Goal reached ✓' : `${settings.dailyGoal - today} to go`),
+        h('div', { class: 'stats' },
+          h('div', {}, h('div', { class: 'big' }, String(streak(days))), h('div', { class: 'small muted' }, 'day streak')),
+          h('div', {}, h('div', { class: 'big' }, `${today}/${settings.dailyGoal}${goalMet ? ' ✓' : ''}`), h('div', { class: 'small muted' }, 'reviews today')),
+          h('div', {}, h('div', { class: 'big' }, `${mastered}/${allCards.length}`), h('div', { class: 'small muted' }, 'ideas strong')),
         ),
-        h('div', { class: 'progress' }, h('div', { style: `width:${goalPct}%` })),
-        h('div', { class: 'small muted' }, recapLine(weekRecap(sessions, allCards))),
-      ),
-      h('div', { class: 'card stats' },
-        h('div', {}, h('div', { class: 'big' }, String(streak(days))), h('div', { class: 'small muted' }, 'day streak')),
-        h('div', {}, h('div', { class: 'big' }, String(Object.keys(videos).length)), h('div', { class: 'small muted' }, 'videos')),
-        h('div', {}, h('div', { class: 'big' }, `${mastered}/${allCards.length}`), h('div', { class: 'small muted' }, 'mastered')),
+        h('div', { class: 'small muted', style: 'margin-top:8px;text-align:center' }, recapLine(weekRecap(sessions, allCards))),
       ),
     );
   }
@@ -259,7 +265,12 @@ async function reviewThisVideo(tabId: number) {
   const bar = h('div', { style: 'width:5%' });
   const cancel = h('button', { class: 'secondary' }, 'Cancel');
   const controller = new AbortController();
-  cancel.addEventListener('click', () => controller.abort());
+  // Cancel goes back right away; the work in flight stops at its next step.
+  cancel.addEventListener('click', () => {
+    controller.abort();
+    ui.busy = false;
+    renderHome();
+  });
   app.append(h('div', { class: 'card' }, h('h2', {}, 'Making your quiz'), label, h('div', { class: 'progress' }, bar), cancel));
   // Start Gemini Nano straight from the click: a first-time model download needs a recent user
   // click, and reading the transcript first can take long enough for that to expire.
@@ -320,7 +331,7 @@ async function reviewThisVideo(tabId: number) {
       questions: quiz.questions,
     };
     await saveFirstQuiz(entry, [], Date.now(), { log: false }); // keep it even if the quiz is abandoned; answers are saved one by one
-    await saveTranscript(entry.videoId, fullText(tr.transcript.segments)); // for fresh questions later
+    await saveTranscript(entry.videoId, fullText(tr.transcript.segments), timeMarks(tr.transcript.segments)); // for fresh questions later
     startSession({ kind: 'first', video: entry, entries: ideasOf(entry).map((idea) => ({ idea })) });
   } catch (e) {
     if ((e as Error)?.name === 'AbortError') {
@@ -372,7 +383,7 @@ async function renderLibrary() {
     const tc = all.filter((c) => vids.some((v) => v.videoId === c.videoId));
     app.append(
       h('details', { class: 'topic', open: true },
-        h('summary', {}, `${t} `, h('span', { class: 'muted small' }, `${vids.length} video${vids.length === 1 ? '' : 's'} · ${Math.round(mastery(tc) * 100)}% mastered`)),
+        h('summary', {}, `${t} `, h('span', { class: 'muted small' }, `${vids.length} video${vids.length === 1 ? '' : 's'} · ${Math.round(mastery(tc) * 100)}% strong`)),
         ...vids.map((v) => videoRow(v, all.filter((c) => c.videoId === v.videoId))),
       ),
     );
@@ -384,7 +395,7 @@ function videoRow(v: VideoEntry, cards: Card[]): HTMLElement {
   const nd = nextDue(cards);
   return h('button', { class: 'video', onclick: () => showDetail(v.videoId) },
     h('div', {}, h('strong', {}, v.title)),
-    h('div', { class: 'small muted' }, `${v.channel} · ${cards.length} questions · ${m}% mastered${nd ? ` · next ${dueLabel(nd)}` : ''}`),
+    h('div', { class: 'small muted' }, `${v.channel} · ${cards.length} questions · ${m}% strong${nd ? ` · next ${dueLabel(nd)}` : ''}`),
     h('div', { class: 'bar' }, h('div', { style: `width:${m}%` })),
   );
 }
@@ -404,7 +415,7 @@ async function showDetail(videoId: string) {
       h('div', { class: 'small muted' }, v.channel),
       h('div', { style: 'margin:8px 0' }, ...v.topics.map((t) => h('span', { class: 'chip' }, t))),
       v.summary ? h('div', {}, v.summary) : null,
-      h('div', { class: 'small muted', style: 'margin-top:8px' }, `${Math.round(mastery(vc) * 100)}% mastered · next review ${dueLabel(nextDue(vc) ?? Date.now())}`),
+      h('div', { class: 'small muted', style: 'margin-top:8px' }, `${Math.round(mastery(vc) * 100)}% strong · next review ${dueLabel(nextDue(vc) ?? Date.now())}`),
       h('div', { class: 'row', style: 'margin-top:12px' },
         h('button', { class: 'primary', onclick: () => startDueReview(v.videoId) }, 'Quiz me now'),
         h('button', { class: 'secondary', onclick: () => showFeynman(v.videoId) }, 'Explain it back'),
