@@ -174,7 +174,7 @@ Question: ${p.question}
 Right answer: ${p.answer}
 Current wrong answers: ${p.wrong.map((w) => `"${w}"`).join('; ')}
 
-Write 4 new wrong answers. Each must be about ${words} words long (between ${Math.max(1, words - 3)} and ${words + 3} words), written in the same style and grammar as the right answer, believable to someone who half-remembers the topic, and clearly wrong.`;
+Write 4 new wrong answers. Each must be about ${words} words long (between ${Math.max(1, words - 3)} and ${words + 3} words), written in the same style and grammar as the right answer, believable to someone who half-remembers the topic, and clearly wrong. If the right answer has a number, every wrong answer has a different number. Reuse the question's key words in the wrong answers as often as in the right one. Each wrong answer makes a different claim.`;
 }
 
 // ---------- grading typed answers ----------

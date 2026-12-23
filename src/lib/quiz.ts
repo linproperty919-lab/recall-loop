@@ -12,7 +12,7 @@
 import type { Model } from './ai';
 import { QUESTIONS_SCHEMA, TOPICS_SCHEMA, questionsPrompt, topicsPrompt, DISTRACTORS_SCHEMA, distractorsPrompt } from './schema';
 import { chunkText, questionTarget } from './transcript';
-import { QuoteIndex, checkQuestion, checkShape, isRawQuestion, lengthGiveaway, normalize, parseJson, pickDistractors, similarity, tidyExplanation, tidyQuestion, type DropReason, type RawQuestion } from './verify';
+import { QuoteIndex, checkQuestion, checkShape, giveaway, isRawQuestion, normalize, parseJson, pickDistractors, similarity, tidyExplanation, tidyQuestion, type DropReason, type RawQuestion } from './verify';
 
 export interface Question {
   id: string;
@@ -121,17 +121,18 @@ function toQuestion(raw: RawQuestion, id: string, part: number, random: () => nu
 }
 
 /**
- * If the right answer's length gives it away, ask Nano once for wrong answers that match it.
+ * If the options give the answer away (length, the only number, echoing the question, twin wrong
+ * answers), ask Nano once for better wrong answers.
  * Returns the new wrong answers, or null to keep the old ones (no giveaway, or no better).
  */
 export async function fixDistractors(model: Model, raw: { question: string; answer: string; wrong: string[] }, signal?: AbortSignal): Promise<string[] | null> {
-  if (!lengthGiveaway(raw.answer, pickDistractors(raw.answer, raw.wrong))) return null;
+  if (!giveaway(raw.question, raw.answer, pickDistractors(raw.answer, raw.wrong))) return null;
   try {
     const reply = parseJson(await model.ask(distractorsPrompt(raw), DISTRACTORS_SCHEMA, signal)) as { wrong?: unknown };
     const wrong = Array.isArray(reply?.wrong) ? reply.wrong.filter((w): w is string => typeof w === 'string' && !!w.trim()).map((w) => w.trim()) : [];
     if (wrong.length < 3) return null;
     if (wrong.some((w) => normalize(w) === normalize(raw.answer))) return null;
-    if (lengthGiveaway(raw.answer, pickDistractors(raw.answer, wrong))) return null;
+    if (giveaway(raw.question, raw.answer, pickDistractors(raw.answer, wrong))) return null;
     if (checkShape({ ...raw, wrong })) return null;
     return wrong;
   } catch (e) {

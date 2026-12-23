@@ -28,7 +28,7 @@ function fakeModel(replies: Array<string | Error>, contextWindow = 6000): Model 
 const q = (question: string, answer: string, quote: string) => ({
   question,
   answer,
-  wrong: [`not ${answer} 1`, `not ${answer} 2`, `not ${answer} 3`],
+  wrong: ['Interest set by the central bank', 'Taxes taken out at home each year', 'Fees charged on value and failure'],
   explanation: 'Because the video says so.',
   quote,
 });

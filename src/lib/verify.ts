@@ -190,6 +190,34 @@ export function lengthGiveaway(answer: string, wrong: string[]): boolean {
   return a < 0.65 * Math.min(...lens) || a > 1.55 * Math.max(...lens);
 }
 
+const STOP = new Set('the a an and or but of to in on at for with from by is are was were be been being it its this that these those as into than then so such can will would should could may might do does did not no you your they their them we our he she his her what which who whom whose why how when where there here about over under more most less very just also only some any each other'.split(' '));
+
+/** Content words, cut to a 5-letter stem so "sleep" and "sleeping" match. */
+function contentWords(s: string): string[] {
+  return normalize(s).split(' ').filter((w) => w.length > 3 && !STOP.has(w)).map((w) => w.slice(0, 5));
+}
+
+export type Giveaway = 'length' | 'only-number' | 'echoes-question' | 'twin-distractors';
+
+/**
+ * Cheap tells that let someone pick the right answer without knowing it:
+ *  - length: much shorter or longer than every wrong answer
+ *  - only-number: the only option with a number in it
+ *  - echoes-question: repeats a content word from the question that no wrong answer uses
+ *  - twin-distractors: two wrong answers say nearly the same thing (so both must be wrong)
+ */
+export function giveaway(question: string, answer: string, wrong: string[]): Giveaway | null {
+  if (lengthGiveaway(answer, wrong)) return 'length';
+  const num = /\d/;
+  if (num.test(answer) && !wrong.some((w) => num.test(w))) return 'only-number';
+  const qWords = new Set(contentWords(question));
+  const shared = (o: string) => contentWords(o).filter((w) => qWords.has(w));
+  if (shared(answer).length && wrong.every((w) => !shared(w).length)) return 'echoes-question';
+  for (let i = 0; i < wrong.length; i++)
+    for (let j = i + 1; j < wrong.length; j++) if (similarity(wrong[i]!, wrong[j]!) >= 0.7) return 'twin-distractors';
+  return null;
+}
+
 function editDistance(a: string, b: string): number {
   const d = Array.from({ length: b.length + 1 }, (_, j) => j);
   for (let i = 1; i <= a.length; i++) {
