@@ -79,3 +79,16 @@ describe('grading shortcuts', () => {
     expect(calls).toBe(1);
   });
 });
+
+describe('gradeAnswer guard (from the real-Nano eval)', () => {
+  const model = (verdict: string) => ({ contextWindow: 9216, measure: async () => 1, destroy() {}, ask: async () => JSON.stringify({ verdict, feedback: 'ok' }) });
+  const p = { idea: 'Psychology originally meant the study of the soul.', quote: 'study of the soul', question: "What did 'psychology' originally refer to?", reference: 'The study of the soul.' };
+  it('downgrades a "correct" that shares no words with the model answer', async () => {
+    const { gradeAnswer } = await import('./review');
+    expect((await gradeAnswer(model('correct'), { ...p, answer: 'It developed from ancient philosophical concepts.' })).verdict).toBe('partly');
+  });
+  it('keeps a "correct" that uses the same key words', async () => {
+    const { gradeAnswer } = await import('./review');
+    expect((await gradeAnswer(model('correct'), { ...p, answer: 'It meant studying the soul' })).verdict).toBe('correct');
+  });
+});

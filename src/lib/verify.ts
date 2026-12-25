@@ -193,7 +193,7 @@ export function lengthGiveaway(answer: string, wrong: string[]): boolean {
 const STOP = new Set('the a an and or but of to in on at for with from by is are was were be been being it its this that these those as into than then so such can will would should could may might do does did not no you your they their them we our he she his her what which who whom whose why how when where there here about over under more most less very just also only some any each other'.split(' '));
 
 /** Content words, cut to a 5-letter stem so "sleep" and "sleeping" match. */
-function contentWords(s: string): string[] {
+export function contentWords(s: string): string[] {
   return normalize(s).split(' ').filter((w) => w.length > 3 && !STOP.has(w)).map((w) => w.slice(0, 5));
 }
 
