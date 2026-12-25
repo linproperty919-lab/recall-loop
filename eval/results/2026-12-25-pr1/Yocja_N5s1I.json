@@ -1,0 +1,112 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "CrashCourse",
+    "lengthSeconds": 670,
+    "title": "The Agricultural Revolution: Crash Course World History #1"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 0,
+        "explanation": "The quote directly highlights the rapid progression from rudimentary survival skills to sophisticated inventions.",
+        "id": "Yocja_N5s1I:0",
+        "idea": "Human innovation has rapidly evolved from basic survival to complex technologies.",
+        "options": [
+          "The transition from hunting and gathering to advanced technologies.",
+          "The development of art and cultural expression.",
+          "Changes in religious beliefs and spiritual practices.",
+          "The evolution of language and social structures."
+        ],
+        "part": 0,
+        "question": "What represents the most dramatic shift in human capability over a relatively short period of time?",
+        "quote": "In a mere fifteen thousand years, humans went from hunting and gathering to creating such improbabilities as the airplane, the Internet, and the ninety-nine cent double cheeseburger."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The quote directly states that agriculture frequently necessitates changes to environmental conditions.",
+        "id": "Yocja_N5s1I:1",
+        "idea": "Agriculture requires modifying environments to ensure consistent food production.",
+        "options": [
+          "The construction of large cities and infrastructure.",
+          "Irrigation, controlled flooding, and terracing.",
+          "The development of new forms of artistic expression.",
+          "The establishment of complex political systems."
+        ],
+        "part": 0,
+        "question": "What is one significant modification to the environment often required for successful agriculture?",
+        "quote": "Agriculture can be practiced all over the world, although in some cases it takes extensive manipulation of the environment, like y'know, irrigation, controlled flooding, terracing, that kind of thing."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The quote emphasizes that growing crops increases the probability of food availability regardless of natural events.",
+        "id": "Yocja_N5s1I:2",
+        "idea": "Agriculture provides a more reliable food source than foraging.",
+        "options": [
+          "Agricultural surplus reduces the need for social interaction.",
+          "Cultivated crops are cheaper to produce than gathered plants.",
+          "Agriculture requires less energy expenditure than foraging.",
+          "Agriculture offers a more reliable, controllable food supply."
+        ],
+        "part": 0,
+        "question": "How does the ability to cultivate crops improve food security compared to solely relying on hunting?",
+        "quote": "Advantage: Controllable food supply. You might have droughts or floods, but if you're growing the crops and breeding them to be hardier, you have a better chance of not starving."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The quote illustrates that agricultural surpluses liberated people from constantly foraging, allowing for focused skill development.",
+        "id": "Yocja_N5s1I:3",
+        "idea": "Agriculture enabled job specialization and increased productivity.",
+        "options": [
+          "Agriculture allowed communities to specialize in different tasks.",
+          "Agriculture fostered increased competition for resources.",
+          "Agriculture decreased the rate of technological advancement.",
+          "Agriculture made everyone equally skilled in all fields."
+        ],
+        "part": 0,
+        "question": "How did the shift to agriculture enable the development of specialized occupations within communities?",
+        "quote": "the specialization of labor. Like, in the days before agriculture, EVERYBODY'S job was foraging, and it took about a thousand calories of work to create a thousand calories of food"
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {
+        "quote-not-found": 1
+      },
+      "errors": [],
+      "fixedDistractors": 0,
+      "generated": 5,
+      "ms": {
+        "questions": 31886,
+        "topics": 1736,
+        "total": 33622
+      },
+      "promptTokens": [
+        3114
+      ],
+      "repairedQuotes": 1,
+      "target": 4
+    },
+    "summary": "The Agricultural Revolution marked a major leap in human history, shifting societies from nomadic hunter-gatherers to settled agricultural communities.",
+    "topics": [
+      "World history",
+      "Sociology"
+    ]
+  },
+  "startedAt": "2026-12-25T22:29:39.447Z",
+  "totalMs": 34451,
+  "transcript": {
+    "chars": 13192,
+    "estTokens": 3298,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 378,
+    "segments": 178,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "Yocja_N5s1I",
+  "url": "https://www.youtube.com/watch?v=Yocja_N5s1I"
+}
