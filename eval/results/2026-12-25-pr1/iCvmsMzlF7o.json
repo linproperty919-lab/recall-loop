@@ -1,0 +1,360 @@
+{
+  "availability": "available",
+  "extras": {
+    "errors": [],
+    "feynman": {
+      "covered": [
+        0,
+        2
+      ],
+      "expected": [
+        0,
+        2
+      ],
+      "followUp": "How might embracing vulnerability change how you interact with others?",
+      "mistakes": [],
+      "ms": 2782,
+      "partly": [
+        1,
+        3,
+        4
+      ]
+    },
+    "fresh": [
+      {
+        "ideaId": "iCvmsMzlF7o:0",
+        "box": 0,
+        "ms": 4322,
+        "item": {
+          "answerIndex": 3,
+          "explanation": "The video explains that attempting to avoid difficult emotions is impossible; emotional numbness affects all feelings.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "iCvmsMzlF7o:0",
+          "kind": "choice",
+          "options": [
+            "Selective numbness allows for emotional well-being.",
+            "Suppressing emotions is a healthy way to manage discomfort.",
+            "It's possible to isolate and avoid feeling particular sadness.",
+            "You cannot selectively numb one emotion without affecting others."
+          ],
+          "question": "What's a consequence of attempting to selectively numb difficult emotions?",
+          "quote": "We live in a vulnerable world. And one of the ways we deal with it is we numb vulnerability."
+        }
+      },
+      {
+        "ideaId": "iCvmsMzlF7o:0",
+        "box": 2,
+        "ms": 1990,
+        "item": {
+          "format": "short",
+          "ideaId": "iCvmsMzlF7o:0",
+          "kind": "open",
+          "question": "What is a common trigger for vulnerability?",
+          "reference": "Waiting for a call (doctor, job, etc.)",
+          "quote": "We live in a vulnerable world. And one of the ways we deal with it is we numb vulnerability."
+        }
+      },
+      {
+        "ideaId": "iCvmsMzlF7o:0",
+        "box": 3,
+        "ms": 2860,
+        "item": {
+          "format": "explain",
+          "ideaId": "iCvmsMzlF7o:0",
+          "kind": "open",
+          "question": "Why is it impossible to selectively numb certain emotions, like vulnerability, without also affecting others?",
+          "reference": "It's not possible to selectively numb emotions because they are all interconnected; when you try to suppress a difficult emotion, you also suppress other, often positive, feelings.",
+          "quote": "We live in a vulnerable world. And one of the ways we deal with it is we numb vulnerability."
+        }
+      },
+      {
+        "ideaId": "iCvmsMzlF7o:0",
+        "box": 4,
+        "ms": 4215,
+        "item": {
+          "answerIndex": 3,
+          "explanation": "The concept is that you can't selectively numb emotions; attempting to avoid difficult feelings will affect all of your emotions.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "iCvmsMzlF7o:0",
+          "kind": "choice",
+          "options": [
+            "Dealing with excitement.",
+            "Experiencing overwhelm.",
+            "Managing new challenges.",
+            "Feeling vulnerable."
+          ],
+          "question": "Sarah just received a promotion at work, a significant career advancement. However, she's also worried about the increased responsibility and potential for failure. According to the discussion, what is she likely trying to avoid?",
+          "quote": "We live in a vulnerable world. And one of the ways we deal with it is we numb vulnerability."
+        }
+      },
+      {
+        "ideaId": "iCvmsMzlF7o:1",
+        "box": 0,
+        "ms": 3583,
+        "item": {
+          "answerIndex": 1,
+          "explanation": "A strong sense of love and belonging stems from believing you are worthy of it, according to the video.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "iCvmsMzlF7o:1",
+          "kind": "choice",
+          "options": [
+            "Feeling constantly anxious or insecure.",
+            "Belief in one's own worthiness.",
+            "Achieving external markers of success.",
+            "Having many friends and acquaintances."
+          ],
+          "question": "What underlies a strong sense of love and belonging?",
+          "quote": "The people who have a strong sense of love and belonging believe they're worthy of love and belonging."
+        }
+      },
+      {
+        "ideaId": "iCvmsMzlF7o:1",
+        "box": 2,
+        "ms": 1898,
+        "item": {
+          "format": "short",
+          "ideaId": "iCvmsMzlF7o:1",
+          "kind": "open",
+          "question": "What belief fosters connection and separates thriving individuals from struggling ones?",
+          "reference": "Belief in being worthy of love and belonging.",
+          "quote": "The people who have a strong sense of love and belonging believe they're worthy of love and belonging."
+        }
+      },
+      {
+        "ideaId": "iCvmsMzlF7o:1",
+        "box": 3,
+        "ms": 2760,
+        "item": {
+          "format": "explain",
+          "ideaId": "iCvmsMzlF7o:1",
+          "kind": "open",
+          "question": "Why might believing you are worthy of love and belonging make it easier to form connections with others?",
+          "reference": "If someone believes they are worthy, they are more likely to extend that same belief to others, fostering trust and openness which strengthens relationships.",
+          "quote": "The people who have a strong sense of love and belonging believe they're worthy of love and belonging."
+        }
+      },
+      {
+        "ideaId": "iCvmsMzlF7o:1",
+        "box": 4,
+        "ms": 4840,
+        "item": {
+          "answerIndex": 1,
+          "explanation": "A belief in worthiness is essential for fostering connection; Maria's self-doubt prevents her from feeling deserving of belonging in the group.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "iCvmsMzlF7o:1",
+          "kind": "choice",
+          "options": [
+            "She is intimidated by the group's experience.",
+            "She lacks belief in her own worthiness.",
+            "She is afraid of heights.",
+            "She doesn't enjoy the outdoors."
+          ],
+          "question": "Maria is hesitant to join a new hiking group, fearing she won't be accepted. She often questions her abilities compared to the other hikers. Applying the concept discussed, what is likely hindering Maria's ability to form connections?",
+          "quote": "The people who have a strong sense of love and belonging believe they're worthy of love and belonging."
+        }
+      }
+    ],
+    "grader": [
+      {
+        "answer": "waiting for a call (doctor, job, etc.)",
+        "ideaId": "iCvmsMzlF7o:0",
+        "kind": "correct",
+        "ms": 0,
+        "question": "What is a common trigger for vulnerability?",
+        "reference": "Waiting for a call (doctor, job, etc.)",
+        "verdict": "correct"
+      },
+      {
+        "answer": "Waiting for a",
+        "ideaId": "iCvmsMzlF7o:0",
+        "kind": "partly",
+        "ms": 1572,
+        "verdict": "partly",
+        "question": "What is a common trigger for vulnerability?",
+        "reference": "Waiting for a call (doctor, job, etc.)"
+      },
+      {
+        "answer": "They actively practice emotional regulation.",
+        "ideaId": "iCvmsMzlF7o:0",
+        "kind": "wrong",
+        "ms": 1699,
+        "verdict": "incorrect",
+        "question": "What is a common trigger for vulnerability?",
+        "reference": "Waiting for a call (doctor, job, etc.)"
+      },
+      {
+        "answer": "Embracing vulnerability, love, and gratitude leads to a meaningful life.",
+        "ideaId": "iCvmsMzlF7o:0",
+        "kind": "offtopic",
+        "ms": 2093,
+        "verdict": "incorrect",
+        "question": "What is a common trigger for vulnerability?",
+        "reference": "Waiting for a call (doctor, job, etc.)"
+      },
+      {
+        "answer": "belief in being worthy of love and belonging",
+        "ideaId": "iCvmsMzlF7o:1",
+        "kind": "correct",
+        "ms": 0,
+        "question": "What belief fosters connection and separates thriving individuals from struggling ones?",
+        "reference": "Belief in being worthy of love and belonging.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "Belief in being worthy",
+        "ideaId": "iCvmsMzlF7o:1",
+        "kind": "partly",
+        "ms": 1952,
+        "verdict": "correct",
+        "question": "What belief fosters connection and separates thriving individuals from struggling ones?",
+        "reference": "Belief in being worthy of love and belonging."
+      },
+      {
+        "answer": "2. Feeling consistently accepted by others.",
+        "ideaId": "iCvmsMzlF7o:1",
+        "kind": "wrong",
+        "ms": 1693,
+        "verdict": "incorrect",
+        "question": "What belief fosters connection and separates thriving individuals from struggling ones?",
+        "reference": "Belief in being worthy of love and belonging."
+      },
+      {
+        "answer": "Embracing vulnerability, love, and gratitude leads to a meaningful life.",
+        "ideaId": "iCvmsMzlF7o:1",
+        "kind": "offtopic",
+        "ms": 2428,
+        "verdict": "incorrect",
+        "question": "What belief fosters connection and separates thriving individuals from struggling ones?",
+        "reference": "Belief in being worthy of love and belonging."
+      }
+    ]
+  },
+  "meta": {
+    "channel": "TED",
+    "lengthSeconds": 1250,
+    "title": "The Power of Vulnerability | Brené Brown | TED"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 1,
+        "explanation": "The speaker states that people often numb vulnerability to avoid difficult feelings.",
+        "id": "iCvmsMzlF7o:0",
+        "idea": "People often avoid feeling vulnerable by numbing emotions.",
+        "options": [
+          "They actively practice emotional regulation.",
+          "They numb vulnerabilities, excluding other feelings.",
+          "They seek out situations that guarantee safety.",
+          "They embrace vulnerability wholeheartedly."
+        ],
+        "part": 0,
+        "question": "What is a common way people attempt to avoid experiencing discomfort and vulnerability?",
+        "quote": "We live in a vulnerable world. And one of the ways we deal with it is we numb vulnerability."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The video highlights that a sense of worthiness is a primary differentiator.",
+        "id": "iCvmsMzlF7o:1",
+        "idea": "A core difference between those with love and belonging and those struggling is a belief in worthiness.",
+        "options": [
+          "2. Feeling consistently accepted by others.",
+          "3. Receiving validation from significant people.",
+          "Believing one is worthy of love and belonging.",
+          "4. Actively seeking external affirmation often"
+        ],
+        "part": 0,
+        "question": "According to Brené Brown, what is a fundamental characteristic separating feelings of belonging from a struggle for it?",
+        "quote": "The people who have a strong sense of love and belonging believe they're worthy of love and belonging."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The quote points out the tendency to avoid acknowledging the ramifications of decisions.",
+        "id": "iCvmsMzlF7o:2",
+        "idea": "People often fail to recognize the impact of their actions on others.",
+        "options": [
+          "People understand their actions completely.",
+          "People often ignore the impacts of actions on others.",
+          "People meticulously plan for every outcome.",
+          "People always consider the consequences of actions."
+        ],
+        "part": 0,
+        "question": "What does Brené Brown observe regarding people's awareness of the consequences of their behavior?",
+        "quote": "We pretend that what we do doesn't have an effect on people. We do"
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The statement emphasizes that emotions are interconnected; one cannot isolate negativity without affecting positivity.",
+        "id": "iCvmsMzlF7o:3",
+        "idea": "Trying to numb negative emotions also diminishes positive experiences.",
+        "options": [
+          "It allows for improved coping mechanisms.",
+          "It provides a sense of control.",
+          "It also numbs the positive feelings.",
+          "It only affects negative emotions."
+        ],
+        "part": 0,
+        "question": "What is a crucial limitation of attempting to selectively shield oneself from negative experiences?",
+        "quote": "you cannot selectively numb emotion. You can't say, here's the bad stuff. Here's vulnerability, here's grief, here's shame,"
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The quote summarizes the main components contributing to fulfillment.",
+        "id": "iCvmsMzlF7o:4",
+        "idea": "Embracing vulnerability, love, and gratitude leads to a meaningful life.",
+        "options": [
+          "Prioritizing independent success over connection.",
+          "Ignoring imperfections and striving for flawlessness.",
+          "Focusing solely on external achievements and status.",
+          "Vulnerability, whole-hearted love, and gratitude."
+        ],
+        "part": 0,
+        "question": "What are the key elements for experiencing a life filled with meaning and purpose, according to Brené Brown?",
+        "quote": "To let ourselves be seen, deeply seen, vulnerably seen... to love with our whole hearts..."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {
+        "quote-not-found": 3
+      },
+      "errors": [],
+      "fixedDistractors": 1,
+      "generated": 8,
+      "ms": {
+        "questions": 38356,
+        "topics": 1995,
+        "total": 40351
+      },
+      "promptTokens": [
+        4364
+      ],
+      "repairedQuotes": 2,
+      "target": 7
+    },
+    "summary": "Vulnerability is key to a meaningful life; avoiding it numbs both positive and negative feelings, hindering belonging.",
+    "topics": [
+      "Psychology",
+      "Self-improvement"
+    ]
+  },
+  "startedAt": "2026-12-26T02:50:47.080Z",
+  "totalMs": 82106,
+  "transcript": {
+    "chars": 16923,
+    "estTokens": 4231,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 398,
+    "segments": 391,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "iCvmsMzlF7o",
+  "url": "https://www.youtube.com/watch?v=iCvmsMzlF7o"
+}

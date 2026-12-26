@@ -37,7 +37,7 @@ lines.push(`# Eval run ${dir.split('/').pop()}`, '');
 lines.push(
   `- Videos: ${sum.videos}. Transcripts: ${sum.transcriptOk} ok, ${sum.transcriptNone} none, ${sum.transcriptError} failed (sources: ${Object.entries(sum.sources).map(([k, v]) => `${k} ${v}`).join(', ') || 'n/a'}).`,
   `- Quizzes: ${sum.quizzed}, full length ${sum.fullQuizzes}. Questions kept ${sum.totalKept} of ${sum.totalGenerated} generated (${pct(sum.keepRate)}).`,
-  `- Right answer is the longest option: ${pct(sum.longestIsAnswer)} of questions (25% would be chance). Length gives it away (much shorter or longer than all wrong ones): ${pct(sum.lengthGiveaway)}; wrong answers rewritten to fix that: ${sum.fixedDistractors}.`,
+  `- Right answer is the longest option: ${pct(sum.longestIsAnswer)} of questions (25% would be chance). Length gives it away (much shorter or longer than all wrong ones): ${pct(sum.lengthGiveaway)}; wrong answers rewritten to fix that: ${sum.fixedDistractors}. Any cheap tell (length, only number, echoes the question, twin wrong answers): ${pct(sum.anyGiveaway)}.`,
   `- Time per video: median ${sum.medianSeconds}s, max ${sum.maxSeconds}s.`,
   `- Dropped: ${Object.entries(sum.dropped).map(([k, v]) => `${k} ${v}`).join(', ') || 'none'}.`,
   ...extrasLines(ex),
@@ -73,7 +73,7 @@ for (const r of records) {
       else lines.push(`   - _Model answer:_ ${it.reference}`);
     }
     lines.push('', '### Grader', '', '| Answer kind | Verdict | Answer | Feedback |', '|---|---|---|---|');
-    for (const g of r.extras.grader) lines.push(`| ${g.kind} | ${g.verdict} | ${g.answer.replace(/\|/g, '/')} | ${g.feedback.replace(/\|/g, '/')} |`);
+    for (const g of r.extras.grader) lines.push(`| ${g.kind} | ${g.verdict} | ${g.answer.replace(/\|/g, '/')} | ${(g.feedback ?? "").replace(/\|/g, '/')} |`);
     if (r.extras.feynman) {
       const f = r.extras.feynman;
       lines.push('', '### Feynman', '', `Explained ideas ${f.expected.map((i) => i + 1).join(', ')}. Nano: covered ${f.covered.map((i) => i + 1).join(', ') || 'none'}, partly ${f.partly.map((i) => i + 1).join(', ') || 'none'}. Follow-up: ${f.followUp}`);

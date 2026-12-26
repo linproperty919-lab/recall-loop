@@ -39,7 +39,7 @@ export const TOPICS_SCHEMA = {
   required: ['summary', 'topics'],
 } as const;
 
-export function questionsPrompt(p: { title: string; part: number; parts: number; text: string; count: number }): string {
+export function questionsPrompt(p: { title: string; part: number; parts: number; text: string; count: number; retry?: boolean }): string {
   const where = p.parts > 1 ? `Part ${p.part} of ${p.parts} of the transcript` : 'Transcript';
   return `Video title: ${p.title}
 
@@ -56,7 +56,9 @@ For each question:
 - "answer": the correct answer, under 15 words, supported by the quote.
 - "wrong": 4 believable but clearly wrong answers. Make all 4 options about the same length and style, so the longest option is not a giveaway. Avoid words like "only", "always" or "solely" that give wrong answers away.
 - "explanation": one sentence on why the answer is right. Do not mention "the transcript".
-- Each question covers a different idea.`;
+- Each question covers a different idea.${
+    p.retry ? '\nCopy every quote word for word from the transcript above. A question whose quote is not in the transcript is thrown away.' : ''
+  }`;
 }
 
 export function topicsPrompt(p: { title: string; channel: string; points: string[]; existing: string[] }): string {
@@ -174,7 +176,7 @@ Question: ${p.question}
 Right answer: ${p.answer}
 Current wrong answers: ${p.wrong.map((w) => `"${w}"`).join('; ')}
 
-Write 4 new wrong answers. Each must be about ${words} words long (between ${Math.max(1, words - 3)} and ${words + 3} words), written in the same style and grammar as the right answer, believable to someone who half-remembers the topic, and clearly wrong.`;
+Write 4 new wrong answers. Each must be about ${words} words long (between ${Math.max(1, words - 3)} and ${words + 3} words), written in the same style and grammar as the right answer, believable to someone who half-remembers the topic, and clearly wrong. If the right answer has a number, every wrong answer has a different number. Reuse the question's key words in the wrong answers as often as in the right one. Each wrong answer makes a different claim.`;
 }
 
 // ---------- grading typed answers ----------

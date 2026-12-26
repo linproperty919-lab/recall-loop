@@ -1,7 +1,7 @@
 /** Pure scoring for eval records. Used by report.ts and unit-tested. */
 import type { EvalRecord } from './page-entry';
 import type { Extras } from './extras';
-import { lengthGiveaway, similarity } from '../src/lib/verify';
+import { giveaway, lengthGiveaway, similarity } from '../src/lib/verify';
 
 export interface VideoScore {
   videoId: string;
@@ -19,6 +19,8 @@ export interface VideoScore {
   longestIsAnswer?: number;
   /** Share of questions whose right answer is much shorter/longer than every wrong one. */
   lengthGiveaway?: number;
+  /** Share of kept questions with any cheap tell (length, only number, echoes question, twin wrong answers). */
+  anyGiveaway?: number;
   fixedDistractors?: number;
   dropped?: Record<string, number>;
   seconds?: number;
@@ -38,6 +40,7 @@ export interface RunSummary {
   keepRate: number;
   longestIsAnswer: number;
   lengthGiveaway: number;
+  anyGiveaway: number;
   fixedDistractors: number;
   medianSeconds: number;
   maxSeconds: number;
@@ -71,6 +74,7 @@ export function scoreVideo(r: EvalRecord): VideoScore {
     s.longestIsAnswer = qs.length
       ? qs.filter((q) => q.options.every((o, j) => j === q.answerIndex || o.length < q.options[q.answerIndex]!.length)).length / qs.length
       : 0;
+    s.anyGiveaway = qs.length ? qs.filter((q) => giveaway(q.question, q.options[q.answerIndex]!, q.options.filter((_, j) => j !== q.answerIndex))).length / qs.length : 0;
     s.lengthGiveaway = qs.length ? qs.filter((q) => lengthGiveaway(q.options[q.answerIndex]!, q.options.filter((_, j) => j !== q.answerIndex))).length / qs.length : 0;
     s.fixedDistractors = st.fixedDistractors ?? 0;
     s.seconds = Math.round(st.ms.total / 100) / 10;
@@ -107,6 +111,7 @@ export function summarize(scores: VideoScore[]): RunSummary {
     totalGenerated,
     keepRate: totalGenerated ? totalKept / totalGenerated : 0,
     longestIsAnswer: totalKept ? quizzed.reduce((a, s) => a + (s.longestIsAnswer ?? 0) * (s.kept ?? 0), 0) / totalKept : 0,
+    anyGiveaway: totalKept ? quizzed.reduce((a, s) => a + (s.anyGiveaway ?? 0) * (s.kept ?? 0), 0) / totalKept : 0,
     lengthGiveaway: totalKept ? quizzed.reduce((a, s) => a + (s.lengthGiveaway ?? 0) * (s.kept ?? 0), 0) / totalKept : 0,
     fixedDistractors: quizzed.reduce((a, s) => a + (s.fixedDistractors ?? 0), 0),
     medianSeconds: median(secs),

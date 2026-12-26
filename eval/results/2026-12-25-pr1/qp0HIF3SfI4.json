@@ -1,0 +1,142 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "TED",
+    "lengthSeconds": 1115,
+    "title": "How Great Leaders Inspire Action | Simon Sinek | TED"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 0,
+        "explanation": "Aligning with customer beliefs creates a sense of community and shared purpose, fostering stronger loyalty.",
+        "id": "qp0HIF3SfI4:0",
+        "idea": "Focus on customers who share your core beliefs for loyalty.",
+        "options": [
+          "Shared beliefs foster stronger loyalty and a deeper connection.",
+          "Targeting diverse needs ensures wider market reach.",
+          "It's more efficient financially to serve everyone's needs.",
+          "Customer need is more important than customer belief."
+        ],
+        "part": 0,
+        "question": "Why is it more beneficial to cultivate customer loyalty based on shared beliefs rather than simply targeting those with a need?",
+        "quote": "The goal is not to do business with everybody who needs what you have. The goal is to do business with people who believe what you believe."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "Customers identify with and support brands that align with their personal values and beliefs.",
+        "id": "qp0HIF3SfI4:1",
+        "idea": "Customers are motivated by a company's purpose and values, not just its products.",
+        "options": [
+          "A company's stated purpose resonates with customer values.",
+          "Customers are motivated primarily by convenience.",
+          "Brand recognition and advertising are most influential.",
+          "External factors like economic conditions drive purchases."
+        ],
+        "part": 0,
+        "question": "What motivates customers to purchase a product or service beyond its practical features?",
+        "quote": "People don't buy what you do; they buy why you do it."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "Shared beliefs result in customers feeling a stronger connection and being more receptive to a company's offerings.",
+        "id": "qp0HIF3SfI4:2",
+        "idea": "Targeting customers with aligned values generates more meaningful connections and conversions.",
+        "options": [
+          "Needs are always more important than beliefs.",
+          "Targeting many customers achieves wider reach.",
+          "Belief creates stronger affinity and drives meaningful purchases.",
+          "Focusing on needs maximizes short-term profits."
+        ],
+        "part": 0,
+        "question": "How does focusing on shared beliefs improve business outcomes compared to solely targeting customer needs?",
+        "quote": "The goal is not just to sell to people who need what you have; the goal is to sell to people who believe what you believe."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "Actions align with beliefs, providing tangible evidence of a company's convictions.",
+        "id": "qp0HIF3SfI4:3",
+        "idea": "Actions should demonstrate underlying beliefs to build credibility and inspire others.",
+        "options": [
+          "Demonstrating beliefs through actions builds trust and credibility.",
+          "Actions demonstrate competence, not belief.",
+          "Actions only need to fulfill customer needs.",
+          "Actions should remain separate from the company's beliefs."
+        ],
+        "part": 0,
+        "question": "How can actions reinforce a company's stated beliefs and build trust with customers?",
+        "quote": "People don't buy what you do; they buy why you do it, and what you do simply proves what you believe."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "Individuals were drawn by Dr. King's message that resonated with their values and sense of justice.",
+        "id": "qp0HIF3SfI4:4",
+        "idea": "People are drawn to leaders who articulate shared beliefs and inspire them to action.",
+        "options": [
+          "They were motivated by the desire to support political agendas.",
+          "The event was promoted heavily through traditional channels.",
+          "The participants were compelled by external pressure.",
+          "People attended because they connected with his beliefs."
+        ],
+        "part": 0,
+        "question": "What motivated the large turnout at Dr. King's speech?",
+        "quote": "In the summer of 1963, 250,000 people showed up on the mall in Washington to hear Dr. King speak. They sent out no invitations,"
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "Leaders who champion a purpose bigger than themselves consistently inspire dedication.",
+        "id": "qp0HIF3SfI4:5",
+        "idea": "Visionary leaders inspire through articulating a larger purpose or belief system.",
+        "options": [
+          "They focus exclusively on achieving specific goals.",
+          "They avoid expressing strong opinions.",
+          "They prioritize bureaucratic procedures.",
+          "They articulate a broader belief system that motivates followers."
+        ],
+        "part": 0,
+        "question": "What distinguishes truly inspiring leaders from mere administrators?",
+        "quote": "King believed that there are two types of laws in this world: those that are made by a higher authority and those that are made by men."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {
+        "quote-not-found": 2
+      },
+      "errors": [],
+      "fixedDistractors": 0,
+      "generated": 8,
+      "ms": {
+        "questions": 46144,
+        "topics": 1857,
+        "total": 48001
+      },
+      "promptTokens": [
+        4154
+      ],
+      "repairedQuotes": 2,
+      "target": 6
+    },
+    "summary": "Great leaders inspire action by communicating a purpose—believing in something beyond just the transactional.",
+    "topics": [
+      "Leadership",
+      "Psychology"
+    ]
+  },
+  "startedAt": "2026-12-26T02:52:48.900Z",
+  "totalMs": 48853,
+  "transcript": {
+    "chars": 16777,
+    "estTokens": 4195,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 417,
+    "segments": 382,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "qp0HIF3SfI4",
+  "url": "https://www.youtube.com/watch?v=qp0HIF3SfI4"
+}

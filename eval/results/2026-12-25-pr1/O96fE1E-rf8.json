@@ -1,0 +1,50 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "TEDx Talks",
+    "lengthSeconds": 1070,
+    "title": "Learning how to learn | Barbara Oakley | TEDxOaklandUniversity"
+  },
+  "quiz": {
+    "questions": [],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {
+        "quote-not-found": 7
+      },
+      "errors": [],
+      "fixedDistractors": 0,
+      "generated": 7,
+      "ms": {
+        "questions": 40639,
+        "topics": 0,
+        "total": 40639
+      },
+      "promptTokens": [
+        3432
+      ],
+      "repairedQuotes": 0,
+      "target": 6
+    },
+    "summary": "",
+    "topics": [
+      "Uncategorized"
+    ]
+  },
+  "startedAt": "2026-12-26T03:02:40.069Z",
+  "totalMs": 41335,
+  "transcript": {
+    "chars": 13512,
+    "estTokens": 3378,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 392,
+    "segments": 294,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "O96fE1E-rf8",
+  "url": "https://www.youtube.com/watch?v=O96fE1E-rf8"
+}

@@ -1,0 +1,95 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "TED",
+    "lengthSeconds": 373,
+    "title": "Grit: The Power of Passion and Perseverance | Angela Lee Duckworth | TED"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 0,
+        "explanation": "The quote directly states that IQ isn't the only differentiator between high-performing and struggling students.",
+        "id": "H14bBuluwB8:0",
+        "idea": "Success isn't solely determined by IQ or inherent talent.",
+        "options": [
+          "Hard work and perseverance are crucial for student achievement.",
+          "Exceptional natural aptitude plays a dominant role in learning.",
+          "A strong social network ensures favorable academic outcomes.",
+          "Consistent attendance and classroom participation lead to success."
+        ],
+        "part": 0,
+        "question": "What factors, besides IQ, influence a student's academic success?",
+        "quote": "IQ was not the only difference between my best and my worst students."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The quote explicitly defines grit as the sustained pursuit of long-term goals, combining passion and perseverance.",
+        "id": "H14bBuluwB8:1",
+        "idea": "Grit combines passion with sustained effort toward long-term goals.",
+        "options": [
+          "Grit demonstrates an ability to perform well under pressure.",
+          "Grit is synonymous with innate intelligence and problem-solving skills.",
+          "Grit primarily focuses on quick bursts of intense motivation.",
+          "Grit involves stamina, sticking with goals for years."
+        ],
+        "part": 0,
+        "question": "What characteristics define someone with 'grit,' as presented in the video?",
+        "quote": "Grit is passion and perseverance for very long-term goals."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The quote highlights that grit was a predictor of graduation success even after controlling for confounding factors.",
+        "id": "H14bBuluwB8:2",
+        "idea": "Grit improves graduation rates, independent of other factors.",
+        "options": [
+          "Graduation rates are primarily influenced by socioeconomic background.",
+          "Graduation decisions are solely based on a student's academic performance.",
+          "Higher grit correlated with a significantly increased likelihood of graduation.",
+          "Students with higher test scores are more likely to finish school."
+        ],
+        "part": 0,
+        "question": "What effect does grit have on a high school student's likelihood of graduating?",
+        "quote": "Grittier kids were significantly more likely to graduate, even when I matched them on every characteristic I could measure."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 0,
+      "generated": 4,
+      "ms": {
+        "questions": 22735,
+        "topics": 1681,
+        "total": 24416
+      },
+      "promptTokens": [
+        1340
+      ],
+      "repairedQuotes": 0,
+      "target": 3
+    },
+    "summary": "The video highlights grit—passion and perseverance—as key factors in achieving long-term success, particularly in academic pursuits.",
+    "topics": [
+      "Psychology",
+      "Motivation"
+    ]
+  },
+  "startedAt": "2026-12-26T02:54:02.666Z",
+  "totalMs": 25241,
+  "transcript": {
+    "chars": 4905,
+    "estTokens": 1227,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 387,
+    "segments": 117,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "H14bBuluwB8",
+  "url": "https://www.youtube.com/watch?v=H14bBuluwB8"
+}

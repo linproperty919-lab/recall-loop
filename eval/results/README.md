@@ -10,6 +10,7 @@
 | [v6-grader](2026-12-22-v6-grader/report.md) | 2 | 2/2 | 9/11 (82%) | 11% | 36 s | stricter grader, strip "according to the text" |
 | [v7-giveaways](2026-12-22-v7-giveaways/report.md) | 1 | 1/1 | 6/7 (86%) | 17% | 34 s | rewrite wrong answers when length gives the answer away; exact-match grading |
 | [v8-judge](2026-12-22-v8-judge/review.md) | 2 | 2/2 | 9/12 (75%) | 33% | 32 s | judge session for grading + Feynman, stricter prompts; first Claude rubric |
+| [pr1](2026-12-25-pr1/review.md) | 30 | 23/29 | 135/185 (73%) | 38% | 38 s | first 30-video run in the real extension build; rubric 68% all-four on 40 sampled; fixes rechecked in [pr1-fixes](2026-12-26-pr1-fixes/report.md) |
 
 Read-through notes (v5-v8 details in [v8 review](2026-12-22-v8-judge/review.md)):
 - Baseline: ~73% of questions good as-is. Main faults: quizzing the sponsor read, quotes that don't support

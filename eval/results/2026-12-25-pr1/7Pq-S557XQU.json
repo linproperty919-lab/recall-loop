@@ -1,0 +1,125 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "CGP Grey",
+    "lengthSeconds": 900,
+    "title": "Humans Need Not Apply"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 1,
+        "explanation": "The quote explicitly states that freeing people from labor enables specialization, leading to overall economic benefits.",
+        "id": "7Pq-S557XQU:0",
+        "idea": "Automation can lead to increased overall prosperity by freeing humans from tedious tasks.",
+        "options": [
+          "Automation increases the need for fewer specialized services.",
+          "It allows specialization and frees people from tedious tasks.",
+          "Automation decreases the overall production of goods.",
+          "Automation is detrimental to global economic growth."
+        ],
+        "part": 0,
+        "question": "How does automation contribute to economic growth and improved living standards for everyone?",
+        "quote": "Replacing human labor with mechanical muscles frees people to specialize..."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The quote highlights a direct parallel between the displacement of horses and the potential displacement of humans by automated minds.",
+        "id": "7Pq-S557XQU:1",
+        "idea": "Automation poses a significant threat to human employment across various skill levels.",
+        "options": [
+          "Automation will lead to a decrease in global productivity.",
+          "Automation is a localized problem affecting only specific industries.",
+          "Automation can lead to widespread job displacement for humans.",
+          "Automation will mostly impact blue-collar employment."
+        ],
+        "part": 0,
+        "question": "What is a major concern about the future impact of automating jobs traditionally performed by humans?",
+        "quote": "As mechanical muscles pushed horses out of the economy, mechanical minds will do the same to humans."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The quote directly compares the speed, cost, and nature of physical and software automation, emphasizing the advantage of software.",
+        "id": "7Pq-S557XQU:2",
+        "idea": "Automation is evolving beyond physical robots to include software, threatening jobs that involve cognitive tasks.",
+        "options": [
+          "Software bots are faster, cheaper, and intangible.",
+          "Software bots are more reliable than physical robots.",
+          "Software bots require more maintenance than physical robots.",
+          "Physical robots are cheaper than software bots."
+        ],
+        "part": 0,
+        "question": "What is a key advantage of software automation over physical robots in terms of cost and capability?",
+        "quote": "Software bots are both intangible and way faster and cheaper than physical robots."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The quote specifies the size of the transportation workforce, illustrating how numerous jobs are ripe for automation.",
+        "id": "7Pq-S557XQU:3",
+        "idea": "Many traditional jobs are vulnerable to automation, particularly in sectors with large workforces.",
+        "options": [
+          "The construction sector employs about two million people today.",
+          "The technology sector employs roughly four million workers currently.",
+          "The transportation industry employs roughly three million people.",
+          "The finance sector employs nearly three million people overall."
+        ],
+        "part": 0,
+        "question": "Which sector is currently the largest employer in the United States, and what does this suggest about the potential impact of automation?",
+        "quote": "jobs but the transportation industry in the United States employs about three million people."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The quote specifically points out that AI systems benefit from the collective knowledge of numerous specialists and are less error-prone.",
+        "id": "7Pq-S557XQU:4",
+        "idea": "AI can surpass human capabilities in specific fields, leading to changes in professions.",
+        "options": [
+          "AI can learn from many doctors and avoid human imperfections.",
+          "Traditional doctors are better at diagnosing complex cases.",
+          "AI diagnoses are generally less accurate than those of doctors.",
+          "AI doctors are always more accessible than human practitioners."
+        ],
+        "part": 0,
+        "question": "How do AI-powered medical tools improve upon traditional human doctors?",
+        "quote": "only improve through their own experiences. Doctor bots can learn from the experiences of every doctor bot."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 1,
+      "generated": 6,
+      "ms": {
+        "questions": 37685,
+        "topics": 1576,
+        "total": 39261
+      },
+      "promptTokens": [
+        3695
+      ],
+      "repairedQuotes": 2,
+      "target": 5
+    },
+    "summary": "Automation offers economic benefits but raises concerns about job displacement, particularly in sectors like transportation.",
+    "topics": [
+      "Automation",
+      "Economics"
+    ]
+  },
+  "startedAt": "2026-12-26T02:43:04.011Z",
+  "totalMs": 47707,
+  "transcript": {
+    "chars": 16129,
+    "estTokens": 4033,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 453,
+    "segments": 215,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "7Pq-S557XQU",
+  "url": "https://www.youtube.com/watch?v=7Pq-S557XQU"
+}

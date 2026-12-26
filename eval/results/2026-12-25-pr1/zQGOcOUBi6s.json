@@ -1,0 +1,82 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "Kurzgesagt – In a Nutshell",
+    "lengthSeconds": 469,
+    "title": "The Immune System Explained I – Bacteria Infection"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 0,
+        "explanation": "Macrophages act as guards, engulfing invaders and signaling inflammation to aid in the immune response.",
+        "id": "zQGOcOUBi6s:0",
+        "idea": "Macrophages are frontline defenders patrolling the body's boundaries.",
+        "options": [
+          "They devour intruders and cause inflammation.",
+          "They produce antibodies to neutralize bacteria.",
+          "They directly kill infected body cells.",
+          "They signal the brain to activate helper T cells."
+        ],
+        "part": 0,
+        "question": "What role do macrophages play in the initial response to an infection?",
+        "quote": "They are huge cells that guard every border region of the body."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "Memory cells remember specific pathogens, enabling a quicker and stronger immune response if encountered again.",
+        "id": "zQGOcOUBi6s:1",
+        "idea": "Memory cells provide long-term immunity against specific pathogens.",
+        "options": [
+          "They directly neutralize the infecting pathogens.",
+          "They enhance cellular repair processes immediately.",
+          "They modify the innate immune system's reaction.",
+          "They provide faster defense against future infections."
+        ],
+        "part": 0,
+        "question": "What is the purpose of memory cells after an infection is overcome?",
+        "quote": "memory T cells that stay in the lymph node and will make"
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {
+        "quote-not-found": 2
+      },
+      "errors": [],
+      "fixedDistractors": 1,
+      "generated": 4,
+      "ms": {
+        "questions": 17763,
+        "topics": 1489,
+        "total": 19252
+      },
+      "promptTokens": [
+        1627
+      ],
+      "repairedQuotes": 2,
+      "target": 3
+    },
+    "summary": "This video explains how the immune system reacts to bacterial infections, focusing on macrophages and memory cells.",
+    "topics": [
+      "Biology",
+      "Immunology"
+    ]
+  },
+  "startedAt": "2026-12-26T02:38:02.820Z",
+  "totalMs": 20123,
+  "transcript": {
+    "chars": 6500,
+    "estTokens": 1625,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 406,
+    "segments": 96,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "zQGOcOUBi6s",
+  "url": "https://www.youtube.com/watch?v=zQGOcOUBi6s"
+}

@@ -4,7 +4,9 @@ export default defineBackground(() => {
   // The toolbar icon opens the side panel, which works on any tab (due reviews are global).
   browser.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {});
 
-  browser.runtime.onInstalled.addListener(() => {
+  browser.runtime.onInstalled.addListener(({ reason }) => {
+    // First install: a short welcome page (how to open it, privacy, and whether this computer can run Gemini Nano).
+    if (reason === 'install') browser.tabs.create({ url: browser.runtime.getURL('/welcome.html') });
     browser.alarms.create('badge', { periodInMinutes: 30 });
     scheduleDaily();
     updateBadge();

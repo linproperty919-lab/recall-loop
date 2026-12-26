@@ -10,8 +10,8 @@ import type { Model } from './ai';
 import type { Question } from './quiz';
 import { ANGLES, GRADE_SCHEMA, MCQ_SCHEMA, OPEN_SCHEMA, freshPrompt, gradePrompt, type Format } from './schema';
 import type { Card } from './srs';
-import { QuoteIndex, checkShape, parseJson, pickDistractors, sameAnswer, tidyExplanation, tidyQuestion } from './verify';
-import { fixDistractors, shuffle } from './quiz';
+import { QuoteIndex, checkShape, contentWords, parseJson, pickDistractors, sameAnswer, tidyExplanation, tidyQuestion } from './verify';
+import { fixDistractors, shuffle, stripEnumerator } from './quiz';
 
 export interface Idea {
   id: string;
@@ -105,9 +105,9 @@ export async function freshItem(model: Model, input: FreshInput): Promise<Review
     if (format === 'mcq' || format === 'apply') {
       const raw = parseJson(await model.ask(prompt, MCQ_SCHEMA, input.signal)) as { question: string; answer: string; wrong: string[]; explanation: string };
       if (!raw || typeof raw.question !== 'string' || typeof raw.answer !== 'string' || !Array.isArray(raw.wrong) || raw.wrong.length < 3 || checkShape(raw)) return fallbackItem(idea);
-      const correct = raw.answer.trim();
+      const correct = stripEnumerator(raw.answer.trim());
       const better = await fixDistractors(model, raw, input.signal);
-      const options = shuffle([correct, ...pickDistractors(correct, better ?? raw.wrong).map((w) => String(w).trim())], input.random);
+      const options = shuffle([correct, ...pickDistractors(correct, better ?? raw.wrong).map((w) => stripEnumerator(String(w).trim()))], input.random);
       return {
         kind: 'choice',
         format,
@@ -142,12 +142,25 @@ export async function gradeAnswer(
   if (sameAnswer(answer, p.reference)) return { verdict: 'correct', feedback: 'Exactly right.' };
   try {
     const raw = parseJson(await model.ask(gradePrompt({ ...p, answer }), GRADE_SCHEMA, signal)) as { verdict?: string; feedback?: string };
-    const verdict: Verdict = raw.verdict === 'correct' || raw.verdict === 'partly' ? raw.verdict : 'incorrect';
-    return { verdict, feedback: typeof raw.feedback === 'string' ? raw.feedback.trim() : '' };
+    let verdict: Verdict = raw.verdict === 'correct' || raw.verdict === 'partly' ? raw.verdict : 'incorrect';
+    let feedback = typeof raw.feedback === 'string' ? raw.feedback.trim() : '';
+    // Nano is lenient: in the real-Nano eval it passed answers that share nothing with the model
+    // answer (a different idea from the same video). Without a single shared word, call it partly
+    // right and let the learner overrule with "I was right".
+    if (verdict === 'correct' && !sharesWords(answer, `${p.reference} ${p.idea}`)) {
+      verdict = 'partly';
+      feedback = "This may be true, but it doesn't match the answer below. If it says the same thing, tap \"I was right\".";
+    }
+    return { verdict, feedback };
   } catch (e) {
     if ((e as Error)?.name === 'AbortError') throw e;
     return { verdict: 'partly', feedback: "I couldn't check this one automatically. Compare with the answer below and mark it yourself." };
   }
+}
+
+function sharesWords(answer: string, reference: string): boolean {
+  const ref = new Set(contentWords(reference));
+  return contentWords(answer).some((w) => ref.has(w));
 }
 
 /** Ideas for a saved video (older entries derive them from their questions). */

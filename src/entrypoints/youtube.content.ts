@@ -34,6 +34,13 @@ export default defineContentScript({
         ask('meta', 5_000).then(sendResponse);
         return true;
       }
+      if (msg?.type === 'seek' && Number.isFinite(msg.seconds)) {
+        // The <video> element is shared with the page, so the isolated world can move it.
+        const v = document.querySelector<HTMLVideoElement>('#movie_player video, video');
+        if (v) v.currentTime = Math.max(0, msg.seconds);
+        sendResponse(!!v);
+        return false;
+      }
       return false;
     });
     // YouTube is a single-page app: tell the panel when the video changes.
