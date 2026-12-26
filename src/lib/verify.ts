@@ -20,7 +20,8 @@ export type DropReason =
   | 'banned-option'
   | 'duplicate-question'
   | 'bad-length'
-  | 'sponsor';
+  | 'sponsor'
+  | 'foreign-script';
 
 export function normalize(s: string): string {
   return s
@@ -138,6 +139,7 @@ export function checkQuestion(q: unknown, index: QuoteIndex): DropReason | null 
   if (shape) return shape;
   if (SPONSOR.test(`${q.question} ${q.answer} ${q.quote}`)) return 'sponsor';
   if (!index.has(q.quote)) return 'quote-not-found';
+  if ([q.question, q.answer, q.explanation, ...q.wrong].some((t) => foreignScript(t, q.quote))) return 'foreign-script';
   return null;
 }
 
@@ -254,4 +256,21 @@ export function pickDistractors(answer: string, wrong: string[]): string[] {
     .slice(0, 3)
     .sort((a, b) => a.i - b.i)
     .map((x) => x.w);
+}
+
+/** Writing systems Nano sometimes slips into English output (real-Nano eval: Chinese options, a Cyrillic word). */
+const SCRIPTS: Array<[string, RegExp]> = [
+  ['cyrillic', /[\u0400-\u04FF]/],
+  ['greek', /[\u0370-\u03FF]/],
+  ['cjk', /[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF]/],
+  ['hangul', /[\uAC00-\uD7AF]/],
+  ['arabic', /[\u0600-\u06FF]/],
+  ['hebrew', /[\u0590-\u05FF]/],
+  ['devanagari', /[\u0900-\u097F]/],
+  ['thai', /[\u0E00-\u0E7F]/],
+];
+
+/** True if `text` uses a writing system that `reference` does not (accented Latin is fine). */
+export function foreignScript(text: string, reference: string): boolean {
+  return SCRIPTS.some(([, re]) => re.test(text) && !re.test(reference));
 }

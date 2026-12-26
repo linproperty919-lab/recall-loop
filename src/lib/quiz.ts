@@ -12,7 +12,7 @@
 import type { Model } from './ai';
 import { QUESTIONS_SCHEMA, TOPICS_SCHEMA, questionsPrompt, topicsPrompt, DISTRACTORS_SCHEMA, distractorsPrompt } from './schema';
 import { chunkText, questionTarget } from './transcript';
-import { QuoteIndex, checkQuestion, checkShape, giveaway, isRawQuestion, normalize, parseJson, pickDistractors, similarity, tidyExplanation, tidyQuestion, type DropReason, type RawQuestion } from './verify';
+import { QuoteIndex, checkQuestion, checkShape, foreignScript, giveaway, isRawQuestion, normalize, parseJson, pickDistractors, similarity, tidyExplanation, tidyQuestion, type DropReason, type RawQuestion } from './verify';
 
 export interface Question {
   id: string;
@@ -137,6 +137,7 @@ export async function fixDistractors(model: Model, raw: { question: string; answ
     // Nano sometimes numbers the new wrong answers ("3. To ..."), which marks the unnumbered right one.
     const wrong = Array.isArray(reply?.wrong) ? reply.wrong.filter((w): w is string => typeof w === 'string' && !!w.trim()).map((w) => stripEnumerator(w.trim())) : [];
     if (wrong.length < 3) return null;
+    if (wrong.some((w) => foreignScript(w, `${raw.question} ${raw.answer}`))) return null;
     if (wrong.some((w) => normalize(w) === normalize(raw.answer))) return null;
     if (giveaway(raw.question, raw.answer, pickDistractors(raw.answer, wrong))) return null;
     if (checkShape({ ...raw, wrong })) return null;
@@ -202,33 +203,9 @@ export async function generateQuiz(model: Model, input: QuizInput, opts: QuizOpt
   const total = chunks.length + 1;
 
   const kept: Question[] = [];
-  for (let i = 0; i < chunks.length; i++) {
-    opts.onProgress?.(i, total, `Writing questions (${i + 1}/${chunks.length})`);
-    const text = chunks[i]!;
-    const prompt = questionsPrompt({ title: input.title, part: i + 1, parts: chunks.length, text, count: counts[i]! });
-    stats.promptTokens.push(await model.measure(prompt));
-    let items: unknown[] = [];
-    const ask = async (p: string) => {
-      const reply = parseJson(await model.ask(p, QUESTIONS_SCHEMA, opts.signal)) as { questions?: unknown[] };
-      return Array.isArray(reply?.questions) ? reply.questions : [];
-    };
-    try {
-      try {
-        items = await ask(prompt);
-      } catch (e) {
-        // Nano's reply can run past its output limit on long, dense chunks (real-Nano eval: "The
-        // essence of calculus" lost every question). Ask once more for half as many.
-        if ((e as Error)?.name !== 'QuotaExceededError' || counts[i]! < 2) throw e;
-        stats.errors.push(`chunk ${i + 1}: output limit, retried with ${Math.ceil(counts[i]! / 2)} questions`);
-        items = await ask(questionsPrompt({ title: input.title, part: i + 1, parts: chunks.length, text, count: Math.ceil(counts[i]! / 2) }));
-      }
-    } catch (e) {
-      if ((e as Error)?.name === 'AbortError') throw e;
-      drop('chunk-failed');
-      stats.errors.push(`chunk ${i + 1}: ${(e as Error)?.name ?? ''} ${(e as Error)?.message ?? String(e)}`.trim());
-      continue;
-    }
-    const index = new QuoteIndex(text);
+  /** Verify, de-duplicate and polish one chunk's questions; returns how many were kept. */
+  const take = async (items: unknown[], index: QuoteIndex, part: number): Promise<number> => {
+    let n = 0;
     for (const item of items) {
       stats.generated++;
       // Small models paraphrase their quotes; show the real transcript words instead.
@@ -254,7 +231,54 @@ export async function generateQuiz(model: Model, input: QuizInput, opts: QuizOpt
         raw.wrong = better;
         stats.fixedDistractors = (stats.fixedDistractors ?? 0) + 1;
       }
-      kept.push(toQuestion(raw, `${input.videoId}:${kept.length}`, i, random));
+      kept.push(toQuestion(raw, `${input.videoId}:${kept.length}`, part, random));
+      n++;
+    }
+    return n;
+  };
+  for (let i = 0; i < chunks.length; i++) {
+    opts.onProgress?.(i, total, `Writing questions (${i + 1}/${chunks.length})`);
+    const text = chunks[i]!;
+    const prompt = questionsPrompt({ title: input.title, part: i + 1, parts: chunks.length, text, count: counts[i]! });
+    stats.promptTokens.push(await model.measure(prompt));
+    let items: unknown[] = [];
+    let hitLimit = false;
+    const ask = async (p: string) => {
+      const reply = parseJson(await model.ask(p, QUESTIONS_SCHEMA, opts.signal)) as { questions?: unknown[] };
+      return Array.isArray(reply?.questions) ? reply.questions : [];
+    };
+    try {
+      try {
+        items = await ask(prompt);
+      } catch (e) {
+        // Nano's reply can run past its output limit on long, dense chunks (real-Nano eval: "The
+        // essence of calculus" lost every question). Ask once more for half as many.
+        if ((e as Error)?.name !== 'QuotaExceededError' || counts[i]! < 2) throw e;
+        hitLimit = true;
+        stats.errors.push(`chunk ${i + 1}: output limit, retried with ${Math.ceil(counts[i]! / 2)} questions`);
+        items = await ask(questionsPrompt({ title: input.title, part: i + 1, parts: chunks.length, text, count: Math.ceil(counts[i]! / 2) }));
+      }
+    } catch (e) {
+      if ((e as Error)?.name === 'AbortError') throw e;
+      drop('chunk-failed');
+      stats.errors.push(`chunk ${i + 1}: ${(e as Error)?.name ?? ''} ${(e as Error)?.message ?? String(e)}`.trim());
+      continue;
+    }
+    const index = new QuoteIndex(text);
+    let keptHere = await take(items, index, i);
+    // Nano sometimes misquotes a whole chunk (real-Nano eval: 7 of 7 quotes not found, and an
+    // immediate rerun kept 6 of 6), or writes far fewer questions than asked. Ask once more.
+    const want = counts[i]!;
+    if (!hitLimit && keptHere < Math.ceil(want / 2)) {
+      const more = want - keptHere;
+      stats.errors.push(`chunk ${i + 1}: kept ${keptHere} of ${want}, asked again`);
+      try {
+        const again = await ask(questionsPrompt({ title: input.title, part: i + 1, parts: chunks.length, text, count: more, retry: true }));
+        keptHere += await take(again, index, i);
+      } catch (e) {
+        if ((e as Error)?.name === 'AbortError') throw e;
+        stats.errors.push(`chunk ${i + 1} retry: ${(e as Error)?.name ?? ''} ${(e as Error)?.message ?? String(e)}`.trim());
+      }
     }
   }
   stats.ms.questions = Date.now() - t0;
