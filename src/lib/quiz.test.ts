@@ -146,3 +146,14 @@ describe('stripEnumerator (real-Nano eval: rewritten wrong answers came back num
     expect(stripEnumerator('1.5 times faster')).toBe('1.5 times faster');
   });
 });
+
+describe('output limit (real-Nano eval: a long chunk lost every question)', () => {
+  it('retries a chunk once with half as many questions', async () => {
+    const quota = Object.assign(new Error('The response exceeded output limits and was truncated.'), { name: 'QuotaExceededError' });
+    const good = JSON.stringify({ questions: [q('What is compound interest in simple terms?', 'Interest earned on interest', 'compound interest means you earn interest on your interest')] });
+    const model = fakeModel([quota, good, JSON.stringify({ summary: 's', topics: ['money'] })]);
+    const quiz = await generateQuiz(model, { videoId: 'v1', title: 'Money basics', channel: 'Ch', lengthSeconds: 600, text: TEXT }, { random: () => 0.5 });
+    expect(quiz.questions).toHaveLength(1);
+    expect(model.prompts).toHaveLength(3);
+  });
+});

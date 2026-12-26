@@ -208,9 +208,20 @@ export async function generateQuiz(model: Model, input: QuizInput, opts: QuizOpt
     const prompt = questionsPrompt({ title: input.title, part: i + 1, parts: chunks.length, text, count: counts[i]! });
     stats.promptTokens.push(await model.measure(prompt));
     let items: unknown[] = [];
+    const ask = async (p: string) => {
+      const reply = parseJson(await model.ask(p, QUESTIONS_SCHEMA, opts.signal)) as { questions?: unknown[] };
+      return Array.isArray(reply?.questions) ? reply.questions : [];
+    };
     try {
-      const reply = parseJson(await model.ask(prompt, QUESTIONS_SCHEMA, opts.signal)) as { questions?: unknown[] };
-      items = Array.isArray(reply?.questions) ? reply.questions : [];
+      try {
+        items = await ask(prompt);
+      } catch (e) {
+        // Nano's reply can run past its output limit on long, dense chunks (real-Nano eval: "The
+        // essence of calculus" lost every question). Ask once more for half as many.
+        if ((e as Error)?.name !== 'QuotaExceededError' || counts[i]! < 2) throw e;
+        stats.errors.push(`chunk ${i + 1}: output limit, retried with ${Math.ceil(counts[i]! / 2)} questions`);
+        items = await ask(questionsPrompt({ title: input.title, part: i + 1, parts: chunks.length, text, count: Math.ceil(counts[i]! / 2) }));
+      }
     } catch (e) {
       if ((e as Error)?.name === 'AbortError') throw e;
       drop('chunk-failed');
