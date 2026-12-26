@@ -1,0 +1,142 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "CGP Grey",
+    "lengthSeconds": 1093,
+    "title": "The Rules for Rulers"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 2,
+        "explanation": "The quote explicitly states that no one person can rule effectively by themselves. Power is distributed through those acting on the ruler's behalf.",
+        "id": "rStL7niR7gs:0",
+        "idea": "Central authority relies on others to act on its behalf.",
+        "options": [
+          "Effective rule requires strong personal skills.",
+          "A ruler's position is ordained by divine right.",
+          "A ruler needs others to act, not rule alone.",
+          "Rulers need advisors for strategic decisions."
+        ],
+        "part": 0,
+        "question": "Why is a single ruler incapable of achieving everything they desire?",
+        "quote": "No matter how bright the rays of any sun king, No. Man. Rules. Alone."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The idea of controlling the 'treasure' underscores the importance of resource management for sustaining power and influence.",
+        "id": "rStL7niR7gs:1",
+        "idea": "Controlling resources and distributing rewards is crucial for maintaining power.",
+        "options": [
+          "Maintaining control of resources and distributing rewards effectively.",
+          "Focusing solely on the well-being of citizens.",
+          "Keeping resources hidden from key supporters.",
+          "Eliminating all spending and hoarding all treasure."
+        ],
+        "part": 0,
+        "question": "What is a key responsibility of a ruler to ensure long-term stability?",
+        "quote": "Second, control the treasure. You must make sure your treasure is raised and distributed to you, [for all your hard work] and to the keys needed to keep your position."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The quote directly establishes that key supporters are indispensable; without their cooperation, the ruler's actions are ineffective.",
+        "id": "rStL7niR7gs:2",
+        "idea": "Gaining and maintaining key supporters is essential for a ruler's power.",
+        "options": [
+          "Securing the loyalty and support of key individuals.",
+          "Having a strong military force.",
+          "Controlling the flow of information.",
+          "Exploiting vulnerabilities in rival positions"
+        ],
+        "part": 0,
+        "question": "What is the most fundamental requirement for a ruler to implement their policies?",
+        "quote": "First, get the key supporters on your side. With them, you have the power to act. You have everything. Without them, you have nothing."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The video argues that fewer supporters make for better control. Reducing their number helps protect the ruler's position.",
+        "id": "rStL7niR7gs:3",
+        "idea": "Reducing the number of key supporters can increase stability and consolidate power.",
+        "options": [
+          "Increasing spending on benefits for citizens.",
+          "Reducing supporters reduces potential rivals and strengthens control.",
+          "Neglecting the needs of loyal supporters.",
+          "Building alliances with neighbouring rulers."
+        ],
+        "part": 0,
+        "question": "Why might a ruler choose to reduce the number of individuals directly involved in their administration?",
+        "quote": "rulers. Minimize key supporters. If a key in your court becomes unnecessary, his skills no longer required, you must kick him out."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The excerpt reveals how tax codes can be strategically employed to reward certain political groups, thus securing loyalty and influence.",
+        "id": "rStL7niR7gs:4",
+        "idea": "Taxation can be used strategically to reward key groups and secure political loyalty.",
+        "options": [
+          "Creating confusing regulations to deter taxation.",
+          "Eliminating taxes entirely to increase prosperity.",
+          "Tailoring taxes to reward key voting demographics.",
+          "Applying uniform taxes to all citizens."
+        ],
+        "part": 0,
+        "question": "How can governments use the tax system to influence political outcomes?",
+        "quote": "Democracies have wildly complicated tax codes, and laws, not as accident but as reward for the blocks that get and keep the ruling representatives in power."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The excerpt discusses how investments in opportunities increase the workforce's capabilities, consequently benefiting political rulers and stakeholders.",
+        "id": "rStL7niR7gs:5",
+        "idea": "Investing in citizen well-being increases productivity, benefiting the ruler and key supporters.",
+        "options": [
+          "4. Primarily to garner international approval and advance geopolitical agendas.",
+          "3. To improve the quality of life for future generations of citizens.",
+          "To increase citizen productivity, which benefits them and their supporters.",
+          "1. To ensure long-term economic stability and prosperity for the nation."
+        ],
+        "part": 0,
+        "question": "Why do rulers invest in initiatives like education and infrastructure?",
+        "quote": "the more productivity the better. Which is why they build universities, and hospitals, and roads, and grant freedoms, not just out of the goodness of their hearts but because it increases citizen"
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {
+        "quote-not-found": 1
+      },
+      "errors": [],
+      "fixedDistractors": 1,
+      "generated": 7,
+      "ms": {
+        "questions": 43628,
+        "topics": 1879,
+        "total": 45508
+      },
+      "promptTokens": [
+        3770
+      ],
+      "repairedQuotes": 2,
+      "target": 6
+    },
+    "summary": "Effective rulers require more than just authority; they need to manage resources, cultivate loyalty, and boost productivity for long-term stability.",
+    "topics": [
+      "Political Science",
+      "Leadership"
+    ]
+  },
+  "startedAt": "2026-12-26T02:41:17.771Z",
+  "totalMs": 46381,
+  "transcript": {
+    "chars": 16546,
+    "estTokens": 4137,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 396,
+    "segments": 435,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "rStL7niR7gs",
+  "url": "https://www.youtube.com/watch?v=rStL7niR7gs"
+}

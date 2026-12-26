@@ -1,0 +1,155 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "3Blue1Brown",
+    "lengthSeconds": 1181,
+    "title": "But what is the Fourier Transform?  A visual introduction."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 1,
+        "explanation": "The core idea is building a machine to respond differently to different frequencies.",
+        "id": "spUNpyF58BY:0",
+        "idea": "A mathematical machine can be built to differentiate signals based on frequency.",
+        "options": [
+          "To generate novel artistic representations.",
+          "To differentiate signals based on their frequency.",
+          "To transform signals into a coded message.",
+          "To streamline calculations in diverse fields."
+        ],
+        "part": 0,
+        "question": "What is the fundamental purpose of constructing a mathematical machine related to signals?",
+        "quote": "The general strategy is going to be to build for ourselves a mathematical machine that treats signals with a given frequency differently from how it treats other signals."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "Pure frequencies produce an output that is only significantly at their frequency, representing their power.",
+        "id": "spUNpyF58BY:1",
+        "idea": "A pure frequency signal has a Fourier transform with a spike at its specific frequency.",
+        "options": [
+          "A trough at the signal’s respective frequency.",
+          "A spike at the signal's specific frequency.",
+          "A constant value across all frequencies.",
+          "A uniform distribution of energy."
+        ],
+        "part": 0,
+        "question": "What characteristic does the Fourier transform have for pure frequency signals?",
+        "quote": "because the transform of a pure frequency is close to zero everywhere except for a spike around that frequency,"
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The way the signal is traced around affects the output's appearance.",
+        "id": "spUNpyF58BY:2",
+        "idea": "The winding frequency directly affects the visualization of the transformed signal.",
+        "options": [
+          "It doesn't have any impact on the transformed graph.",
+          "It mainly affects the signal's sampling rate.",
+          "It affects the complexity of the calculations required.",
+          "It dictates the appearance of the wound-up graph."
+        ],
+        "part": 0,
+        "question": "How does the winding frequency influence the visual representation of the signal's transformation?",
+        "quote": "of winding frequency determines what the wound up graph looks"
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "Inverse transform reverses the process, revealing the исходный signal.",
+        "id": "spUNpyF58BY:3",
+        "idea": "The inverse Fourier transform recovers the original signal from its transform.",
+        "options": [
+          "Changing the signal's amplitude distribution.",
+          "Recovering the original signal from its transform.",
+          "Transforming the signal into a complex representation.",
+          "Modifying the signal’s inherent frequency content."
+        ],
+        "part": 0,
+        "question": "What does applying the inverse Fourier transform achieve?",
+        "quote": "an inverse Fourier transform that tells you which signal would have produced this as its Fourier"
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "pure tonal components appear distinct as concentrated bursts within the spectral display.",
+        "id": "spUNpyF58BY:4",
+        "idea": "The Fourier transform of a pure tone represents a sharp peak.",
+        "options": [
+          "Constant amplitude signals create a steady transform.",
+          "Low peaks and valleys indicate harmonic complexity.",
+          "A spike shows concentrated energy at the peak frequency.",
+          "A broad curve demonstrates distribution of energies."
+        ],
+        "part": 0,
+        "question": "What does the visual representation of the Fourier transform lookup show for pure tones?",
+        "quote": "The transform of a pure frequency is close to zero everywhere except for a spike around that frequency."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "Integration allows a complex signal decomposition into frequency contributions.",
+        "id": "spUNpyF58BY:5",
+        "idea": "The Fourier transform utilizes integration for frequency analysis.",
+        "options": [
+          "Subtraction of the original signal value.",
+          "Division between time and frequency aspects.",
+          "Multiplying signal elements for new transform.",
+          "Integration over the time domain."
+        ],
+        "part": 0,
+        "question": "What mathematical process is central to the calculation of the Fourier transform?",
+        "quote": "The Fourier transform is just the integral part of this."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The approach's usefulness spans diverse areas beyond signal manipulation.",
+        "id": "spUNpyF58BY:6",
+        "idea": "The Fourier transform has applications beyond frequency analysis.",
+        "options": [
+          "Only audio and music processing domains.",
+          "Certain algebraic solutions involving polynomials.",
+          "Many areas outside signal processing.",
+          "Complex number analysis within equations."
+        ],
+        "part": 0,
+        "question": "Besides frequency analysis, what other mathematical areas utilize the Fourier transform?",
+        "quote": "This transform extends to corners of math well beyond the idea of extracting frequencies from signal."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 3,
+      "generated": 8,
+      "ms": {
+        "questions": 40975,
+        "topics": 1918,
+        "total": 42893
+      },
+      "promptTokens": [
+        4398
+      ],
+      "repairedQuotes": 4,
+      "target": 7
+    },
+    "summary": "This video introduces the Fourier Transform, explaining how it analyzes signals by breaking them down into their constituent frequencies and how to reconstruct the original signal.",
+    "topics": [
+      "Mathematics",
+      "Physics"
+    ]
+  },
+  "startedAt": "2026-12-26T02:31:19.068Z",
+  "totalMs": 51298,
+  "transcript": {
+    "chars": 19185,
+    "estTokens": 4797,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 388,
+    "segments": 293,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "spUNpyF58BY",
+  "url": "https://www.youtube.com/watch?v=spUNpyF58BY"
+}

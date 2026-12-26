@@ -11,7 +11,7 @@ import type { Question } from './quiz';
 import { ANGLES, GRADE_SCHEMA, MCQ_SCHEMA, OPEN_SCHEMA, freshPrompt, gradePrompt, type Format } from './schema';
 import type { Card } from './srs';
 import { QuoteIndex, checkShape, contentWords, parseJson, pickDistractors, sameAnswer, tidyExplanation, tidyQuestion } from './verify';
-import { fixDistractors, shuffle } from './quiz';
+import { fixDistractors, shuffle, stripEnumerator } from './quiz';
 
 export interface Idea {
   id: string;
@@ -105,9 +105,9 @@ export async function freshItem(model: Model, input: FreshInput): Promise<Review
     if (format === 'mcq' || format === 'apply') {
       const raw = parseJson(await model.ask(prompt, MCQ_SCHEMA, input.signal)) as { question: string; answer: string; wrong: string[]; explanation: string };
       if (!raw || typeof raw.question !== 'string' || typeof raw.answer !== 'string' || !Array.isArray(raw.wrong) || raw.wrong.length < 3 || checkShape(raw)) return fallbackItem(idea);
-      const correct = raw.answer.trim();
+      const correct = stripEnumerator(raw.answer.trim());
       const better = await fixDistractors(model, raw, input.signal);
-      const options = shuffle([correct, ...pickDistractors(correct, better ?? raw.wrong).map((w) => String(w).trim())], input.random);
+      const options = shuffle([correct, ...pickDistractors(correct, better ?? raw.wrong).map((w) => stripEnumerator(String(w).trim()))], input.random);
       return {
         kind: 'choice',
         format,

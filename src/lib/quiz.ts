@@ -106,8 +106,8 @@ export function shuffle<T>(items: T[], random: () => number = Math.random): T[] 
 }
 
 function toQuestion(raw: RawQuestion, id: string, part: number, random: () => number): Question {
-  const correct = raw.answer.trim();
-  const options = shuffle([correct, ...pickDistractors(correct, raw.wrong).map((w) => w.trim())], random);
+  const correct = stripEnumerator(raw.answer.trim());
+  const options = shuffle([correct, ...pickDistractors(correct, raw.wrong).map((w) => stripEnumerator(w.trim()))], random);
   return {
     id,
     question: tidyQuestion(raw.question),
@@ -120,6 +120,11 @@ function toQuestion(raw: RawQuestion, id: string, part: number, random: () => nu
   };
 }
 
+/** "3. To fund…" / "B) To fund…" -> "To fund…" (list markers the model adds to options). */
+export function stripEnumerator(s: string): string {
+  return s.replace(/^\s*(?:\d{1,2}|[A-Da-d])[.)]\s+(?=\S)/, '');
+}
+
 /**
  * If the options give the answer away (length, the only number, echoing the question, twin wrong
  * answers), ask Nano once for better wrong answers.
@@ -129,7 +134,8 @@ export async function fixDistractors(model: Model, raw: { question: string; answ
   if (!giveaway(raw.question, raw.answer, pickDistractors(raw.answer, raw.wrong))) return null;
   try {
     const reply = parseJson(await model.ask(distractorsPrompt(raw), DISTRACTORS_SCHEMA, signal)) as { wrong?: unknown };
-    const wrong = Array.isArray(reply?.wrong) ? reply.wrong.filter((w): w is string => typeof w === 'string' && !!w.trim()).map((w) => w.trim()) : [];
+    // Nano sometimes numbers the new wrong answers ("3. To ..."), which marks the unnumbered right one.
+    const wrong = Array.isArray(reply?.wrong) ? reply.wrong.filter((w): w is string => typeof w === 'string' && !!w.trim()).map((w) => stripEnumerator(w.trim())) : [];
     if (wrong.length < 3) return null;
     if (wrong.some((w) => normalize(w) === normalize(raw.answer))) return null;
     if (giveaway(raw.question, raw.answer, pickDistractors(raw.answer, wrong))) return null;

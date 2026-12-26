@@ -136,3 +136,13 @@ describe('length giveaways', () => {
     expect(fine.prompts).toHaveLength(0);
   });
 });
+
+describe('stripEnumerator (real-Nano eval: rewritten wrong answers came back numbered)', () => {
+  it('drops list markers but keeps real numbers', async () => {
+    const { stripEnumerator } = await import('./quiz');
+    expect(stripEnumerator('3. To increase company profits.')).toBe('To increase company profits.');
+    expect(stripEnumerator('B) To fund voyages')).toBe('To fund voyages');
+    expect(stripEnumerator('3 days after watching')).toBe('3 days after watching');
+    expect(stripEnumerator('1.5 times faster')).toBe('1.5 times faster');
+  });
+});

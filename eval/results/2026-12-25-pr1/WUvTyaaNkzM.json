@@ -1,0 +1,52 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "3Blue1Brown",
+    "lengthSeconds": 1024,
+    "title": "The essence of calculus"
+  },
+  "quiz": {
+    "questions": [],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {
+        "chunk-failed": 1
+      },
+      "errors": [
+        "chunk 1: QuotaExceededError The response exceeded output limits and was truncated."
+      ],
+      "fixedDistractors": 0,
+      "generated": 0,
+      "ms": {
+        "questions": 184474,
+        "topics": 0,
+        "total": 184474
+      },
+      "promptTokens": [
+        3737
+      ],
+      "repairedQuotes": 0,
+      "target": 6
+    },
+    "summary": "",
+    "topics": [
+      "Uncategorized"
+    ]
+  },
+  "startedAt": "2026-12-26T02:32:35.739Z",
+  "totalMs": 185352,
+  "transcript": {
+    "chars": 15797,
+    "estTokens": 3950,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 392,
+    "segments": 243,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "WUvTyaaNkzM",
+  "url": "https://www.youtube.com/watch?v=WUvTyaaNkzM"
+}
