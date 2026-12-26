@@ -22,7 +22,7 @@ during the run were re-checked on 5 videos with bundle 1c9c0e5 in
 |---|---|---|
 | Nano's reply ran past its output limit and the whole quiz was lost | WUvTyaaNkzM (184 s, 0 questions) | a0cb66c: retry the chunk once with half as many questions |
 | Every quote in a chunk failed the transcript check | O96fE1E-rf8 (0 of 6), zjkBMFhNj_g part 1 | ef87733: ask once more when a chunk keeps under half its questions. An immediate rerun of O96fE1E-rf8 kept 6 of 6 (notes/O96fE1E-rf8-rerun.md), so it is random, not the transcript |
-| Nano wrote 1 question when asked for 5 | arj7oStGLkU | same retry. Rerun on the fixed build: 5 of 5 |
+| Nano wrote 1 question when asked for 5 | arj7oStGLkU | same retry. Rerun on the fixed build: 5 of 5 (the retry was not needed that time) |
 | Rewritten wrong answers came back numbered ("3. ...") so the unnumbered one is the answer | p7HKvqRI_Bo, rStL7niR7gs, iCvmsMzlF7o, rrkrvAUbU9Y, iG9CE55wbtY, UF8uR6Z6KLc | a079121: strip list markers from all options |
 | Rewritten wrong answers in Chinese; a Cyrillic word in an explanation | iG9CE55wbtY, spUNpyF58BY | ef87733: reject rewrites and drop questions that use a writing system the quote does not |
 | Grader passed wrong or off-topic typed answers | 3 of 12 on videos 1-7 (old grader) | 5800ea4 guard: 4 of 28 on videos 8-30, 1 of 12 when the same 3 videos were rerun |
