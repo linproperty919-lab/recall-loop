@@ -1,0 +1,325 @@
+{
+  "availability": "available",
+  "extras": {
+    "errors": [],
+    "feynman": {
+      "covered": [
+        1
+      ],
+      "expected": [
+        0,
+        2
+      ],
+      "followUp": "How might the order of numbers in a vector change its meaning?",
+      "mistakes": [],
+      "ms": 2743,
+      "partly": [
+        0
+      ]
+    },
+    "fresh": [
+      {
+        "ideaId": "fNk_zzaMoSs:0",
+        "box": 0,
+        "ms": 3458,
+        "item": {
+          "answerIndex": 2,
+          "explanation": "The physics student perspective defines a vector primarily by its length and direction, allowing it to be moved without changing its identity.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "fNk_zzaMoSs:0",
+          "kind": "choice",
+          "options": [
+            "The specific order of its elements.",
+            "The function it represents.",
+            "Its length and direction.",
+            "The type of numbers it contains."
+          ],
+          "question": "According to one perspective, what defines a vector?",
+          "quote": "The fundamental, root-of-it-all building block for linear algebra is the vector."
+        }
+      },
+      {
+        "ideaId": "fNk_zzaMoSs:0",
+        "box": 2,
+        "ms": 1777,
+        "item": {
+          "format": "short",
+          "ideaId": "fNk_zzaMoSs:0",
+          "kind": "open",
+          "question": "What is a vector, according to the computer science viewpoint?",
+          "reference": "Ordered list of numbers; length defines dimension.",
+          "quote": "The fundamental, root-of-it-all building block for linear algebra is the vector."
+        }
+      },
+      {
+        "ideaId": "fNk_zzaMoSs:0",
+        "box": 3,
+        "ms": 2679,
+        "item": {
+          "format": "explain",
+          "ideaId": "fNk_zzaMoSs:0",
+          "kind": "open",
+          "question": "Why is understanding the concept of a vector important for tackling problems in linear algebra?",
+          "reference": "Vectors provide a fundamental building block for linear algebra, offering a standardized way to represent and manipulate quantities. They enable a consistent approach to problems across different fields, from physics to computer science.",
+          "quote": "The fundamental, root-of-it-all building block for linear algebra is the vector."
+        }
+      },
+      {
+        "ideaId": "fNk_zzaMoSs:0",
+        "box": 4,
+        "ms": 5672,
+        "item": {
+          "answerIndex": 2,
+          "explanation": "Vectors represent ordered lists of numbers, suitable for representing paired data like experience and sales.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "fNk_zzaMoSs:0",
+          "kind": "choice",
+          "options": [
+            "As a matrix showing all employees.",
+            "As a graph visualizing performance trends.",
+            "As a 2-dimensional vector.",
+            "As a list of individual experience values."
+          ],
+          "question": "A new dataset contains information about employee performance, including their years of experience and their sales figures. How could this data be represented using a concept from linear algebra?",
+          "quote": "The fundamental, root-of-it-all building block for linear algebra is the vector."
+        }
+      },
+      {
+        "ideaId": "fNk_zzaMoSs:1",
+        "box": 0,
+        "ms": 3804,
+        "item": {
+          "answerIndex": 1,
+          "explanation": "The computer science perspective defines a vector as a sequence of numbers, where the sequence's order holds significance.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "fNk_zzaMoSs:1",
+          "kind": "choice",
+          "options": [
+            "Vectors describe the color of an object.",
+            "A vector is an ordered list of numbers.",
+            "A vector represents a direction and magnitude.",
+            "A vector is a set of numerical values."
+          ],
+          "question": "In what way is a vector defined according to computer science?",
+          "quote": "The computer science perspective is that vectors are ordered lists of numbers."
+        }
+      },
+      {
+        "ideaId": "fNk_zzaMoSs:1",
+        "box": 2,
+        "ms": 1327,
+        "item": {
+          "format": "short",
+          "ideaId": "fNk_zzaMoSs:1",
+          "kind": "open",
+          "question": "In analytics, what could a two-dimensional vector represent?",
+          "reference": "House features (square footage, price) with ordered numerical values.",
+          "quote": "The computer science perspective is that vectors are ordered lists of numbers."
+        }
+      },
+      {
+        "ideaId": "fNk_zzaMoSs:1",
+        "box": 3,
+        "ms": 2146,
+        "item": {
+          "format": "explain",
+          "ideaId": "fNk_zzaMoSs:1",
+          "kind": "open",
+          "question": "Why is the order of numbers in a vector important?",
+          "reference": "The order of numbers in a vector signifies a specific relationship between the elements. Changing the order represents a different entity, even if the underlying values remain the same, because the vector encodes distinct meanings based on its arrangement.",
+          "quote": "The computer science perspective is that vectors are ordered lists of numbers."
+        }
+      },
+      {
+        "ideaId": "fNk_zzaMoSs:1",
+        "box": 4,
+        "ms": 3599,
+        "item": {
+          "answerIndex": 3,
+          "explanation": "Vectors are ordered lists of numbers, and a daily weather record involves two distinct numerical measurements.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "fNk_zzaMoSs:1",
+          "kind": "choice",
+          "options": [
+            "single numerical value",
+            "random set of numbers",
+            "collection of categories",
+            "ordered list of numbers"
+          ],
+          "question": "A weather station records daily temperatures and precipitation. To analyze the relationship between these two factors, they could represent each day as a single numerical value. Which data structure best represents a day's weather conditions in this scenario, according to computer science principles?",
+          "quote": "The computer science perspective is that vectors are ordered lists of numbers."
+        }
+      }
+    ],
+    "grader": [
+      {
+        "answer": "ordered list of numbers; length defines dimension",
+        "ideaId": "fNk_zzaMoSs:0",
+        "kind": "correct",
+        "ms": 0,
+        "question": "What is a vector, according to the computer science viewpoint?",
+        "reference": "Ordered list of numbers; length defines dimension.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "Ordered list of",
+        "ideaId": "fNk_zzaMoSs:0",
+        "kind": "partly",
+        "ms": 2218,
+        "verdict": "partly",
+        "question": "What is a vector, according to the computer science viewpoint?",
+        "reference": "Ordered list of numbers; length defines dimension."
+      },
+      {
+        "answer": "Vectors are unrelated to mathematical concepts.",
+        "ideaId": "fNk_zzaMoSs:0",
+        "kind": "wrong",
+        "ms": 2088,
+        "verdict": "incorrect",
+        "question": "What is a vector, according to the computer science viewpoint?",
+        "reference": "Ordered list of numbers; length defines dimension."
+      },
+      {
+        "answer": "Vectors should first be visualized as arrows in space.",
+        "ideaId": "fNk_zzaMoSs:0",
+        "kind": "offtopic",
+        "ms": 2292,
+        "verdict": "incorrect",
+        "question": "What is a vector, according to the computer science viewpoint?",
+        "reference": "Ordered list of numbers; length defines dimension."
+      },
+      {
+        "answer": "house features (square footage, price) with ordered numerical values",
+        "ideaId": "fNk_zzaMoSs:1",
+        "kind": "correct",
+        "ms": 0,
+        "question": "In analytics, what could a two-dimensional vector represent?",
+        "reference": "House features (square footage, price) with ordered numerical values.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "House features (square footage,",
+        "ideaId": "fNk_zzaMoSs:1",
+        "kind": "partly",
+        "ms": 2186,
+        "verdict": "partly",
+        "question": "In analytics, what could a two-dimensional vector represent?",
+        "reference": "House features (square footage, price) with ordered numerical values."
+      },
+      {
+        "answer": "Vectors are only defined by their length.",
+        "ideaId": "fNk_zzaMoSs:1",
+        "kind": "wrong",
+        "ms": 1885,
+        "verdict": "incorrect",
+        "question": "In analytics, what could a two-dimensional vector represent?",
+        "reference": "House features (square footage, price) with ordered numerical values."
+      },
+      {
+        "answer": "Vectors should first be visualized as arrows in space.",
+        "ideaId": "fNk_zzaMoSs:1",
+        "kind": "offtopic",
+        "ms": 2589,
+        "verdict": "incorrect",
+        "question": "In analytics, what could a two-dimensional vector represent?",
+        "reference": "House features (square footage, price) with ordered numerical values."
+      }
+    ]
+  },
+  "meta": {
+    "channel": "3Blue1Brown",
+    "lengthSeconds": 591,
+    "title": "Vectors | Chapter 1, Essence of linear algebra"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 2,
+        "explanation": "The video explicitly states that vectors are the foundational element of linear algebra.",
+        "id": "fNk_zzaMoSs:0",
+        "idea": "Vectors are the basic unit for understanding linear algebra.",
+        "options": [
+          "Vectors are unrelated to mathematical concepts.",
+          "Vectors are just complex numbers.",
+          "Vectors are the fundamental building block.",
+          "Vectors are a minor component of data analysis."
+        ],
+        "part": 0,
+        "question": "What role do vectors play in the structure of linear algebra?",
+        "quote": "The fundamental, root-of-it-all building block for linear algebra is the vector."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The video defines the computer science perspective as vectors being ordered lists.",
+        "id": "fNk_zzaMoSs:1",
+        "idea": "Vectors can be represented as lists of numbers, where the order matters.",
+        "options": [
+          "Vectors consist of ordered lists of numbers.",
+          "Vectors are only defined by their length.",
+          "Vectors are purely geometric shapes.",
+          "Vectors are always unordered lists."
+        ],
+        "part": 0,
+        "question": "According to the computer science viewpoint, what does a vector consist of?",
+        "quote": "The computer science perspective is that vectors are ordered lists of numbers."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The speaker recommends initially visualizing vectors as arrows, even before considering their numerical representation.",
+        "id": "fNk_zzaMoSs:2",
+        "idea": "Vectors should first be visualized as arrows in space.",
+        "options": [
+          "Focus solely on unit vectors.",
+          "Think of a vector as an arrow.",
+          "Prioritize algebraic manipulation over geometric intuition.",
+          "Consider vectors only as lists of numbers."
+        ],
+        "part": 0,
+        "question": "When approaching vector concepts, what’s the initial mental image to consider?",
+        "quote": "Whenever I introduce a new topic involving vectors, I want you to first think about an arrow."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 0,
+      "generated": 4,
+      "ms": {
+        "questions": 17813,
+        "topics": 1597,
+        "total": 19410
+      },
+      "promptTokens": [
+        2447
+      ],
+      "repairedQuotes": 0,
+      "target": 3
+    },
+    "summary": "This video introduces vectors as fundamental building blocks in linear algebra, conceived as ordered lists of numbers, visualized as arrows.",
+    "topics": [
+      "Linear Algebra",
+      "Mathematics"
+    ]
+  },
+  "startedAt": "2026-12-26T03:17:32.067Z",
+  "totalMs": 61250,
+  "transcript": {
+    "chars": 10174,
+    "estTokens": 2544,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 480,
+    "segments": 157,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "fNk_zzaMoSs",
+  "url": "https://www.youtube.com/watch?v=fNk_zzaMoSs"
+}

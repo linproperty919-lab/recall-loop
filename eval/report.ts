@@ -73,7 +73,7 @@ for (const r of records) {
       else lines.push(`   - _Model answer:_ ${it.reference}`);
     }
     lines.push('', '### Grader', '', '| Answer kind | Verdict | Answer | Feedback |', '|---|---|---|---|');
-    for (const g of r.extras.grader) lines.push(`| ${g.kind} | ${g.verdict} | ${g.answer.replace(/\|/g, '/')} | ${g.feedback.replace(/\|/g, '/')} |`);
+    for (const g of r.extras.grader) lines.push(`| ${g.kind} | ${g.verdict} | ${g.answer.replace(/\|/g, '/')} | ${(g.feedback ?? "").replace(/\|/g, '/')} |`);
     if (r.extras.feynman) {
       const f = r.extras.feynman;
       lines.push('', '### Feynman', '', `Explained ideas ${f.expected.map((i) => i + 1).join(', ')}. Nano: covered ${f.covered.map((i) => i + 1).join(', ') || 'none'}, partly ${f.partly.map((i) => i + 1).join(', ') || 'none'}. Follow-up: ${f.followUp}`);

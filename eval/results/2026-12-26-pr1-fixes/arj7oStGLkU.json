@@ -1,0 +1,125 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "TED",
+    "lengthSeconds": 844,
+    "title": "Inside the Mind of a Master Procrastinator | Tim Urban | TED"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 1,
+        "explanation": "The quote directly states the speaker had a hypothesis regarding neurological differences between procrastinators and others.",
+        "id": "arj7oStGLkU:0",
+        "idea": "Procrastinators may have different brain structures than non-procrastinators.",
+        "options": [
+          "Procrastination is solely a psychological condition.",
+          "Procrastinators' brains might be structurally different.",
+          "Procrastination stems from a lack of intelligence.",
+          "Procrastinators have stronger willpower compared to others."
+        ],
+        "part": 0,
+        "question": "What was the speaker's initial belief about the neurological differences between procrastinators and those who don't procrastinate?",
+        "quote": "Now, I had a hypothesis that the brains of procrastinators were actually different than the brains of other people."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The quote describes the Monkey as overriding the rational decision-maker's plans for productivity.",
+        "id": "arj7oStGLkU:1",
+        "idea": "The Instant Gratification Monkey interferes with rational decision-making.",
+        "options": [
+          "The Monkey disregards ethical concerns when present.",
+          "The Monkey avoids any activity without immediate reward.",
+          "The Monkey overrides decisions for productive actions.",
+          "The Monkey always supports long-term goals effectively."
+        ],
+        "part": 0,
+        "question": "How does the Instant Gratification Monkey typically influence a procrastinator's actions when a productive task is considered?",
+        "quote": "The Rational Decision-Maker will make the rational decision to do something productive, but the Monkey doesn't like that plan, so he actually takes the wheel."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The quote highlights that long-term procrastination's impact isn't limited to specific tasks or deadlines.",
+        "id": "arj7oStGLkU:2",
+        "idea": "Long-term procrastination has far-reaching negative consequences.",
+        "options": [
+          "Long-term procrastination only affects career success.",
+          "Long-term procrastination requires strict time management.",
+          "Long-term procrastination has no noticeable consequences.",
+          "Long-term procrastination affects life beyond deadlines."
+        ],
+        "part": 0,
+        "question": "What is a significant distinction of long-term procrastination compared to deadline-driven procrastination?",
+        "quote": "the effects of procrastination, they're not contained; they just extend outward forever."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The quote clarifies that the Panic Monster is dormant but activated by impending deadlines.",
+        "id": "arj7oStGLkU:3",
+        "idea": "The Panic Monster emerges primarily when deadlines approach.",
+        "options": [
+          "The Panic Monster manifests during periods of high confidence.",
+          "The Panic Monster intervenes at random times.",
+          "The Panic Monster activates near deadlines.",
+          "The Panic Monster comes alive with increased free time."
+        ],
+        "part": 0,
+        "question": "Under what circumstance does the Panic Monster typically become active?",
+        "quote": "The Panic Monster is dormant most of the time, but he suddenly wakes up anytime a deadline gets too close."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The quote articulates how long-term procrastination can lead to a sense of being disconnected from one's own life's journey.",
+        "id": "arj7oStGLkU:4",
+        "idea": "Long-term procrastination can lead to feelings of detachment from one's own life.",
+        "options": [
+          "Long-term procrastination leads to increased social engagement.",
+          "Long-term procrastination enhances a feeling of purpose.",
+          "It causes feelings of detachment from one's own life.",
+          "Long-term procrastination increases empathy towards others."
+        ],
+        "part": 0,
+        "question": "How does long-term procrastination manifest emotionally?",
+        "quote": "And I thought, that's why those people are emailing, and that's why they're in such a bad place. It's not that they're cramming for some project; it's that long-term procrastination has made them feel like a spectator, at times, in their own lives."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 0,
+      "generated": 6,
+      "ms": {
+        "questions": 37990,
+        "topics": 1572,
+        "total": 39562
+      },
+      "promptTokens": [
+        3287
+      ],
+      "repairedQuotes": 1,
+      "target": 5
+    },
+    "summary": "The video explains the neurological reasons behind procrastination, differentiating between types and their emotional consequences.",
+    "topics": [
+      "Psychology",
+      "Habits"
+    ]
+  },
+  "startedAt": "2026-12-26T03:13:05.657Z",
+  "totalMs": 40349,
+  "transcript": {
+    "chars": 12671,
+    "estTokens": 3168,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 379,
+    "segments": 315,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "arj7oStGLkU",
+  "url": "https://www.youtube.com/watch?v=arj7oStGLkU"
+}
