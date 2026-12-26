@@ -1,0 +1,360 @@
+{
+  "availability": "available",
+  "extras": {
+    "errors": [],
+    "feynman": {
+      "covered": [
+        1,
+        2
+      ],
+      "expected": [
+        0,
+        2
+      ],
+      "followUp": "Could you elaborate on how acknowledging mortality helped Steve Jobs prioritize what was important?",
+      "mistakes": [],
+      "ms": 2815,
+      "partly": [
+        0,
+        3,
+        4
+      ]
+    },
+    "fresh": [
+      {
+        "ideaId": "UF8uR6Z6KLc:0",
+        "box": 0,
+        "ms": 3850,
+        "item": {
+          "answerIndex": 0,
+          "explanation": "The video explicitly states that he dropped out of Reed College but eventually did attend college, indicating a delayed start compared to typical paths.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "UF8uR6Z6KLc:0",
+          "kind": "choice",
+          "options": [
+            "He started college later than most.",
+            "He pursued a different type of training.",
+            "He attended a trade school after high school.",
+            "He did not pursue higher education."
+          ],
+          "question": "How did the individual eventually pursue higher education?",
+          "quote": "Truth be told I never graduated from college..."
+        }
+      },
+      {
+        "ideaId": "UF8uR6Z6KLc:0",
+        "box": 2,
+        "ms": 1868,
+        "item": {
+          "format": "short",
+          "ideaId": "UF8uR6Z6KLc:0",
+          "kind": "open",
+          "question": "What motivated the biological mother to arrange adoption by college graduates?",
+          "reference": "She strongly felt he should be adopted by college graduates.",
+          "quote": "Truth be told I never graduated from college..."
+        }
+      },
+      {
+        "ideaId": "UF8uR6Z6KLc:0",
+        "box": 3,
+        "ms": 2314,
+        "item": {
+          "format": "explain",
+          "ideaId": "UF8uR6Z6KLc:0",
+          "kind": "open",
+          "question": "Why might not following a traditional educational path be advantageous?",
+          "reference": "Sometimes, unconventional experiences can lead to unique perspectives and opportunities that traditional education might miss; taking a different route allows for unexpected learning and growth.",
+          "quote": "Truth be told I never graduated from college..."
+        }
+      },
+      {
+        "ideaId": "UF8uR6Z6KLc:0",
+        "box": 4,
+        "ms": 4785,
+        "item": {
+          "answerIndex": 0,
+          "explanation": "The artist's success parallels the speaker's journey, showing that deviating from a traditional path can be beneficial.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "UF8uR6Z6KLc:0",
+          "kind": "choice",
+          "options": [
+            "Sometimes unconventional paths lead to great success.",
+            "College is guaranteed to lead to prosperity.",
+            "Success requires formal schooling always.",
+            "Traditional education isn't valuable."
+          ],
+          "question": "A talented artist felt stifled by traditional art school and left after a few months to pursue independent projects. Later, they achieved significant success by developing a unique, unconventional style. How does this situation relate to the speaker's early experience with higher education?",
+          "quote": "Truth be told I never graduated from college..."
+        }
+      },
+      {
+        "ideaId": "UF8uR6Z6KLc:1",
+        "box": 0,
+        "ms": 3776,
+        "item": {
+          "answerIndex": 3,
+          "explanation": "The phrase encourages continuous seeking of knowledge and a willingness to challenge existing norms; not simply being ambitious or naive.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "UF8uR6Z6KLc:1",
+          "kind": "choice",
+          "options": [
+            "Follow conventional wisdom and adhere to societal norms.",
+            "Focus solely on practical skills and career advancement.",
+            "Be content with existing knowledge and established practices.",
+            "Maintain a thirst for learning and embrace unconventional ideas."
+          ],
+          "question": "What does it mean to 'stay hungry' and 'stay foolish'?",
+          "quote": "\"Stay Hungry. Stay Foolish.\""
+        }
+      },
+      {
+        "ideaId": "UF8uR6Z6KLc:1",
+        "box": 2,
+        "ms": 1827,
+        "item": {
+          "format": "short",
+          "ideaId": "UF8uR6Z6KLc:1",
+          "kind": "open",
+          "question": "What qualities does the advice \"Stay Hungry. Stay Foolish.\" encourage?",
+          "reference": "Curiosity & open-mindedness amidst challenges.",
+          "quote": "\"Stay Hungry. Stay Foolish.\""
+        }
+      },
+      {
+        "ideaId": "UF8uR6Z6KLc:1",
+        "box": 3,
+        "ms": 3038,
+        "item": {
+          "format": "explain",
+          "ideaId": "UF8uR6Z6KLc:1",
+          "kind": "open",
+          "question": "Why might the advice to 'Stay Hungry. Stay Foolish' be beneficial throughout one's life, rather than just during a specific phase?",
+          "reference": "Maintaining a sense of hunger encourages continuous learning and a desire to explore new things, while remaining foolish implies a willingness to take risks and not be afraid of making mistakes – both crucial for growth and innovation.",
+          "quote": "\"Stay Hungry. Stay Foolish.\""
+        }
+      },
+      {
+        "ideaId": "UF8uR6Z6KLc:1",
+        "box": 4,
+        "ms": 4417,
+        "item": {
+          "answerIndex": 1,
+          "explanation": "Staying hungry and foolish means maintaining a thirst for learning and a willingness to explore new ideas, even if they seem unconventional.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "UF8uR6Z6KLc:1",
+          "kind": "choice",
+          "options": [
+            "Curiosity fosters innovation and discovery.",
+            "Embracing new challenges and unconventional approaches.",
+            "Learning continually fuels problem-solving ability.",
+            "Experimentation unlocks creative solutions."
+          ],
+          "question": "A software developer is presented with a new programming language. Instead of sticking with familiar methods, they decide to explore its unique features and experiment with unconventional approaches. How does this action align with the idea of staying hungry and foolish?",
+          "quote": "\"Stay Hungry. Stay Foolish.\""
+        }
+      }
+    ],
+    "grader": [
+      {
+        "answer": "she strongly felt he should be adopted by college graduates",
+        "ideaId": "UF8uR6Z6KLc:0",
+        "kind": "correct",
+        "ms": 0,
+        "question": "What motivated the biological mother to arrange adoption by college graduates?",
+        "reference": "She strongly felt he should be adopted by college graduates.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "She strongly felt he",
+        "ideaId": "UF8uR6Z6KLc:0",
+        "kind": "partly",
+        "ms": 2320,
+        "verdict": "partly",
+        "question": "What motivated the biological mother to arrange adoption by college graduates?",
+        "reference": "She strongly felt he should be adopted by college graduates."
+      },
+      {
+        "answer": "He skipped college entirely and focused on vocational training later.",
+        "ideaId": "UF8uR6Z6KLc:0",
+        "kind": "wrong",
+        "ms": 1841,
+        "verdict": "correct",
+        "question": "What motivated the biological mother to arrange adoption by college graduates?",
+        "reference": "She strongly felt he should be adopted by college graduates."
+      },
+      {
+        "answer": "Authenticity and following one's own path are critical for a fulfilling life.",
+        "ideaId": "UF8uR6Z6KLc:0",
+        "kind": "offtopic",
+        "ms": 1991,
+        "verdict": "incorrect",
+        "question": "What motivated the biological mother to arrange adoption by college graduates?",
+        "reference": "She strongly felt he should be adopted by college graduates."
+      },
+      {
+        "answer": "curiosity & open-mindedness amidst challenges",
+        "ideaId": "UF8uR6Z6KLc:1",
+        "kind": "correct",
+        "ms": 0,
+        "question": "What qualities does the advice \"Stay Hungry. Stay Foolish.\" encourage?",
+        "reference": "Curiosity & open-mindedness amidst challenges.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "Curiosity &",
+        "ideaId": "UF8uR6Z6KLc:1",
+        "kind": "partly",
+        "ms": 2196,
+        "verdict": "partly",
+        "question": "What qualities does the advice \"Stay Hungry. Stay Foolish.\" encourage?",
+        "reference": "Curiosity & open-mindedness amidst challenges."
+      },
+      {
+        "answer": "Prioritize following societal norms and expectations.",
+        "ideaId": "UF8uR6Z6KLc:1",
+        "kind": "wrong",
+        "ms": 1950,
+        "verdict": "incorrect",
+        "question": "What qualities does the advice \"Stay Hungry. Stay Foolish.\" encourage?",
+        "reference": "Curiosity & open-mindedness amidst challenges."
+      },
+      {
+        "answer": "Authenticity and following one's own path are critical for a fulfilling life.",
+        "ideaId": "UF8uR6Z6KLc:1",
+        "kind": "offtopic",
+        "ms": 2618,
+        "verdict": "partly",
+        "question": "What qualities does the advice \"Stay Hungry. Stay Foolish.\" encourage?",
+        "reference": "Curiosity & open-mindedness amidst challenges."
+      }
+    ]
+  },
+  "meta": {
+    "channel": "Stanford",
+    "lengthSeconds": 904,
+    "title": "Steve Jobs' 2005 Stanford Commencement Address"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 3,
+        "explanation": "The quote describes the speaker's decision to drop out but continue learning, highlighting a non-traditional educational approach.",
+        "id": "UF8uR6Z6KLc:0",
+        "idea": "The speaker didn't follow a traditional path to higher education.",
+        "options": [
+          "He skipped college entirely and focused on vocational training later.",
+          "He completed college, then pursued advanced studies abroad.",
+          "He excelled in college but opted for a career path immediately.",
+          "He dropped out of college but continued learning independently which proved invaluable."
+        ],
+        "part": 0,
+        "question": "What detour did the speaker take in his pursuit of higher education, and how did this early experience impact his later perspective?",
+        "quote": "Truth be told I never graduated from college..."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "These words represent intellectual curiosity and a willingness to challenge established norms, qualities the speaker advocates.",
+        "id": "UF8uR6Z6KLc:1",
+        "idea": "Continuous learning and intellectual curiosity are vital throughout life.",
+        "options": [
+          "Prioritize following societal norms and expectations.",
+          "It urged graduates to remain curious and unconventional; a philosophy championed by the speaker.",
+          "Embrace complacency and stick to familiar paths.",
+          "Focus solely on achieving practical skills."
+        ],
+        "part": 0,
+        "question": "What advice did Stewart Brand offer as a final message to the graduating class, and how does this resonate with the speaker's philosophy?",
+        "quote": "\"Stay Hungry. Stay Foolish.\""
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The quote highlights mortality as a motivator for aligning actions with core values and passions.",
+        "id": "UF8uR6Z6KLc:2",
+        "idea": "Acknowledging mortality helps prioritize what is truly important in life.",
+        "options": [
+          "Considering societal expectations offers clarity.",
+          "Prioritizing material possessions offers clarity.",
+          "Considering death clarifies priorities by diminishing superficial concerns.",
+          "Focusing on achievements provides clarity."
+        ],
+        "part": 0,
+        "question": "What does the speaker suggest is a helpful tool for making important life decisions, and why does this perspective offer clarity?",
+        "quote": "If you live each day as if it was your last, someday you'll most certainly be right."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The speaker explains getting fired as liberating and enabling new creative directions.",
+        "id": "UF8uR6Z6KLc:3",
+        "idea": "Setbacks can lead to new opportunities and periods of growth.",
+        "options": [
+          "Being fired halted all future accomplishments.",
+          "Being fired freed him to explore new ventures and innovative ideas.",
+          "Remaining at Apple would have ensured continued success.",
+          "Every failure is detrimental and irreversible."
+        ],
+        "part": 0,
+        "question": "How did the speaker's experience of being fired from Apple ultimately contribute to his subsequent successes, like NeXT and Pixar?",
+        "quote": "The turn of events at Apple had not changed that"
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "This quote addresses the importance of autonomy and living authentically, even if it deviates from expectations.",
+        "id": "UF8uR6Z6KLc:4",
+        "idea": "Authenticity and following one's own path are critical for a fulfilling life.",
+        "options": [
+          "1.  Embrace conformity to societal expectations as a path to fulfillment.",
+          "2.  Seek external validation while prioritizing the approval of everyone around you.",
+          "He urges individuals not to live based on others' expectations; focus on their intuition.",
+          "3.  Avoid intuition and instead consistently adhere to already established norms."
+        ],
+        "part": 0,
+        "question": "What warning does the speaker give concerning not fulfilling oneself, and what actions does he encourage individuals to embrace?",
+        "quote": "Your time is limited, so don't waste it living someone else's life."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {
+        "quote-not-found": 1
+      },
+      "errors": [],
+      "fixedDistractors": 2,
+      "generated": 6,
+      "ms": {
+        "questions": 36205,
+        "topics": 1735,
+        "total": 37940
+      },
+      "promptTokens": [
+        3017
+      ],
+      "repairedQuotes": 2,
+      "target": 5
+    },
+    "summary": "Pursuing passions and staying curious are key to a meaningful life, even amidst setbacks.",
+    "topics": [
+      "Self-discovery",
+      "Innovation"
+    ]
+  },
+  "startedAt": "2026-12-26T03:04:39.679Z",
+  "totalMs": 80607,
+  "transcript": {
+    "chars": 12131,
+    "estTokens": 3033,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 391,
+    "segments": 244,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "UF8uR6Z6KLc",
+  "url": "https://www.youtube.com/watch?v=UF8uR6Z6KLc"
+}

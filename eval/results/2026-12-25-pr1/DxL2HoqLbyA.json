@@ -1,0 +1,417 @@
+{
+  "availability": "available",
+  "extras": {
+    "errors": [],
+    "feynman": {
+      "covered": [
+        0,
+        2
+      ],
+      "expected": [
+        0,
+        2
+      ],
+      "followUp": "How does the concept of entropy relate to the eventual fate of stars?",
+      "mistakes": [],
+      "ms": 2761,
+      "partly": [
+        1
+      ]
+    },
+    "fresh": [
+      {
+        "ideaId": "DxL2HoqLbyA:0",
+        "box": 0,
+        "ms": 3345,
+        "item": {
+          "answerIndex": 1,
+          "explanation": "The video explicitly states that energy becomes less usable as it spreads out, making this the correct response.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "DxL2HoqLbyA:0",
+          "kind": "choice",
+          "options": [
+            "It remains perfectly useful.",
+            "It becomes less usable.",
+            "It becomes more powerful.",
+            "It becomes easier to recover."
+          ],
+          "question": "What happens to energy as it spreads out?",
+          "quote": "Energy is most usable when it is concentrated and less usable when it's spread out."
+        }
+      },
+      {
+        "ideaId": "DxL2HoqLbyA:0",
+        "box": 2,
+        "ms": 1712,
+        "item": {
+          "format": "short",
+          "ideaId": "DxL2HoqLbyA:0",
+          "kind": "open",
+          "question": "What happens to energy as it spreads?",
+          "reference": "It becomes less usable; entropy increases over time.",
+          "quote": "Energy is most usable when it is concentrated and less usable when it's spread out."
+        }
+      },
+      {
+        "ideaId": "DxL2HoqLbyA:0",
+        "box": 3,
+        "ms": 2557,
+        "item": {
+          "format": "explain",
+          "ideaId": "DxL2HoqLbyA:0",
+          "kind": "open",
+          "question": "Why does energy become less usable as it disperses?",
+          "reference": "When energy spreads out, it becomes harder to recapture and utilize it for work because it's distributed over a larger area, making it impossible to gather back into a usable form.",
+          "quote": "Energy is most usable when it is concentrated and less usable when it's spread out."
+        }
+      },
+      {
+        "ideaId": "DxL2HoqLbyA:0",
+        "box": 4,
+        "ms": 3907,
+        "item": {
+          "answerIndex": 0,
+          "explanation": "As energy spreads out as heat, it becomes less available to perform work like producing light.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "DxL2HoqLbyA:0",
+          "kind": "choice",
+          "options": [
+            "Energy is becoming less useful.",
+            "Energy is being conserved.",
+            "The energy is changing form.",
+            "Energy is being destroyed."
+          ],
+          "question": "A battery powers a flashlight. If the flashlight's light becomes dimmer over time due to heat buildup within the battery, what is happening to the energy it produces?",
+          "quote": "Energy is most usable when it is concentrated and less usable when it's spread out."
+        }
+      },
+      {
+        "ideaId": "DxL2HoqLbyA:1",
+        "box": 0,
+        "ms": 3612,
+        "item": {
+          "answerIndex": 0,
+          "explanation": "The core idea is that energy naturally moves towards a more dispersed state within a closed system, decreasing its usable form.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "DxL2HoqLbyA:1",
+          "kind": "choice",
+          "options": [
+            "Energy tends to spread out over time.",
+            "Usable energy increases over time.",
+            "Energy remains constant in form.",
+            "Energy becomes more concentrated."
+          ],
+          "question": "According to the concept, what happens to energy in a closed system?",
+          "quote": "First, the energy of the universe is constant. And second, the entropy of the universe tends to a maximum."
+        }
+      },
+      {
+        "ideaId": "DxL2HoqLbyA:1",
+        "box": 2,
+        "ms": 1716,
+        "item": {
+          "format": "short",
+          "ideaId": "DxL2HoqLbyA:1",
+          "kind": "open",
+          "question": "Give an example of energy spreading out.",
+          "reference": "Gas expanding to fill a container is an example.",
+          "quote": "First, the energy of the universe is constant. And second, the entropy of the universe tends to a maximum."
+        }
+      },
+      {
+        "ideaId": "DxL2HoqLbyA:1",
+        "box": 3,
+        "ms": 2771,
+        "item": {
+          "format": "explain",
+          "ideaId": "DxL2HoqLbyA:1",
+          "kind": "open",
+          "question": "Why does energy in a closed system tend to spread out over time, according to the concepts discussed?",
+          "reference": "Energy spreads out over time because the universe's total energy is constant, but its usable form decreases; energy becomes less concentrated and more dispersed, resulting in an increase in entropy.",
+          "quote": "First, the energy of the universe is constant. And second, the entropy of the universe tends to a maximum."
+        }
+      },
+      {
+        "ideaId": "DxL2HoqLbyA:1",
+        "box": 4,
+        "ms": 3819,
+        "item": {
+          "answerIndex": 3,
+          "explanation": "Entropy, or the dispersal of energy, always increases in a closed system like a refrigerator over time.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "DxL2HoqLbyA:1",
+          "kind": "choice",
+          "options": [
+            "Energy becomes perfectly conserved.",
+            "The refrigerator releases excess energy.",
+            "Energy is concentrated, becoming more usable.",
+            "Energy spreads out, becoming less usable."
+          ],
+          "question": "A refrigerator is left running. Over time, what happens to the energy within the refrigerator and its surroundings?",
+          "quote": "First, the energy of the universe is constant. And second, the entropy of the universe tends to a maximum."
+        }
+      }
+    ],
+    "grader": [
+      {
+        "answer": "it becomes less usable; entropy increases over time",
+        "ideaId": "DxL2HoqLbyA:0",
+        "kind": "correct",
+        "ms": 0,
+        "question": "What happens to energy as it spreads?",
+        "reference": "It becomes less usable; entropy increases over time.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "It becomes less usable;",
+        "ideaId": "DxL2HoqLbyA:0",
+        "kind": "partly",
+        "ms": 1546,
+        "verdict": "correct",
+        "question": "What happens to energy as it spreads?",
+        "reference": "It becomes less usable; entropy increases over time."
+      },
+      {
+        "answer": "Energy becomes more useful.",
+        "ideaId": "DxL2HoqLbyA:0",
+        "kind": "wrong",
+        "ms": 1860,
+        "verdict": "incorrect",
+        "question": "What happens to energy as it spreads?",
+        "reference": "It becomes less usable; entropy increases over time."
+      },
+      {
+        "answer": "The entropy of the universe has increased significantly since the Big Bang.",
+        "ideaId": "DxL2HoqLbyA:0",
+        "kind": "offtopic",
+        "ms": 1833,
+        "verdict": "incorrect",
+        "question": "What happens to energy as it spreads?",
+        "reference": "It becomes less usable; entropy increases over time."
+      },
+      {
+        "answer": "gas expanding to fill a container is an example",
+        "ideaId": "DxL2HoqLbyA:1",
+        "kind": "correct",
+        "ms": 0,
+        "question": "Give an example of energy spreading out.",
+        "reference": "Gas expanding to fill a container is an example.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "Gas expanding to fill",
+        "ideaId": "DxL2HoqLbyA:1",
+        "kind": "partly",
+        "ms": 2166,
+        "verdict": "partly",
+        "question": "Give an example of energy spreading out.",
+        "reference": "Gas expanding to fill a container is an example."
+      },
+      {
+        "answer": "Entropy fluctuates randomly.",
+        "ideaId": "DxL2HoqLbyA:1",
+        "kind": "wrong",
+        "ms": 2336,
+        "verdict": "incorrect",
+        "question": "Give an example of energy spreading out.",
+        "reference": "Gas expanding to fill a container is an example."
+      },
+      {
+        "answer": "The entropy of the universe has increased significantly since the Big Bang.",
+        "ideaId": "DxL2HoqLbyA:1",
+        "kind": "offtopic",
+        "ms": 2512,
+        "verdict": "correct",
+        "question": "Give an example of energy spreading out.",
+        "reference": "Gas expanding to fill a container is an example."
+      }
+    ]
+  },
+  "meta": {
+    "channel": "Veritasium",
+    "lengthSeconds": 1634,
+    "title": "The Most Misunderstood Concept in Physics"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 2,
+        "explanation": "The video explains that spread-out energy is less available to do work, decreasing its usefulness.",
+        "id": "DxL2HoqLbyA:0",
+        "idea": "Energy becomes less usable as it spreads out.",
+        "options": [
+          "Energy becomes more useful.",
+          "Energy never becomes unusable.",
+          "Energy becomes less usable.",
+          "Energy remains unchanged."
+        ],
+        "part": 0,
+        "question": "What happens to the usefulness of energy when it dissipates into the environment?",
+        "quote": "Energy is most usable when it is concentrated and less usable when it's spread out."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "Boltzmann's Law states entropy increases over time due to the higher probability of dispersed states.",
+        "id": "DxL2HoqLbyA:1",
+        "idea": "Energy in a closed system tends toward increased disorder or spread-out form.",
+        "options": [
+          "Entropy tends toward a maximum.",
+          "Entropy fluctuates randomly.",
+          "Entropy decreases over time.",
+          "Entropy remains unchanged."
+        ],
+        "part": 0,
+        "question": "What is the overall trend of entropy in a closed system over time?",
+        "quote": "First, the energy of the universe is constant. And second, the entropy of the universe tends to a maximum."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "Carnot's engine efficiency hinges on the temperature difference between its hot and cold reservoirs.",
+        "id": "DxL2HoqLbyA:2",
+        "idea": "Heat engine efficiency is determined by hot and cold side temperatures.",
+        "options": [
+          "Hot and cold side temperature differences.",
+          "The flywheel's speed.",
+          "Engine materials and design.",
+          "The amount of fuel used."
+        ],
+        "part": 0,
+        "question": "What is the primary factor governing the efficiency of a theoretical heat engine?",
+        "quote": "The efficiency of an ideal heat engine doesn't depend on the materials or the design of the engine, but fundamentally on the temperatures of the hot and cold sides."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The probability of a spontaneously occurring heat flow from cold to hot decreases as the system scales up.",
+        "id": "DxL2HoqLbyA:3",
+        "idea": "Heat flow from cold to hot is improbable due to statistical mechanics.",
+        "options": [
+          "Heat transfer is always directed to the colder region.",
+          "It's statistically improbable due to the number of possible configurations.",
+          "It's violated by the laws of physics.",
+          "There is sufficient energy in the colder object."
+        ],
+        "part": 0,
+        "question": "Why is it rare to observe heat flowing spontaneously from a cold object to a hot object?",
+        "quote": "So, why don't we observe this happening around us? Well, watch what happens as we increase the number of atoms to 80 per bar"
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "Clausius' laws are fundamental to understanding energy conservation coupled with the tendency toward increasing randomness.",
+        "id": "DxL2HoqLbyA:4",
+        "idea": "The laws of thermodynamics describe the conservation of energy and increasing disorder.",
+        "options": [
+          "Energy and entropy are inversely proportional.",
+          "Energy is destroyed, entropy remains constant.",
+          "Energy remains constant, while entropy increases.",
+          "Entropy never increases, energy remains constant."
+        ],
+        "part": 0,
+        "question": "What fundamental principle governs the first two laws of thermodynamics?",
+        "quote": "In 1865, Clausius summarizes the first two laws of thermodynamics like this. First, the energy of the universe is constant. And second, the entropy of the universe tends to a maximum."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The quote states that life needs both focused energy and a way to release the dissipated energy, implying a balance between these factors.",
+        "id": "DxL2HoqLbyA:5",
+        "idea": "Life requires a continuous flow of concentrated energy managed to avoid complete dispersal.",
+        "options": [
+          "Effective waste decomposition strategies for sustainability.",
+          "A concentrated energy source and a mechanism for dissipating energy.",
+          "A specific atmospheric composition with trace elements.",
+          "Consistent magnetic field strength for energy regulation."
+        ],
+        "part": 1,
+        "question": "What is essential for sustaining life on Earth, according to the discussion?",
+        "quote": "Without a source of concentrated energy and a way to discard the spread out energy, life on earth would not be possible."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The quote directly states that a closed universe would lead to eventual decay and mixing of everything, ultimately stopping life's development.",
+        "id": "DxL2HoqLbyA:6",
+        "idea": "A closed universe would lead to the eventual cessation of life due to energy dispersal.",
+        "options": [
+          "Complex life would evolve quickly and abundantly.",
+          "The universe would remain stable forever.",
+          "Life would adapt to any environmental change.",
+          "All life would cease due to energy spreading out."
+        ],
+        "part": 1,
+        "question": "How would a closed universe affect the possibility of life and complexity?",
+        "quote": "if the earth were a closed system, the energy would spread out completely, meaning, all life would cease, everything would decay and mix, and eventually, reach the same temperature."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The quote explains that gravity acts to clump matter together, which reduces entropy and creates unlikely, but stabilized, structures.",
+        "id": "DxL2HoqLbyA:7",
+        "idea": "Gravity plays a key role in creating low entropy structures from dispersed matter.",
+        "options": [
+          "The universe inherently rejects uniformity.",
+          "Gravity clumps matter together, creating low entropy.",
+          "Energy is constantly seeking dispersal.",
+          "There's no mechanism for matter to clump."
+        ],
+        "part": 1,
+        "question": "Why is the uniform dispersal of matter unlikely in the universe?",
+        "quote": "Gravity tends to clump matter together. So taking gravity into account, having matter all spread out like this, would be an extremely unlikely state, and that is why it's low entropy."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The quote contrasts the early universe entropy (10^88) with the current entropy of stars and galaxies (9.5 x 10^80), illustrating an increase.",
+        "id": "DxL2HoqLbyA:8",
+        "idea": "The entropy of the universe has increased significantly since the Big Bang.",
+        "options": [
+          "The entropy has remained relatively constant.",
+          "The entropy is impossible to measure accurately.",
+          "The entropy of the universe has greatly increased.",
+          "The amount of entropy has decreased significantly."
+        ],
+        "part": 1,
+        "question": "Compared to the early universe, how has the amount of entropy changed?",
+        "quote": "The universe started with around 10 to the 88 Boltzmann constants worth of entropy. Nowadays, all the stars in the observable universe have about 9.5 times 10 to the 80."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 2,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 1,
+      "generated": 12,
+      "ms": {
+        "questions": 66736,
+        "topics": 2018,
+        "total": 68754
+      },
+      "promptTokens": [
+        3124,
+        2615
+      ],
+      "repairedQuotes": 4,
+      "target": 9
+    },
+    "summary": "The video explains how energy loss increases entropy, the limitations of heat engines, and the implications of thermodynamics for the universe and life.",
+    "topics": [
+      "Thermodynamics",
+      "Cosmology"
+    ]
+  },
+  "startedAt": "2026-12-26T02:44:15.042Z",
+  "totalMs": 108212,
+  "transcript": {
+    "chars": 23472,
+    "estTokens": 5868,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 393,
+    "segments": 566,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "DxL2HoqLbyA",
+  "url": "https://www.youtube.com/watch?v=DxL2HoqLbyA"
+}

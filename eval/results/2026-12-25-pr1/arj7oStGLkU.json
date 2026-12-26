@@ -1,0 +1,65 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "TED",
+    "lengthSeconds": 844,
+    "title": "Inside the Mind of a Master Procrastinator | Tim Urban | TED"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 3,
+        "explanation": "The correct answer highlights the contrasted approach, where regular students manage time, while procrastinators delay work.",
+        "id": "arj7oStGLkU:0",
+        "idea": "Normal students tend to work on assignments gradually, planning their time effectively.",
+        "options": [
+          "Prioritizing enjoyable tasks over assigned ones.",
+          "Focusing solely on deadlines rather than content.",
+          "Starting with the most difficult parts to ensure quick completion.",
+          "Gradual work and planning, leading to a more balanced workload."
+        ],
+        "part": 0,
+        "question": "What is a typical approach to completing a school paper, contrasting with the procrastinator's method?",
+        "quote": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like"
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 0,
+      "generated": 1,
+      "ms": {
+        "questions": 74887,
+        "topics": 1540,
+        "total": 76427
+      },
+      "promptTokens": [
+        3287
+      ],
+      "repairedQuotes": 1,
+      "target": 5
+    },
+    "summary": "Procrastination is often driven by an inability to accurately estimate time and a fear of early success or failure.",
+    "topics": [
+      "Psychology",
+      "Productivity"
+    ]
+  },
+  "startedAt": "2026-12-26T02:49:07.829Z",
+  "totalMs": 77357,
+  "transcript": {
+    "chars": 12671,
+    "estTokens": 3168,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 398,
+    "segments": 315,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "arj7oStGLkU",
+  "url": "https://www.youtube.com/watch?v=arj7oStGLkU"
+}

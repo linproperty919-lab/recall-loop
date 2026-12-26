@@ -1,0 +1,157 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "TED",
+    "lengthSeconds": 1236,
+    "title": "The best stats you've ever seen | Hans Rosling"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 0,
+        "explanation": "The speaker's study revealed that even those with extensive knowledge in one area did not inherently understand fundamental concepts.",
+        "id": "hVimVzgtD6w:0",
+        "idea": "Even experts in their field may not understand basic concepts.",
+        "options": [
+          "Doctors showed less understanding than chimpanzees.",
+          "Professors struggled with complex statistical models.",
+          "Doctors were highly knowledgeable about medical advancements.",
+          "Experts could not grasp simple data interpretation."
+        ],
+        "part": 0,
+        "question": "What did the speaker discover about the understanding of global development among experts in medicine?",
+        "quote": "ideas I did also an unfair unethical study of the professors of the Karolinska Institute that hands out the Nobel Prize in medicine and they are on par with the"
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The speaker argues that the division into 'developed' and 'developing' is an oversimplification and doesn't accurately reflect global realities.",
+        "id": "hVimVzgtD6w:1",
+        "idea": "The idea of distinct 'developing' and 'developed' countries is inaccurate.",
+        "options": [
+          "It accurately describes varying levels of societal progress.",
+          "It's an inaccurate categorization of nations.",
+          "It reflects historical disparities in economic development.",
+          "It highlights distinct stages of industrialization."
+        ],
+        "part": 0,
+        "question": "What is fundamentally flawed about the concept of 'developing countries'?",
+        "quote": "The concept developing countries is extremely doubtful."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The speaker notes a substantial shift where more people are escaping poverty in Asia, impacting global wealth distribution.",
+        "id": "hVimVzgtD6w:2",
+        "idea": "Global income distribution is shifting significantly, especially in Asia.",
+        "options": [
+          "Developed economies are shrinking in relative size.",
+          "Income is increasingly concentrated in Asia.",
+          "Income disparities remain relatively stable.",
+          "Wealth is becoming more evenly distributed globally."
+        ],
+        "part": 0,
+        "question": "What major shift in global income distribution did the speaker observe?",
+        "quote": "We have a completely new world."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The speaker emphasizes that effective solutions need to be tailored to individual countries and their specific situations.",
+        "id": "hVimVzgtD6w:3",
+        "idea": "Solutions for development must account for specific local conditions.",
+        "options": [
+          "They consistently fail due to political resistance.",
+          "They lack necessary technological advancements.",
+          "They are based on outdated economic models.",
+          "They don't consider local contexts."
+        ],
+        "part": 0,
+        "question": "Why are generic solutions for global development often ineffective?",
+        "quote": "The improvement of the world must be highly contextualized and it's not relevant to have it on regional level."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The comparison reveals China's economic growth has led to a widening gap in income inequality.",
+        "id": "hVimVzgtD6w:4",
+        "idea": "Economic changes drastically alter global income distribution patterns.",
+        "options": [
+          "Income discrepancies narrowed between both countries.",
+          "China's income distribution has widened significantly.",
+          "China's income distribution remained relatively stable.",
+          "The United States' distribution became more unequal."
+        ],
+        "part": 0,
+        "question": "What significant change is evident in the income distribution comparison of China and the United States from 1970 to the present?",
+        "quote": "The income distribution of China 1970 this is the income distribution of the United States 1970 almost no overlap."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The speaker contrasts the progress of Uganda with South Korea, indicating a comparable level of advancement relative to their starting points.",
+        "id": "hVimVzgtD6w:5",
+        "idea": "Countries can experience rapid development at different paces.",
+        "options": [
+          "South Korea developed faster than Uganda.",
+          "Uganda has developed at a similar pace.",
+          "Uganda lags behind South Korea's development.",
+          "Uganda’s progress is qualitatively different."
+        ],
+        "part": 0,
+        "question": "How does the speaker describe Uganda's development trajectory compared to South Korea's in 1960?",
+        "quote": "look here we can see that Uganda that today is where South Korea was 1960"
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The speaker discusses Mao's initial focus on health followed by Deng Xiaoping's reforms, highlighting the role of political decisions in China's transformation.",
+        "id": "hVimVzgtD6w:6",
+        "idea": "Political and economic shifts significantly influence national development.",
+        "options": [
+          "Political changes and economic reforms propelled China forward.",
+          "Environmental policies limited China’s industrial possibilities.",
+          "Stable political systems hindered China's growth.",
+          "Military conflicts stalled China's advancement."
+        ],
+        "part": 0,
+        "question": "What pivotal historical events influenced China's progress between 1960 and the present?",
+        "quote": "at it how it looks the world in 1960 it starts to move 1960 this is mouths a tomb he brought health to China and then he died and then thanks your ping came and brought money to China and brought them into the mainstream again"
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {
+        "quote-not-found": 1
+      },
+      "errors": [],
+      "fixedDistractors": 0,
+      "generated": 8,
+      "ms": {
+        "questions": 57210,
+        "topics": 2135,
+        "total": 59345
+      },
+      "promptTokens": [
+        3810
+      ],
+      "repairedQuotes": 3,
+      "target": 7
+    },
+    "summary": "Hans Rosling argues that our understanding of global development is often inaccurate due to flawed categorization and a lack of consideration for local contexts, highlighting Asia's growing economic influence.",
+    "topics": [
+      "Global development",
+      "Economics"
+    ]
+  },
+  "startedAt": "2026-12-26T03:01:13.646Z",
+  "totalMs": 60187,
+  "transcript": {
+    "chars": 17136,
+    "estTokens": 4284,
+    "kind": "asr",
+    "lang": "en",
+    "ms": 401,
+    "segments": 230,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "hVimVzgtD6w",
+  "url": "https://www.youtube.com/watch?v=hVimVzgtD6w"
+}

@@ -1,0 +1,125 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "TED",
+    "lengthSeconds": 869,
+    "title": "How to Make Stress Your Friend | Kelly McGonigal | TED"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 2,
+        "explanation": "The study showed that believing stress is harmful outweighs the actual level of stress in determining mortality risk.",
+        "id": "RcGyVTAoXEU:0",
+        "idea": "Believing stress is harmful to your health can be more dangerous than the stress itself.",
+        "options": [
+          "The amount of stress experienced was the only factor in mortality.",
+          "High levels of stress were associated with increased mortality.",
+          "Believing stress is harmful was linked to a higher mortality rate.",
+          "A positive outlook on stress lowered mortality rates."
+        ],
+        "part": 0,
+        "question": "What surprising finding did a study uncover about the relationship between stress perception and mortality risk?",
+        "quote": "(Laughter) People who experienced a lot of stress but did not view stress as harmful were no more likely to die."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The video explicitly states that believing stress is harmful is the 15th largest cause of death.",
+        "id": "RcGyVTAoXEU:1",
+        "idea": "A belief in the harmfulness of stress can be a major contributor to premature death.",
+        "options": [
+          "Believing stress is harmful is a significant cause of death, comparable to HIV/AIDS.",
+          "The most common cause of death occurs from experiencing physical stress.",
+          "Believing stress is harmful is not a considerable factor in causing premature deaths.",
+          "Other conditions pose a greater health risk than stress."
+        ],
+        "part": 0,
+        "question": "How does believing stress is harmful compare to other major causes of death in the United States?",
+        "quote": "Now, if that estimate is correct, that would make believing stress is bad for you the 15th largest cause of death in the United States last year, killing more people than skin cancer, HIV/AIDS and homicide."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The video clarifies that viewing stress as helpful led to relaxed blood vessels, signifying a healthier response.",
+        "id": "RcGyVTAoXEU:2",
+        "idea": "Changing your perception of stress can alter your body’s physical response to it.",
+        "options": [
+          "Blood vessels constricted during the experiment.",
+          "No changes were observed in cardiovascular function.",
+          "Their blood vessels remained relaxed, indicating a healthier cardiovascular response.",
+          "Heart rate increased despite viewing stress as helpful."
+        ],
+        "part": 0,
+        "question": "What significant physiological change occurred in participants who viewed their stress response as helpful?",
+        "quote": "learned to view the stress response as helpful for their performance, well, they were less stressed out, less anxious, more confident, but the most fascinating finding to me was how their physical stress response changed."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The video emphasizes oxytocin's impact on brain functions related to social behavior.",
+        "id": "RcGyVTAoXEU:3",
+        "idea": "Oxytocin, often called the 'cuddle hormone,' has important social roles beyond just cuddling.",
+        "options": [
+          "It regulates physical reactions to danger.",
+          "It solely affects romantic relationships.",
+          "It fine-tunes social instincts and enhances social connection.",
+          "It promotes individual ambition and success."
+        ],
+        "part": 0,
+        "question": "What is the primary function of oxytocin within the brain?",
+        "quote": "Oxytocin is a neuro-hormone. It fine-tunes your brain's social instincts."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The citation is specific about how major life stresses increases death risk by 30%.",
+        "id": "RcGyVTAoXEU:4",
+        "idea": "Experiencing major life stressors increases the risk of mortality.",
+        "options": [
+          "Minor stressful experiences increase mortality risk significantly.",
+          "Emotional distress has a direct impact on mortality without other factors.",
+          "Major stressful life experiences increase mortality risk by 30 percent.",
+          "Experiencing major life issues actually decreases mortality."
+        ],
+        "part": 0,
+        "question": "According to the study, what is the effect of major life stressors on an individual's risk of dying?",
+        "quote": "For every major stressful life experience, like financial difficulties or family crisis, that increased the risk of dying by 30 percent."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 0,
+      "generated": 6,
+      "ms": {
+        "questions": 34551,
+        "topics": 1972,
+        "total": 36523
+      },
+      "promptTokens": [
+        2792
+      ],
+      "repairedQuotes": 2,
+      "target": 5
+    },
+    "summary": "The video explores how reframing our perception of stress as helpful can improve our health and well-being.",
+    "topics": [
+      "Psychology",
+      "Health"
+    ]
+  },
+  "startedAt": "2026-12-26T02:57:57.859Z",
+  "totalMs": 37375,
+  "transcript": {
+    "chars": 11453,
+    "estTokens": 2864,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 489,
+    "segments": 284,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "RcGyVTAoXEU",
+  "url": "https://www.youtube.com/watch?v=RcGyVTAoXEU"
+}
