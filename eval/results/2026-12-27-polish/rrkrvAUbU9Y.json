@@ -1,0 +1,373 @@
+{
+  "availability": "available",
+  "extras": {
+    "errors": [],
+    "feynman": {
+      "covered": [
+        0,
+        2
+      ],
+      "expected": [
+        0,
+        2
+      ],
+      "followUp": "How do you think a work environment that emphasizes autonomy could impact employee creativity?",
+      "mistakes": [],
+      "ms": 3245,
+      "partly": [
+        1,
+        3,
+        4
+      ]
+    },
+    "fresh": [
+      {
+        "ideaId": "rrkrvAUbU9Y:0",
+        "box": 0,
+        "ms": 4386,
+        "item": {
+          "answerIndex": 3,
+          "explanation": "The video suggests that contingent motivators, where rewards are tied to specific actions, can negatively impact thinking and creativity for many tasks.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "rrkrvAUbU9Y:0",
+          "kind": "choice",
+          "options": [
+            "Simple rewards consistently drive desired behavior.",
+            "Intrinsic motivation is unaffected by external incentives.",
+            "Offering promotions automatically improves outcomes.",
+            "Contingent motivators can sometimes be harmful."
+          ],
+          "question": "In certain situations, what type of incentive can actually hinder performance?",
+          "quote": "min longer. This makes no sense, right? I mean, I'm an American. I believe in free markets. That's"
+        }
+      },
+      {
+        "ideaId": "rrkrvAUbU9Y:0",
+        "box": 2,
+        "ms": 2180,
+        "item": {
+          "format": "short",
+          "ideaId": "rrkrvAUbU9Y:0",
+          "kind": "open",
+          "question": "What did one group do to establish a baseline for their performance?",
+          "reference": "Timed participants to establish norms for problem-solving speed.",
+          "quote": "min longer. This makes no sense, right? I mean, I'm an American. I believe in free markets. That's"
+        }
+      },
+      {
+        "ideaId": "rrkrvAUbU9Y:0",
+        "box": 3,
+        "ms": 3176,
+        "item": {
+          "format": "explain",
+          "ideaId": "rrkrvAUbU9Y:0",
+          "kind": "open",
+          "question": "Explain why offering rewards sometimes hinders performance, particularly for tasks requiring creative thinking.",
+          "reference": "Offering rewards for completing a task can inadvertently reduce thinking ability and creativity. Because the focus shifts from the intrinsic challenge to achieving the reward, the task becomes less engaging and innovative.",
+          "quote": "min longer. This makes no sense, right? I mean, I'm an American. I believe in free markets. That's"
+        }
+      },
+      {
+        "ideaId": "rrkrvAUbU9Y:0",
+        "box": 4,
+        "ms": 4922,
+        "item": {
+          "answerIndex": 0,
+          "explanation": "The research suggests that contingent motivators can actually harm creative thinking and overall performance, leading to unintended negative consequences.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "rrkrvAUbU9Y:0",
+          "kind": "choice",
+          "options": [
+            "It could reduce focus and creativity.",
+            "It might improve employee morale and teamwork.",
+            "It will likely increase the speed of bug fixing.",
+            "Employees will feel more valued and appreciated."
+          ],
+          "question": "A software company wants to boost employee productivity. They announce a bonus for each bug fixed. Based on research suggesting contingent motivators can be detrimental, how might this approach ultimately affect employee performance?",
+          "quote": "min longer. This makes no sense, right? I mean, I'm an American. I believe in free markets. That's"
+        }
+      },
+      {
+        "ideaId": "rrkrvAUbU9Y:1",
+        "box": 0,
+        "ms": 3637,
+        "item": {
+          "answerIndex": 1,
+          "explanation": "Functional fixedness prevents seeing objects for uses beyond their usual purpose, blocking creative solutions.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "rrkrvAUbU9Y:1",
+          "kind": "choice",
+          "options": [
+            "Being limited by preconceived notions.",
+            "Viewing objects only in their typical use.",
+            "Focusing on conventional applications.",
+            "Ignoring alternative possibilities."
+          ],
+          "question": "What is the main obstacle to innovative thinking when approaching a problem?",
+          "quote": "The key is to overcome what's called functional fixedness. You look at that box and you see it only as a receptacle for the tacks. But it can also have this other function, as a platform for the candle."
+        }
+      },
+      {
+        "ideaId": "rrkrvAUbU9Y:1",
+        "box": 2,
+        "ms": 2206,
+        "item": {
+          "format": "short",
+          "ideaId": "rrkrvAUbU9Y:1",
+          "kind": "open",
+          "question": "In the candle problem, what was one initial, unsuccessful use of the box?",
+          "reference": "Thumbtacking the candle directly to the wall.",
+          "quote": "The key is to overcome what's called functional fixedness. You look at that box and you see it only as a receptacle for the tacks. But it can also have this other function, as a platform for the candle."
+        }
+      },
+      {
+        "ideaId": "rrkrvAUbU9Y:1",
+        "box": 3,
+        "ms": 3475,
+        "item": {
+          "format": "explain",
+          "ideaId": "rrkrvAUbU9Y:1",
+          "kind": "open",
+          "question": "Explain how shifting how you perceive an object can lead to finding a solution that wasn't initially considered.",
+          "reference": "When you're limited to seeing an object only in its typical use, you miss alternative applications. Breaking free from this limitation allows you to consider new possibilities and potentially unlock a solution to a problem you couldn't solve otherwise.",
+          "quote": "The key is to overcome what's called functional fixedness. You look at that box and you see it only as a receptacle for the tacks. But it can also have this other function, as a platform for the candle."
+        }
+      },
+      {
+        "ideaId": "rrkrvAUbU9Y:1",
+        "box": 4,
+        "ms": 5349,
+        "item": {
+          "answerIndex": 3,
+          "explanation": "Functional fixedness refers to being limited by conventional uses of objects, preventing innovative solutions.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "rrkrvAUbU9Y:1",
+          "kind": "choice",
+          "options": [
+            "Using a pulley system would be more effective.",
+            "A different material would make the ramp stronger.",
+            "The tools should be lighter to make it easier.",
+            "Functional fixedness limits creative problem-solving."
+          ],
+          "question": "A carpenter needs to build a sturdy ramp to help a worker carry tools to a high shelf. They are only considering the ramp as a simple slope. What alternative uses for the materials or construction methods might unlock a more efficient solution?",
+          "quote": "The key is to overcome what's called functional fixedness. You look at that box and you see it only as a receptacle for the tacks. But it can also have this other function, as a platform for the candle."
+        }
+      }
+    ],
+    "grader": [
+      {
+        "answer": "timed participants to establish norms for problem-solving speed",
+        "ideaId": "rrkrvAUbU9Y:0",
+        "kind": "correct",
+        "ms": 0,
+        "question": "What did one group do to establish a baseline for their performance?",
+        "reference": "Timed participants to establish norms for problem-solving speed.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "Timed participants to establish",
+        "ideaId": "rrkrvAUbU9Y:0",
+        "kind": "partly",
+        "ms": 2483,
+        "verdict": "partly",
+        "question": "What did one group do to establish a baseline for their performance?",
+        "reference": "Timed participants to establish norms for problem-solving speed."
+      },
+      {
+        "answer": "Performance is never affected by rewards.",
+        "ideaId": "rrkrvAUbU9Y:0",
+        "kind": "wrong",
+        "ms": 2303,
+        "verdict": "incorrect",
+        "question": "What did one group do to establish a baseline for their performance?",
+        "reference": "Timed participants to establish norms for problem-solving speed."
+      },
+      {
+        "answer": "Intrinsic motivation, driven by purpose, mastery, and autonomy, is superior to extrinsic rewards.",
+        "ideaId": "rrkrvAUbU9Y:0",
+        "kind": "offtopic",
+        "ms": 1870,
+        "verdict": "incorrect",
+        "question": "What did one group do to establish a baseline for their performance?",
+        "reference": "Timed participants to establish norms for problem-solving speed."
+      },
+      {
+        "answer": "thumbtacking the candle directly to the wall",
+        "ideaId": "rrkrvAUbU9Y:1",
+        "kind": "correct",
+        "ms": 0,
+        "question": "In the candle problem, what was one initial, unsuccessful use of the box?",
+        "reference": "Thumbtacking the candle directly to the wall.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "Thumbtacking the candle",
+        "ideaId": "rrkrvAUbU9Y:1",
+        "kind": "partly",
+        "ms": 2654,
+        "verdict": "correct",
+        "question": "In the candle problem, what was one initial, unsuccessful use of the box?",
+        "reference": "Thumbtacking the candle directly to the wall."
+      },
+      {
+        "answer": "Overthinking complex situations.",
+        "ideaId": "rrkrvAUbU9Y:1",
+        "kind": "wrong",
+        "ms": 2278,
+        "verdict": "incorrect",
+        "question": "In the candle problem, what was one initial, unsuccessful use of the box?",
+        "reference": "Thumbtacking the candle directly to the wall."
+      },
+      {
+        "answer": "Intrinsic motivation, driven by purpose, mastery, and autonomy, is superior to extrinsic rewards.",
+        "ideaId": "rrkrvAUbU9Y:1",
+        "kind": "offtopic",
+        "ms": 2567,
+        "verdict": "incorrect",
+        "question": "In the candle problem, what was one initial, unsuccessful use of the box?",
+        "reference": "Thumbtacking the candle directly to the wall."
+      }
+    ]
+  },
+  "meta": {
+    "channel": "TED",
+    "lengthSeconds": 1117,
+    "title": "The puzzle of motivation | Dan Pink | TED"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 3,
+        "explanation": "The video explicitly states a belief in free markets and the expectation that rewards boost performance, framing it as a normal operation.",
+        "id": "rrkrvAUbU9Y:0",
+        "idea": "Traditional rewards systems are a standard practice in American business.",
+        "options": [
+          "Performance is never affected by rewards.",
+          "Rewards are ineffective for certain tasks.",
+          "Rewards only apply to specific types of jobs.",
+          "Rewards should improve performance."
+        ],
+        "part": 0,
+        "question": "What is a common assumption about using rewards to motivate people in businesses?",
+        "quote": "min longer. This makes no sense, right? I mean, I'm an American. I believe in free markets. That's"
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The quote directly defines functional fixedness as viewing an object only in its intended role.",
+        "id": "rrkrvAUbU9Y:1",
+        "idea": "Functional fixedness limits problem-solving by restricting how we view objects.",
+        "options": [
+          "Overthinking complex situations.",
+          "Limited viewing of an object's potential uses.",
+          "Lack of relevant skills.",
+          "Insufficient information."
+        ],
+        "part": 0,
+        "question": "What cognitive barrier hinders effective problem-solving?",
+        "quote": "The key is to overcome what's called functional fixedness. You look at that box and you see it only as a receptacle for the tacks. But it can also have this other function, as a platform for the candle."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The statement implies the frequent repetition of negative outcomes associated with rewards, based on a long-term experimental record.",
+        "id": "rrkrvAUbU9Y:2",
+        "idea": "Cont contingent motivators often hinder creativity and productivity.",
+        "options": [
+          "Just a few years consistently.",
+          "Less than 10 years consistently.",
+          "Sometimes, not consistently.",
+          "Nearly 40 years consistently."
+        ],
+        "part": 0,
+        "question": "How often has the detrimental effect of rewards on performance been consistently observed?",
+        "quote": "What’s interesting about this experiment is that it’s not an aberration. This has been replicated over and over again for nearly 40 years."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The quote highlights the frequency of situations where using rewards performs badly, contradicting general beliefs.",
+        "id": "rrkrvAUbU9Y:3",
+        "idea": "Extrinsic motivators don't always boost performance; they can actively worsen outcomes.",
+        "options": [
+          "If-then rewards enhance motivation universally.",
+          "Often, contingent motivators cause harm.",
+          "Contingent motivators improve business outcomes.",
+          "Contingent motivators invariably improve efficiency."
+        ],
+        "part": 0,
+        "question": "What is the overall impact of using if-then rewards on many business tasks?",
+        "quote": "These contingent motivators -- if you do this, then you get that -- work in some circumstances. But for a lot of tasks, they actually either don’t work or, often, they do harm."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The concept of autonomy is defined as having direction over one’s actions. It’s explicitly given as part of a broader theory of intrinsic motivation.",
+        "id": "rrkrvAUbU9Y:4",
+        "idea": "Autonomy is a core element of intrinsic motivation and effective business structures.",
+        "options": [
+          "Following established rules rigidly.",
+          "The need for constant supervision.",
+          "The desire to control one’s own life.",
+          "A reliance on external validation."
+        ],
+        "part": 0,
+        "question": "Which of the following is a key component of fostering engagement and self-direction in a business setting?",
+        "quote": "Autonomy: the urge to direct our own lives."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The quote distinguishes intrinsic motivation as the 'secret' reason for better long-term achievements.",
+        "id": "rrkrvAUbU9Y:5",
+        "idea": "Intrinsic motivation, driven by purpose, mastery, and autonomy, is superior to extrinsic rewards.",
+        "options": [
+          "Fear of punishment and reward.",
+          "Lack of accountability.",
+          "Task rigidity.",
+          "Internal drive toward a task."
+        ],
+        "part": 0,
+        "question": "What characteristic is essential for high long-term achievement, according to this viewpoint?",
+        "quote": "The secret to high performance isn’t rewards and punishments, but that unseen intrinsic drive-- the drive to do things for their own sake."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 1,
+      "generated": 7,
+      "ms": {
+        "questions": 40138,
+        "topics": 1622,
+        "total": 41760
+      },
+      "promptTokens": [
+        3867
+      ],
+      "repairedQuotes": 2,
+      "target": 6
+    },
+    "summary": "Extrinsic rewards often undermine intrinsic motivation, hindering performance and engagement.",
+    "topics": [
+      "Psychology",
+      "Motivation"
+    ]
+  },
+  "startedAt": "2026-12-27T03:06:36.630Z",
+  "totalMs": 98235,
+  "transcript": {
+    "chars": 15654,
+    "estTokens": 3914,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 375,
+    "segments": 403,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "rrkrvAUbU9Y",
+  "url": "https://www.youtube.com/watch?v=rrkrvAUbU9Y"
+}

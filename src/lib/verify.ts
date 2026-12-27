@@ -167,6 +167,8 @@ export function parseJson(raw: string): unknown {
 export function tidyQuestion(q: string): string {
   return q
     .replace(/,?\s*(according to|based on|as (described|explained|mentioned|stated|discussed) (in|by)|in the context of) (the |this )?(provided information|provided text|presented information|information presented|what was (discussed|said|explained)|information|video|speaker|transcript|text|passage|excerpt|talk|lecture|part|narrator|presenter|author|evidence presented)('s [a-z]+)?,?/gi, '')
+    .replace(/,?\s*(as )?(presented|shown|described|explained|mentioned|discussed|covered|outlined|highlighted) in (the |this )(video|talk|lecture|transcript|clip)/gi, '')
+    .replace(/,(['"’”])(?=\s*[?.!])/g, '$1')
     .replace(/\s+([?.!])/g, '$1')
     .replace(/\s+/g, ' ')
     .trim()
@@ -189,7 +191,8 @@ export function lengthGiveaway(answer: string, wrong: string[]): boolean {
   const lens = wrong.map((w) => w.trim().length).filter((n) => n > 0);
   if (!lens.length) return false;
   const a = answer.trim().length;
-  return a < 0.65 * Math.min(...lens) || a > 1.55 * Math.max(...lens);
+  // 1.25: on 153 real-Nano questions the answer was the longest option 41% of the time (chance is 25%).
+  return a < 0.65 * Math.min(...lens) || a > 1.25 * Math.max(...lens);
 }
 
 const STOP = new Set('the a an and or but of to in on at for with from by is are was were be been being it its this that these those as into than then so such can will would should could may might do does did not no you your they their them we our he she his her what which who whom whose why how when where there here about over under more most less very just also only some any each other'.split(' '));
@@ -199,7 +202,10 @@ export function contentWords(s: string): string[] {
   return normalize(s).split(' ').filter((w) => w.length > 3 && !STOP.has(w)).map((w) => w.slice(0, 5));
 }
 
-export type Giveaway = 'length' | 'only-number' | 'echoes-question' | 'twin-distractors';
+export type Giveaway = 'length' | 'only-number' | 'echoes-question' | 'twin-distractors' | 'dismissive-distractor';
+
+/** Wrong answers that just deny the topic ("has no impact", "unrelated"): nobody half-remembering would pick them. */
+const DISMISSIVE = /\b(no (real |significant )?(impact|effect|role|influence|relationship|connection|importance|bearing)|unrelated|irrelevant|unimportant|not important|nothing to do with|does(n't| not) matter|minimal importance)\b/i;
 
 /**
  * Cheap tells that let someone pick the right answer without knowing it:
@@ -217,6 +223,7 @@ export function giveaway(question: string, answer: string, wrong: string[]): Giv
   if (shared(answer).length && wrong.every((w) => !shared(w).length)) return 'echoes-question';
   for (let i = 0; i < wrong.length; i++)
     for (let j = i + 1; j < wrong.length; j++) if (similarity(wrong[i]!, wrong[j]!) >= 0.7) return 'twin-distractors';
+  if (!DISMISSIVE.test(answer) && wrong.some((w) => DISMISSIVE.test(w))) return 'dismissive-distractor';
   return null;
 }
 

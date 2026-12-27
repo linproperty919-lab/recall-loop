@@ -148,6 +148,11 @@ export async function fixDistractors(model: Model, raw: { question: string; answ
   }
 }
 
+/** Questions that lean on the source ("the speaker", "this video") instead of standing alone. */
+export function mentionsSource(question: string): boolean {
+  return /\b(the|this) (speaker|presenter|narrator|video|talk|lecture|transcript|clip|passage)\b/i.test(question);
+}
+
 /** Round-robin across chunks so the quiz covers the whole video, not just the start. */
 export function pickSpread<T extends { part: number }>(items: T[], n: number): T[] {
   const byPart = new Map<number, T[]>();
@@ -282,7 +287,11 @@ export async function generateQuiz(model: Model, input: QuizInput, opts: QuizOpt
     }
   }
   stats.ms.questions = Date.now() - t0;
-  const questions = pickSpread(kept, target).map((q, i) => ({ ...q, id: `${input.videoId}:${i}` }));
+  // Nano often writes "the speaker" or "the video" despite the prompt; when there are spares, leave
+  // those out first (real-Nano eval: 4 of 7 questions on one talk). Keep the transcript order.
+  const preferred = [...kept].sort((a, b) => Number(mentionsSource(a.question)) - Number(mentionsSource(b.question)));
+  const picked = new Set(pickSpread(preferred, target));
+  const questions = kept.filter((q) => picked.has(q)).map((q, i) => ({ ...q, id: `${input.videoId}:${i}` }));
 
   opts.onProgress?.(chunks.length, total, 'Sorting into topics');
   const t1 = Date.now();

@@ -1,0 +1,106 @@
+{
+  "summary": {
+    "videos": 3,
+    "transcriptOk": 3,
+    "transcriptNone": 0,
+    "transcriptError": 0,
+    "quizzed": 3,
+    "fullQuizzes": 3,
+    "totalKept": 18,
+    "totalGenerated": 21,
+    "keepRate": 0.8571428571428571,
+    "longestIsAnswer": 0.6111111111111112,
+    "anyGiveaway": 0.1111111111111111,
+    "lengthGiveaway": 0,
+    "fixedDistractors": 3,
+    "medianSeconds": 41.8,
+    "maxSeconds": 47.9,
+    "dropped": {
+      "quote-not-found": 1
+    },
+    "sources": {
+      "capture": 3
+    }
+  },
+  "extras": {
+    "fresh": 24,
+    "freshOk": 24,
+    "freshMentionsSource": 1,
+    "freshRepeats": 0,
+    "freshGiveaways": 0,
+    "graded": 18,
+    "graderAgree": 14,
+    "partial": 6,
+    "partialPassed": 3,
+    "graderFalsePass": 0,
+    "graderFalseFail": 0,
+    "feynman": 3,
+    "feynmanHits": 6,
+    "feynmanExpected": 6,
+    "feynmanFalseCovers": 0
+  },
+  "videos": [
+    {
+      "videoId": "UF8uR6Z6KLc",
+      "title": "Steve Jobs' 2005 Stanford Commencement Address",
+      "minutes": 15,
+      "transcript": "ok",
+      "errors": [],
+      "source": "capture",
+      "estTokens": 3033,
+      "chunks": 1,
+      "target": 5,
+      "kept": 5,
+      "generated": 6,
+      "keepRate": 0.8333333333333334,
+      "dropped": {},
+      "longestIsAnswer": 0.8,
+      "anyGiveaway": 0.2,
+      "lengthGiveaway": 0,
+      "fixedDistractors": 0,
+      "seconds": 41.6
+    },
+    {
+      "videoId": "iG9CE55wbtY",
+      "title": "Do schools kill creativity? | Sir Ken Robinson | TED",
+      "minutes": 20,
+      "transcript": "ok",
+      "errors": [],
+      "source": "capture",
+      "estTokens": 4394,
+      "chunks": 1,
+      "target": 7,
+      "kept": 7,
+      "generated": 8,
+      "keepRate": 0.875,
+      "dropped": {
+        "quote-not-found": 1
+      },
+      "longestIsAnswer": 0.7142857142857143,
+      "anyGiveaway": 0.14285714285714285,
+      "lengthGiveaway": 0,
+      "fixedDistractors": 2,
+      "seconds": 47.9
+    },
+    {
+      "videoId": "rrkrvAUbU9Y",
+      "title": "The puzzle of motivation | Dan Pink | TED",
+      "minutes": 19,
+      "transcript": "ok",
+      "errors": [],
+      "source": "capture",
+      "estTokens": 3914,
+      "chunks": 1,
+      "target": 6,
+      "kept": 6,
+      "generated": 7,
+      "keepRate": 0.8571428571428571,
+      "dropped": {},
+      "longestIsAnswer": 0.3333333333333333,
+      "anyGiveaway": 0,
+      "lengthGiveaway": 0,
+      "fixedDistractors": 1,
+      "seconds": 41.8
+    }
+  ]
+}

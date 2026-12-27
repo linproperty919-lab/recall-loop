@@ -1,0 +1,358 @@
+{
+  "availability": "available",
+  "extras": {
+    "errors": [],
+    "feynman": {
+      "covered": [
+        0,
+        2
+      ],
+      "expected": [
+        0,
+        2
+      ],
+      "followUp": "Could you elaborate on what you mean by prioritizing what truly matters, and how acknowledging mortality helps with that?",
+      "mistakes": [],
+      "ms": 3048,
+      "partly": [
+        1,
+        3,
+        4
+      ]
+    },
+    "fresh": [
+      {
+        "ideaId": "UF8uR6Z6KLc:0",
+        "box": 0,
+        "ms": 4540,
+        "item": {
+          "answerIndex": 3,
+          "explanation": "The video states their mother's condition for relinquishing the adoption papers was that they would go to college, demonstrating a crucial motivation for later enrollment.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "UF8uR6Z6KLc:0",
+          "kind": "choice",
+          "options": [
+            "A rejection from a preferred college.",
+            "Financial pressure to obtain a degree.",
+            "Lack of parental encouragement.",
+            "A promise to pursue higher education."
+          ],
+          "question": "The person described in the passage ultimately pursued higher education. What was a key factor in their decision to eventually attend college, even after an initial departure?",
+          "quote": "I dropped out of Reed College after the first 6 months, but then stayed around as a drop-in for another 18 months or so before I really quit."
+        }
+      },
+      {
+        "ideaId": "UF8uR6Z6KLc:0",
+        "box": 2,
+        "ms": 2087,
+        "item": {
+          "format": "short",
+          "ideaId": "UF8uR6Z6KLc:0",
+          "kind": "open",
+          "question": "What did the person do after dropping out of college initially?",
+          "reference": "Returned as a drop-in for another 18 months.",
+          "quote": "I dropped out of Reed College after the first 6 months, but then stayed around as a drop-in for another 18 months or so before I really quit."
+        }
+      },
+      {
+        "ideaId": "UF8uR6Z6KLc:0",
+        "box": 3,
+        "ms": 2669,
+        "item": {
+          "format": "explain",
+          "ideaId": "UF8uR6Z6KLc:0",
+          "kind": "open",
+          "question": "Why might it be beneficial to explore various interests before deciding on a specific educational path?",
+          "reference": "Exploring different interests can help individuals discover their passions and identify a more suitable academic direction, ultimately leading to greater fulfillment and success.",
+          "quote": "I dropped out of Reed College after the first 6 months, but then stayed around as a drop-in for another 18 months or so before I really quit."
+        }
+      },
+      {
+        "ideaId": "UF8uR6Z6KLc:0",
+        "box": 4,
+        "ms": 5056,
+        "item": {
+          "answerIndex": 1,
+          "explanation": "The key idea is about exploring interests *before* a commitment, implying a more exploratory path first.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "UF8uR6Z6KLc:0",
+          "kind": "choice",
+          "options": [
+            "Joining a community college for general education.",
+            "Exploring different interests before committing to a degree.",
+            "Working in different fields to gain experience.",
+            "Taking online courses in various subjects."
+          ],
+          "question": "Sarah felt pressured to immediately enroll in a four-year university after high school, but struggled to find a major she was passionate about. If someone in this situation might benefit from exploring interests before committing to a specific educational path, what would that path entail?",
+          "quote": "I dropped out of Reed College after the first 6 months, but then stayed around as a drop-in for another 18 months or so before I really quit."
+        }
+      },
+      {
+        "ideaId": "UF8uR6Z6KLc:1",
+        "box": 0,
+        "ms": 4075,
+        "item": {
+          "answerIndex": 1,
+          "explanation": "The video states that connections between dots are only visible in retrospect, not in the future.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "UF8uR6Z6KLc:1",
+          "kind": "choice",
+          "options": [
+            "By predicting future outcomes with certainty.",
+            "By looking back to see patterns.",
+            "By ignoring past mistakes and focusing on the present.",
+            "By relying solely on intuition rather than reflection."
+          ],
+          "question": "How do we best understand the significance of past experiences?",
+          "quote": "You can't connect the dots looking forward; you can only connect them looking backwards."
+        }
+      },
+      {
+        "ideaId": "UF8uR6Z6KLc:1",
+        "box": 2,
+        "ms": 2005,
+        "item": {
+          "format": "short",
+          "ideaId": "UF8uR6Z6KLc:1",
+          "kind": "open",
+          "question": "What seemingly unrelated experience later influenced a key product design?",
+          "reference": "Calligraphy class influenced Mac's typography; dots connect backward.",
+          "quote": "You can't connect the dots looking forward; you can only connect them looking backwards."
+        }
+      },
+      {
+        "ideaId": "UF8uR6Z6KLc:1",
+        "box": 3,
+        "ms": 3392,
+        "item": {
+          "format": "explain",
+          "ideaId": "UF8uR6Z6KLc:1",
+          "kind": "open",
+          "question": "Explain why looking backward is more effective than looking forward when trying to understand how experiences connect to shape outcomes.",
+          "reference": "Why is it more effective to connect dots retrospectively? Because the path to future discoveries isn't always clear; patterns and connections become apparent only after time has passed and experiences have unfolded, allowing for a retrospective understanding of how things fit together.",
+          "quote": "You can't connect the dots looking forward; you can only connect them looking backwards."
+        }
+      },
+      {
+        "ideaId": "UF8uR6Z6KLc:1",
+        "box": 4,
+        "ms": 5584,
+        "item": {
+          "answerIndex": 0,
+          "explanation": "The core idea is that patterns emerge retrospectively, so trust your journey will lead to a connection later.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "UF8uR6Z6KLc:1",
+          "kind": "choice",
+          "options": [
+            "Trust that experiences will connect in the future.",
+            "Focus on immediate, tangible results.",
+            "Abandon experimenting for a more defined path.",
+            "Seek validation from critics early on."
+          ],
+          "question": "A budding artist spends years honing their craft in relative obscurity, experimenting with various styles. They feel unsure about their future path, questioning if their dedication will ever pay off. How can they approach this uncertainty, according to the ideas presented?",
+          "quote": "You can't connect the dots looking forward; you can only connect them looking backwards."
+        }
+      }
+    ],
+    "grader": [
+      {
+        "answer": "returned as a drop-in for another 18 months",
+        "ideaId": "UF8uR6Z6KLc:0",
+        "kind": "correct",
+        "ms": 0,
+        "question": "What did the person do after dropping out of college initially?",
+        "reference": "Returned as a drop-in for another 18 months.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "Returned as a drop-in",
+        "ideaId": "UF8uR6Z6KLc:0",
+        "kind": "partly",
+        "ms": 2421,
+        "verdict": "correct",
+        "question": "What did the person do after dropping out of college initially?",
+        "reference": "Returned as a drop-in for another 18 months."
+      },
+      {
+        "answer": "The decision was made by their parents, not the speaker.",
+        "ideaId": "UF8uR6Z6KLc:0",
+        "kind": "wrong",
+        "ms": 2145,
+        "verdict": "incorrect",
+        "question": "What did the person do after dropping out of college initially?",
+        "reference": "Returned as a drop-in for another 18 months."
+      },
+      {
+        "answer": "Acknowledging mortality allows one to prioritize what truly matters.",
+        "ideaId": "UF8uR6Z6KLc:0",
+        "kind": "offtopic",
+        "ms": 1388,
+        "verdict": "partly",
+        "question": "What did the person do after dropping out of college initially?",
+        "reference": "Returned as a drop-in for another 18 months."
+      },
+      {
+        "answer": "calligraphy class influenced mac's typography; dots connect backward",
+        "ideaId": "UF8uR6Z6KLc:1",
+        "kind": "correct",
+        "ms": 0,
+        "question": "What seemingly unrelated experience later influenced a key product design?",
+        "reference": "Calligraphy class influenced Mac's typography; dots connect backward.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "Calligraphy class influenced Mac's",
+        "ideaId": "UF8uR6Z6KLc:1",
+        "kind": "partly",
+        "ms": 2335,
+        "verdict": "partly",
+        "question": "What seemingly unrelated experience later influenced a key product design?",
+        "reference": "Calligraphy class influenced Mac's typography; dots connect backward."
+      },
+      {
+        "answer": "Connecting dots is solely based on intuition.",
+        "ideaId": "UF8uR6Z6KLc:1",
+        "kind": "wrong",
+        "ms": 2882,
+        "verdict": "partly",
+        "question": "What seemingly unrelated experience later influenced a key product design?",
+        "reference": "Calligraphy class influenced Mac's typography; dots connect backward."
+      },
+      {
+        "answer": "Acknowledging mortality allows one to prioritize what truly matters.",
+        "ideaId": "UF8uR6Z6KLc:1",
+        "kind": "offtopic",
+        "ms": 2180,
+        "verdict": "incorrect",
+        "question": "What seemingly unrelated experience later influenced a key product design?",
+        "reference": "Calligraphy class influenced Mac's typography; dots connect backward."
+      }
+    ]
+  },
+  "meta": {
+    "channel": "Stanford",
+    "lengthSeconds": 904,
+    "title": "Steve Jobs' 2005 Stanford Commencement Address"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 0,
+        "explanation": "Leaving Reed College gave the speaker the freedom to pursue interests, eventually leading to crucial discoveries like calligraphy.",
+        "id": "UF8uR6Z6KLc:0",
+        "idea": "Sometimes, it's better to explore interests before committing to a traditional educational path.",
+        "options": [
+          "Dropping out allowed exploration; later, it led to key discoveries.",
+          "The decision was made by their parents, not the speaker.",
+          "The speaker initially struggled with the college curriculum.",
+          "College was too expensive, leading to a change of plans."
+        ],
+        "part": 0,
+        "question": "What prompted the speaker to leave college initially, and how did this decision influence their later life?",
+        "quote": "I dropped out of Reed College after the first 6 months, but then stayed around as a drop-in for another 18 months or so before I really quit."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The ability to link past events to future outcomes is crucial, even if future outcomes aren't predictable.",
+        "id": "UF8uR6Z6KLc:1",
+        "idea": "Future possibilities aren't clear, but past experiences reveal patterns.",
+        "options": [
+          "Connecting dots is solely based on intuition.",
+          "Future dots are invisible; patterns emerge when looking back.",
+          "Dots are connected by circumstance, not foresight.",
+          "It's easy to predict the future with careful planning."
+        ],
+        "part": 0,
+        "question": "Why is it difficult to anticipate the future, and what is a more effective way to see how things connect?",
+        "quote": "You can't connect the dots looking forward; you can only connect them looking backwards."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The phrase 'Stay Hungry. Stay Foolish.' embodies the importance of continuous learning and a passion for discovery.",
+        "id": "UF8uR6Z6KLc:2",
+        "idea": "Maintain curiosity and a willingness to learn throughout life.",
+        "options": [
+          "Avoid taking risks and embrace caution.",
+          "Curiosity and a willingness to learn are essential for success.",
+          "Maintain strict adherence to established traditions.",
+          "Prioritize achieving financial security."
+        ],
+        "part": 0,
+        "question": "What is advised as a guiding principle for those embarking on new endeavors?",
+        "quote": "Stay Hungry. Stay Foolish."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "Loving your work fuels dedication and drives one to produce exceptional results.",
+        "id": "UF8uR6Z6KLc:3",
+        "idea": "Finding fulfilling work requires passion and enjoyment.",
+        "options": [
+          "Financial compensation should be the primary motivator.",
+          "Technical skill is more important than enjoyment.",
+          "Passion for one's work is essential for greatness.",
+          "External validation and recognition are paramount."
+        ],
+        "part": 0,
+        "question": "What is considered a fundamental requirement for achieving excellence in any field?",
+        "quote": "The only way to do great work is to love what you do."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "Thinking about death can clarify values and encourage pursuing meaningful experiences.",
+        "id": "UF8uR6Z6KLc:4",
+        "idea": "Acknowledging mortality allows one to prioritize what truly matters.",
+        "options": [
+          "Acknowledging mortality helps prioritize what truly matters.",
+          "It fosters a sense of helplessness and despair.",
+          "It makes it easier to accept hardship and setbacks.",
+          "It discourages taking risks and pursuing dreams."
+        ],
+        "part": 0,
+        "question": "How does contemplating mortality influence decision-making and perspective?",
+        "quote": "remembering that you are going to die is the best way I know to avoid the trap of thinking you have something to lose."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 0,
+      "generated": 6,
+      "ms": {
+        "questions": 39802,
+        "topics": 1801,
+        "total": 41603
+      },
+      "promptTokens": [
+        3017
+      ],
+      "repairedQuotes": 1,
+      "target": 5
+    },
+    "summary": "Embrace curiosity, passion, and the power of connecting seemingly disparate dots to achieve excellence.",
+    "topics": [
+      "Philosophy",
+      "Self-improvement"
+    ]
+  },
+  "startedAt": "2026-12-27T03:09:07.181Z",
+  "totalMs": 88450,
+  "transcript": {
+    "chars": 12131,
+    "estTokens": 3033,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 362,
+    "segments": 244,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "UF8uR6Z6KLc",
+  "url": "https://www.youtube.com/watch?v=UF8uR6Z6KLc"
+}

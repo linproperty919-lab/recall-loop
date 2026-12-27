@@ -8,9 +8,9 @@
  */
 import type { Model } from './ai';
 import type { Question } from './quiz';
-import { ANGLES, GRADE_SCHEMA, MCQ_SCHEMA, OPEN_SCHEMA, freshPrompt, gradePrompt, type Format } from './schema';
+import { ANGLES, GRADE_SCHEMA, MCQ_SCHEMA, OPEN_SCHEMA, SAME_SCHEMA, freshPrompt, gradePrompt, samePointPrompt, type Format } from './schema';
 import type { Card } from './srs';
-import { QuoteIndex, checkShape, contentWords, parseJson, pickDistractors, sameAnswer, tidyExplanation, tidyQuestion } from './verify';
+import { QuoteIndex, checkShape, contentWords, parseJson, pickDistractors, sameAnswer, similarity, tidyExplanation, tidyQuestion } from './verify';
 import { fixDistractors, shuffle, stripEnumerator } from './quiz';
 
 export interface Idea {
@@ -149,7 +149,19 @@ export async function gradeAnswer(
     // right and let the learner overrule with "I was right".
     if (verdict === 'correct' && !sharesWords(answer, `${p.reference} ${p.idea}`)) {
       verdict = 'partly';
-      feedback = "This may be true, but it doesn't match the answer below. If it says the same thing, tap \"I was right\".";
+      feedback = MISMATCH;
+    } else if (verdict === 'correct' && similarity(answer, p.reference) < 0.6) {
+      // Shared words aren't enough (real-Nano eval: "He skipped college entirely" passed for "dropped
+      // out of college"). Ask a narrower yes/no question before calling it right.
+      try {
+        const check = parseJson(await model.ask(samePointPrompt({ question: p.question, reference: p.reference, answer }), SAME_SCHEMA, signal)) as { same?: unknown };
+        if (check?.same === false) {
+          verdict = 'partly';
+          feedback = MISMATCH;
+        }
+      } catch (e) {
+        if ((e as Error)?.name === 'AbortError') throw e;
+      }
     }
     return { verdict, feedback };
   } catch (e) {
@@ -157,6 +169,8 @@ export async function gradeAnswer(
     return { verdict: 'partly', feedback: "I couldn't check this one automatically. Compare with the answer below and mark it yourself." };
   }
 }
+
+const MISMATCH = "This may be true, but it doesn't match the answer below. If it says the same thing, tap \"I was right\".";
 
 function sharesWords(answer: string, reference: string): boolean {
   const ref = new Set(contentWords(reference));

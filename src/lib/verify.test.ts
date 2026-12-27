@@ -108,3 +108,25 @@ describe('giveaway', () => {
     expect(giveaway('Why do spaced reviews beat cramming?', 'Effortful recall after a gap', ['Seeing more pages per hour', 'Reviewing while fully rested', 'Hearing the material twice'])).toBeNull();
   });
 });
+
+describe('more giveaways and wording (real-Nano eval)', () => {
+  it('flags a wrong answer that just denies the topic', async () => {
+    const { giveaway } = await import('./verify');
+    expect(giveaway('Why is sleep important?', 'It is a biological necessity for health.', ['Sleep is mainly for dreaming vividly.', 'Sleep has no impact on metabolism.', 'Sleep mostly helps muscle growth.'])).toBe('dismissive-distractor');
+    expect(giveaway('Do vectors matter in linear algebra?', 'They are the basic building block.', ['They are unrelated to linear algebra.', 'They are just complex numbers.', 'They are a minor detail.'])).toBe('dismissive-distractor');
+    expect(giveaway('What limits growth?', 'Scarce credit slows the economy.', ['Interest rates set by banks.', 'Rising wages for workers.', 'Higher taxes on imports.'])).toBeNull();
+  });
+  it('strips more "in the video" phrasing from questions', async () => {
+    const { tidyQuestion } = await import('./verify');
+    expect(tidyQuestion("What characteristics define someone with 'grit,' as presented in the video?")).toBe("What characteristics define someone with 'grit'?");
+    expect(tidyQuestion('What is the main idea shown in the video?')).toBe('What is the main idea?');
+  });
+});
+
+describe('length tell, tighter (real-Nano eval: answer longest 41% of the time)', () => {
+  it('flags an answer a quarter longer than every wrong one', async () => {
+    const { lengthGiveaway } = await import('./verify');
+    expect(lengthGiveaway('Passion for one\'s work is essential for greatness.', ['Money should come first.', 'Skill beats enjoyment.', 'Praise matters most.'])).toBe(true);
+    expect(lengthGiveaway('Rewards should improve performance.', ['Rewards are ineffective for some tasks.', 'Rewards only apply to some jobs.', 'Performance ignores rewards.'])).toBe(false);
+  });
+});
