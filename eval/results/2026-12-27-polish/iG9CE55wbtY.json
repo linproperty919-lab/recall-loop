@@ -1,0 +1,391 @@
+{
+  "availability": "available",
+  "extras": {
+    "errors": [],
+    "feynman": {
+      "covered": [
+        0,
+        2
+      ],
+      "expected": [
+        0,
+        2
+      ],
+      "followUp": "The video suggests that valuing different forms of intelligence is important. Can you explain what Sir Ken Robinson means by 'holistic development' in the context of education?",
+      "mistakes": [],
+      "ms": 4065,
+      "partly": [
+        1,
+        4,
+        5,
+        6
+      ]
+    },
+    "fresh": [
+      {
+        "ideaId": "iG9CE55wbtY:0",
+        "box": 0,
+        "ms": 3944,
+        "item": {
+          "answerIndex": 3,
+          "explanation": "The video explicitly states that we 'grow out of' creativity, implying that education diminishes it.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "iG9CE55wbtY:0",
+          "kind": "choice",
+          "options": [
+            "They become more inventive and skilled.",
+            "Education fosters inventive abilities.",
+            "Their inventive abilities remain unchanged.",
+            "They get educated out of it."
+          ],
+          "question": "What happens to individuals' innate inventive abilities as they progress through education?",
+          "quote": "I believe this passionately, that we don't grow into creativity, we grow out of it. Or rather, we get educated out of it."
+        }
+      },
+      {
+        "ideaId": "iG9CE55wbtY:0",
+        "box": 2,
+        "ms": 2384,
+        "item": {
+          "format": "short",
+          "ideaId": "iG9CE55wbtY:0",
+          "kind": "open",
+          "question": "What happens to children's capacity for originality as they age?",
+          "reference": "They become frightened of being wrong; creativity is educated out of them.",
+          "quote": "I believe this passionately, that we don't grow into creativity, we grow out of it. Or rather, we get educated out of it."
+        }
+      },
+      {
+        "ideaId": "iG9CE55wbtY:0",
+        "box": 3,
+        "ms": 2631,
+        "item": {
+          "format": "explain",
+          "ideaId": "iG9CE55wbtY:0",
+          "kind": "open",
+          "question": "Why might a fear of being wrong hinder the development of inventive ideas?",
+          "reference": "Being unwilling to make mistakes prevents exploration and the generation of original concepts, as creativity often arises from experimentation and learning from errors.",
+          "quote": "I believe this passionately, that we don't grow into creativity, we grow out of it. Or rather, we get educated out of it."
+        }
+      },
+      {
+        "ideaId": "iG9CE55wbtY:0",
+        "box": 4,
+        "ms": 5088,
+        "item": {
+          "answerIndex": 0,
+          "explanation": "The approach stigmatizes mistakes, potentially hindering the development of inventive capacities.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "iG9CE55wbtY:0",
+          "kind": "choice",
+          "options": [
+            "It may stifle their inventive abilities.",
+            "It might improve their test scores.",
+            "It could foster a love of reading.",
+            "It might build confidence in writing."
+          ],
+          "question": "A young student consistently receives 'C' grades despite demonstrating insightful ideas in their written work. Their teacher focuses heavily on grammatical perfection, frequently marking errors harshly. How might this approach impact the student's long-term creative potential?",
+          "quote": "I believe this passionately, that we don't grow into creativity, we grow out of it. Or rather, we get educated out of it."
+        }
+      },
+      {
+        "ideaId": "iG9CE55wbtY:1",
+        "box": 0,
+        "ms": 3578,
+        "item": {
+          "answerIndex": 0,
+          "explanation": "The video explicitly states that arts are consistently placed at the bottom of subject hierarchies in education systems worldwide.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "iG9CE55wbtY:1",
+          "kind": "choice",
+          "options": [
+            "The arts",
+            "Drama and dance",
+            "Humanities",
+            "Science"
+          ],
+          "question": "Which subject area generally holds the lowest position in educational hierarchies globally?",
+          "quote": "every education system on earth has the same hierarchy of subjects. Every one. Doesn't"
+        }
+      },
+      {
+        "ideaId": "iG9CE55wbtY:1",
+        "box": 2,
+        "ms": 2364,
+        "item": {
+          "format": "short",
+          "ideaId": "iG9CE55wbtY:1",
+          "kind": "open",
+          "question": "What subjects typically occupy the lowest position in educational hierarchies?",
+          "reference": "Arts, especially drama and dance, have lower status than math.",
+          "quote": "every education system on earth has the same hierarchy of subjects. Every one. Doesn't"
+        }
+      },
+      {
+        "ideaId": "iG9CE55wbtY:1",
+        "box": 3,
+        "ms": 4149,
+        "item": {
+          "format": "explain",
+          "ideaId": "iG9CE55wbtY:1",
+          "kind": "open",
+          "question": "Why might the hierarchy of subjects in education, placing STEM at a higher status than arts, potentially impact the development of diverse skills and intelligences in learners?",
+          "reference": "The prioritization of STEM subjects over arts may lead to a neglect of creative and expressive abilities, potentially hindering the development of well-rounded individuals capable of innovative problem-solving and multifaceted thinking. This imbalance could stifle the cultivation of intelligences that manifest differently than those traditionally emphasized in academic settings.",
+          "quote": "every education system on earth has the same hierarchy of subjects. Every one. Doesn't"
+        }
+      },
+      {
+        "ideaId": "iG9CE55wbtY:1",
+        "box": 4,
+        "ms": 4987,
+        "item": {
+          "answerIndex": 1,
+          "explanation": "The trend of prioritizing STEM subjects over the arts often reflects perceived societal values and perceived relevance to future careers.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "iG9CE55wbtY:1",
+          "kind": "choice",
+          "options": [
+            "New programs are always beneficial for students.",
+            "Subjects prioritized often reflect societal values.",
+            "Reduced arts time boosts academic performance.",
+            "Focusing on STEM ensures future job prospects."
+          ],
+          "question": "A new school is launching a program emphasizing practical skills like coding and data analysis, while significantly reducing the time dedicated to visual arts and musical performance. How does this approach potentially reflect broader trends in education?",
+          "quote": "every education system on earth has the same hierarchy of subjects. Every one. Doesn't"
+        }
+      }
+    ],
+    "grader": [
+      {
+        "answer": "they become frightened of being wrong; creativity is educated out of them",
+        "ideaId": "iG9CE55wbtY:0",
+        "kind": "correct",
+        "ms": 1,
+        "question": "What happens to children's capacity for originality as they age?",
+        "reference": "They become frightened of being wrong; creativity is educated out of them.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "They become frightened of being",
+        "ideaId": "iG9CE55wbtY:0",
+        "kind": "partly",
+        "ms": 2680,
+        "verdict": "correct",
+        "question": "What happens to children's capacity for originality as they age?",
+        "reference": "They become frightened of being wrong; creativity is educated out of them."
+      },
+      {
+        "answer": "Creative abilities are innate and cannot be affected.",
+        "ideaId": "iG9CE55wbtY:0",
+        "kind": "wrong",
+        "ms": 1928,
+        "verdict": "incorrect",
+        "question": "What happens to children's capacity for originality as they age?",
+        "reference": "They become frightened of being wrong; creativity is educated out of them."
+      },
+      {
+        "answer": "Imagination is a critical resource for innovation, problem-solving, and progress.",
+        "ideaId": "iG9CE55wbtY:0",
+        "kind": "offtopic",
+        "ms": 2674,
+        "verdict": "partly",
+        "question": "What happens to children's capacity for originality as they age?",
+        "reference": "They become frightened of being wrong; creativity is educated out of them."
+      },
+      {
+        "answer": "arts, especially drama and dance, have lower status than math",
+        "ideaId": "iG9CE55wbtY:1",
+        "kind": "correct",
+        "ms": 0,
+        "question": "What subjects typically occupy the lowest position in educational hierarchies?",
+        "reference": "Arts, especially drama and dance, have lower status than math.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "Arts, especially drama and",
+        "ideaId": "iG9CE55wbtY:1",
+        "kind": "partly",
+        "ms": 2064,
+        "verdict": "partly",
+        "question": "What subjects typically occupy the lowest position in educational hierarchies?",
+        "reference": "Arts, especially drama and dance, have lower status than math."
+      },
+      {
+        "answer": "There is a diverse distribution of priorities across all educational systems.",
+        "ideaId": "iG9CE55wbtY:1",
+        "kind": "wrong",
+        "ms": 2110,
+        "verdict": "incorrect",
+        "question": "What subjects typically occupy the lowest position in educational hierarchies?",
+        "reference": "Arts, especially drama and dance, have lower status than math."
+      },
+      {
+        "answer": "Imagination is a critical resource for innovation, problem-solving, and progress.",
+        "ideaId": "iG9CE55wbtY:1",
+        "kind": "offtopic",
+        "ms": 2208,
+        "verdict": "partly",
+        "question": "What subjects typically occupy the lowest position in educational hierarchies?",
+        "reference": "Arts, especially drama and dance, have lower status than math."
+      }
+    ]
+  },
+  "meta": {
+    "channel": "TED",
+    "lengthSeconds": 1203,
+    "title": "Do schools kill creativity? | Sir Ken Robinson | TED"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 1,
+        "explanation": "The speaker argues that the education system actively suppresses creativity, preventing it from flourishing.",
+        "id": "iG9CE55wbtY:0",
+        "idea": "Education can stifle creativity, leading individuals to lose their innate inventive abilities.",
+        "options": [
+          "Creative abilities are innate and cannot be affected.",
+          "Education is inadvertently diminishing children's inherent creative abilities.",
+          "The modern education system fosters innovation.",
+          "Children are naturally creative, education has no impact."
+        ],
+        "part": 0,
+        "question": "What is the speaker's main concern regarding the current education system's impact on children's potential?",
+        "quote": "I believe this passionately, that we don't grow into creativity, we grow out of it. Or rather, we get educated out of it."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The speaker highlights that a consistent hierarchy – STEM at the top, arts at the bottom – exists globally.",
+        "id": "iG9CE55wbtY:1",
+        "idea": "Most education systems globally prioritize STEM subjects over the arts, creating an imbalance in valuing different forms of intelligence.",
+        "options": [
+          "There is a diverse distribution of priorities across all educational systems.",
+          "STEM subjects are typically prioritized over arts and humanities.",
+          "Education systems emphasize humanities above science.",
+          "All education systems equally value subjects."
+        ],
+        "part": 0,
+        "question": "What recurring pattern exists in educational structures worldwide regarding the relative importance of academic subjects?",
+        "quote": "every education system on earth has the same hierarchy of subjects. Every one. Doesn't"
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The speaker emphasizes the diverse nature of intelligence, suggesting it isn't uniform.",
+        "id": "iG9CE55wbtY:2",
+        "idea": "Intelligence is multifaceted, encompassing various ways of perceiving and expressing oneself.",
+        "options": [
+          "Intelligence manifests as isolated abilities.",
+          "Intelligence represents a separate entity.",
+          "Intelligence focuses solely on processing information.",
+          "Intelligence consists of multiple, interconnected aspects."
+        ],
+        "part": 0,
+        "question": "How would you describe the nature of intelligence?",
+        "quote": "view of intelligence. We know three things about intelligence. One, it's diverse."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The analogy underscores how interconnectedness and interdependence make ecosystems fragile.",
+        "id": "iG9CE55wbtY:3",
+        "idea": "The disappearance of one element can severely impact the entire ecosystem, highlighting interdependence.",
+        "options": [
+          "Ecosystems rely on specific individuals, not groups.",
+          "The removal of seemingly small components can devastate a whole system.",
+          "Individual organisms matter little to the entire ecosystem.",
+          "Ecosystems are resilient to the loss of species."
+        ],
+        "part": 0,
+        "question": "What does the analogy about insects illustrate regarding the interconnectedness of life?",
+        "quote": "If all the insects were to disappear from the Earth, within 50 years, all life on Earth would end."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The speaker argues that a broader education is critical for adapting to a complex future.",
+        "id": "iG9CE55wbtY:4",
+        "idea": "Education should foster holistic development, equipping individuals with the skills needed to navigate an uncertain future.",
+        "options": [
+          "The goal of education is to produce highly specialized talent.",
+          "Education needs to develop holistic skills to face future challenges.",
+          "The objective is for students to passively accept information.",
+          "Education should prioritize specific academic achievement metrics."
+        ],
+        "part": 0,
+        "question": "What should the purpose of education be to adequately prepare the next generation?",
+        "quote": "Our task is to educate their whole being, so they can face this future."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The speaker advocates for significant changes in how children are educated.",
+        "id": "iG9CE55wbtY:5",
+        "idea": "A radical shift in educational approaches is needed to unlock and nurture human potential.",
+        "options": [
+          "Education must undergo a fundamental reevaluation of its approaches.",
+          "Incremental changes remain sufficient.",
+          "Current educational approaches are fundamentally sound.",
+          "Educational systems need minor adjustments."
+        ],
+        "part": 0,
+        "question": "What is necessary to effectively prepare students for the future?",
+        "quote": "We have to rethink the fundamental principles on which we're educating our children."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The speaker emphasizes that imagination's power drives all advances.",
+        "id": "iG9CE55wbtY:6",
+        "idea": "Imagination is a critical resource for innovation, problem-solving, and progress.",
+        "options": [
+          "Imagination is the defining trait of humankind.",
+          "Knowledge represents humans' greatest asset.",
+          "Reason is the most important human characteristic.",
+          "Logic is paramount to human advancement."
+        ],
+        "part": 0,
+        "question": "What does the speaker consider to be an essential characteristic of humanity?",
+        "quote": "TED celebrates is the gift of the human imagination."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {
+        "quote-not-found": 1
+      },
+      "errors": [],
+      "fixedDistractors": 2,
+      "generated": 8,
+      "ms": {
+        "questions": 45934,
+        "topics": 1936,
+        "total": 47870
+      },
+      "promptTokens": [
+        4514
+      ],
+      "repairedQuotes": 3,
+      "target": 7
+    },
+    "summary": "The video argues that current education systems often stifle creativity by prioritizing STEM over arts and neglecting the multifaceted nature of intelligence.",
+    "topics": [
+      "Education",
+      "Creativity"
+    ]
+  },
+  "startedAt": "2026-12-27T03:11:25.334Z",
+  "totalMs": 95790,
+  "transcript": {
+    "chars": 17574,
+    "estTokens": 4394,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 374,
+    "segments": 427,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "iG9CE55wbtY",
+  "url": "https://www.youtube.com/watch?v=iG9CE55wbtY"
+}
