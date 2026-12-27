@@ -191,7 +191,8 @@ export function lengthGiveaway(answer: string, wrong: string[]): boolean {
   const lens = wrong.map((w) => w.trim().length).filter((n) => n > 0);
   if (!lens.length) return false;
   const a = answer.trim().length;
-  return a < 0.65 * Math.min(...lens) || a > 1.55 * Math.max(...lens);
+  // 1.25: on 153 real-Nano questions the answer was the longest option 41% of the time (chance is 25%).
+  return a < 0.65 * Math.min(...lens) || a > 1.25 * Math.max(...lens);
 }
 
 const STOP = new Set('the a an and or but of to in on at for with from by is are was were be been being it its this that these those as into than then so such can will would should could may might do does did not no you your they their them we our he she his her what which who whom whose why how when where there here about over under more most less very just also only some any each other'.split(' '));

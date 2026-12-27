@@ -122,3 +122,11 @@ describe('more giveaways and wording (real-Nano eval)', () => {
     expect(tidyQuestion('What is the main idea shown in the video?')).toBe('What is the main idea?');
   });
 });
+
+describe('length tell, tighter (real-Nano eval: answer longest 41% of the time)', () => {
+  it('flags an answer a quarter longer than every wrong one', async () => {
+    const { lengthGiveaway } = await import('./verify');
+    expect(lengthGiveaway('Passion for one\'s work is essential for greatness.', ['Money should come first.', 'Skill beats enjoyment.', 'Praise matters most.'])).toBe(true);
+    expect(lengthGiveaway('Rewards should improve performance.', ['Rewards are ineffective for some tasks.', 'Rewards only apply to some jobs.', 'Performance ignores rewards.'])).toBe(false);
+  });
+});
