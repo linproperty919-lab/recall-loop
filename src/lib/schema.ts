@@ -176,7 +176,7 @@ Question: ${p.question}
 Right answer: ${p.answer}
 Current wrong answers: ${p.wrong.map((w) => `"${w}"`).join('; ')}
 
-Write 4 new wrong answers. Each must be about ${words} words long (between ${Math.max(1, words - 3)} and ${words + 3} words), written in the same style and grammar as the right answer, believable to someone who half-remembers the topic, and clearly wrong. If the right answer has a number, every wrong answer has a different number. Reuse the question's key words in the wrong answers as often as in the right one. Each wrong answer makes a different claim.`;
+Write 4 new wrong answers. Each must be about ${words} words long (between ${Math.max(1, words - 3)} and ${words + 3} words), written in the same style and grammar as the right answer, believable to someone who half-remembers the topic, and clearly wrong. If the right answer has a number, every wrong answer has a different number. Reuse the question's key words in the wrong answers as often as in the right one. Each wrong answer makes a different claim. Never write a wrong answer that just denies the topic, like "has no effect" or "is unrelated".`;
 }
 
 // ---------- grading typed answers ----------
@@ -203,6 +203,22 @@ Learner's answer: ${p.answer}
 - "partly": on the right track but vague, missing an important part, or cut off before the point is made.
 - "incorrect": wrong, contradicts the model answer, or talks about something else, even if that other thing is true. If the question asks for a specific thing (a name, a number, a part, a cause), an answer that doesn't give it is incorrect.
 "feedback": one friendly sentence to the learner that says what was right or what was missing.`;
+}
+
+export const SAME_SCHEMA = {
+  type: 'object',
+  properties: { same: { type: 'boolean' } },
+  required: ['same'],
+} as const;
+
+/** A second, narrower look at a pass: does the learner make the same point as the model answer? */
+export function samePointPrompt(p: { question: string; reference: string; answer: string }): string {
+  return `Question: ${p.question}
+Answer A: ${p.reference}
+Answer B: ${p.answer}
+
+Does answer B make the same main point as answer A, as an answer to this question? Shorter wording is fine. A different claim that merely uses some of the same words is not the same point.
+"same": true or false.`;
 }
 
 // ---------- Feynman mode ----------

@@ -167,6 +167,8 @@ export function parseJson(raw: string): unknown {
 export function tidyQuestion(q: string): string {
   return q
     .replace(/,?\s*(according to|based on|as (described|explained|mentioned|stated|discussed) (in|by)|in the context of) (the |this )?(provided information|provided text|presented information|information presented|what was (discussed|said|explained)|information|video|speaker|transcript|text|passage|excerpt|talk|lecture|part|narrator|presenter|author|evidence presented)('s [a-z]+)?,?/gi, '')
+    .replace(/,?\s*(as )?(presented|shown|described|explained|mentioned|discussed|covered|outlined|highlighted) in (the |this )(video|talk|lecture|transcript|clip)/gi, '')
+    .replace(/,(['"’”])(?=\s*[?.!])/g, '$1')
     .replace(/\s+([?.!])/g, '$1')
     .replace(/\s+/g, ' ')
     .trim()
@@ -199,7 +201,10 @@ export function contentWords(s: string): string[] {
   return normalize(s).split(' ').filter((w) => w.length > 3 && !STOP.has(w)).map((w) => w.slice(0, 5));
 }
 
-export type Giveaway = 'length' | 'only-number' | 'echoes-question' | 'twin-distractors';
+export type Giveaway = 'length' | 'only-number' | 'echoes-question' | 'twin-distractors' | 'dismissive-distractor';
+
+/** Wrong answers that just deny the topic ("has no impact", "unrelated"): nobody half-remembering would pick them. */
+const DISMISSIVE = /\b(no (real |significant )?(impact|effect|role|influence|relationship|connection|importance|bearing)|unrelated|irrelevant|unimportant|not important|nothing to do with|does(n't| not) matter|minimal importance)\b/i;
 
 /**
  * Cheap tells that let someone pick the right answer without knowing it:
@@ -217,6 +222,7 @@ export function giveaway(question: string, answer: string, wrong: string[]): Giv
   if (shared(answer).length && wrong.every((w) => !shared(w).length)) return 'echoes-question';
   for (let i = 0; i < wrong.length; i++)
     for (let j = i + 1; j < wrong.length; j++) if (similarity(wrong[i]!, wrong[j]!) >= 0.7) return 'twin-distractors';
+  if (!DISMISSIVE.test(answer) && wrong.some((w) => DISMISSIVE.test(w))) return 'dismissive-distractor';
   return null;
 }
 

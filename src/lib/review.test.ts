@@ -92,3 +92,27 @@ describe('gradeAnswer guard (from the real-Nano eval)', () => {
     expect((await gradeAnswer(model('correct'), { ...p, answer: 'It meant studying the soul' })).verdict).toBe('correct');
   });
 });
+
+describe('second check on a pass (real-Nano eval: a wrong answer passed because it shared "college")', () => {
+  const seq = (replies: string[]) => {
+    const prompts: string[] = [];
+    return { prompts, contextWindow: 9000, measure: async () => 1, destroy() {}, ask: async (t: string) => { prompts.push(t); return replies.shift() ?? '{}'; } };
+  };
+  const p = { idea: "He didn't follow a traditional path through college.", quote: 'q', question: 'What detour did he take in his education?', reference: 'He dropped out of college but kept auditing classes.' };
+  it('downgrades a pass when the second check says the point differs', async () => {
+    const m = seq(['{"verdict":"correct","feedback":"Yes."}', '{"same":false}']);
+    const r = await gradeAnswer(m, { ...p, answer: 'He skipped college entirely and did vocational training.' });
+    expect(r.verdict).toBe('partly');
+    expect(m.prompts).toHaveLength(2);
+    expect(m.prompts[1]).toContain('He dropped out of college but kept auditing classes.');
+  });
+  it('keeps a pass the second check agrees with', async () => {
+    const m = seq(['{"verdict":"correct","feedback":"Yes."}', '{"same":true}']);
+    expect((await gradeAnswer(m, { ...p, answer: 'He left college early and sat in on classes.' })).verdict).toBe('correct');
+  });
+  it('skips the second check when the answer is nearly the model answer', async () => {
+    const m = seq(['{"verdict":"correct","feedback":"Yes."}']);
+    expect((await gradeAnswer(m, { ...p, answer: 'He dropped out of college, but he kept auditing some classes for free' })).verdict).toBe('correct');
+    expect(m.prompts).toHaveLength(1);
+  });
+});
