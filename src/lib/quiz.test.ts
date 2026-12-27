@@ -211,3 +211,21 @@ describe('foreign script in a first-pass question', () => {
     expect(checkQuestion({ ...base, explanation: 'Because it grows на interest.' }, index)).toBe('foreign-script');
   });
 });
+
+describe('source-leaning questions (real-Nano eval: "the speaker" in 4 of 7 questions)', () => {
+  it('drops a "the speaker" question first when there is a spare', async () => {
+    const reply = JSON.stringify({
+      questions: [
+        q('What does the speaker say compound interest is?', 'Interest earned on interest', 'compound interest means you earn interest on your interest'),
+        q('What does inflation do to cash over time?', 'It buys less each year', 'Inflation slowly reduces what money can buy'),
+        q('Why spread money across investments?', 'One failure will not sink it all', 'Diversification spreads money across many investments'),
+        q('What makes savings grow faster than simple interest?', 'Compounding over long periods', 'Over long periods this makes savings grow faster than simple interest'),
+      ],
+    });
+    const model = fakeModel([reply, JSON.stringify({ summary: 's', topics: ['money'] })]);
+    const quiz = await generateQuiz(model, { videoId: 'v1', title: 'Money basics', channel: 'Ch', lengthSeconds: 120, text: TEXT }, { random: () => 0.5 });
+    expect(quiz.questions).toHaveLength(3);
+    expect(quiz.questions.map((x) => x.question)).not.toContain('What does the speaker say compound interest is?');
+    expect(quiz.questions[0]!.question).toBe('What does inflation do to cash over time?');
+  });
+});
