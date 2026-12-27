@@ -1,0 +1,95 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "Fireship",
+    "lengthSeconds": 117,
+    "title": "Git Explained in 100 Seconds"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 2,
+        "explanation": "The quote directly states that Git's main purpose is to track changes to files.",
+        "id": "hwP7WQkmECE:0",
+        "idea": "Git tracks changes to files over time.",
+        "options": [
+          "To manage server settings.",
+          "To generate website layouts.",
+          "To monitor and manage modifications to files.",
+          "To automatically run code."
+        ],
+        "part": 0,
+        "question": "What is the primary purpose of using Git in a software development workflow?",
+        "quote": "get a system for keeping track of changes that happen across a set of files open a"
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The quote explains that each commit has a unique ID and links to the previous commit.",
+        "id": "hwP7WQkmECE:1",
+        "idea": "Commits create snapshots, linked in a chain for version history.",
+        "options": [
+          "By merging all changes automatically into a single file.",
+          "By creating cloud backups of individual tracked files.",
+          "By creating snapshots called commits linked to previous versions.",
+          "By storing changes as incremental backups of the entire project."
+        ],
+        "part": 0,
+        "question": "How does Git organize changes to tracked files?",
+        "quote": "Every commit has a unique ID and is linked to its parent."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The quote introduces branching as a method for working on feature development without affecting the primary code.",
+        "id": "hwP7WQkmECE:2",
+        "idea": "Branching allows parallel development on new features.",
+        "options": [
+          "To enable separate development tracks.",
+          "To share code with other developers.",
+          "To delete unreachable code branches.",
+          "To compress files for faster download."
+        ],
+        "part": 0,
+        "question": "What is the function of branching in Git workflows?",
+        "quote": "Create one by running git branch and then rank it."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 1,
+      "generated": 4,
+      "ms": {
+        "questions": 18056,
+        "topics": 1627,
+        "total": 19683
+      },
+      "promptTokens": [
+        756
+      ],
+      "repairedQuotes": 1,
+      "target": 3
+    },
+    "summary": "This video explains Git's role in tracking changes, creating snapshots of code, and utilizing branching for parallel development.",
+    "topics": [
+      "Programming",
+      "Version Control"
+    ]
+  },
+  "startedAt": "2026-12-25T22:26:50.803Z",
+  "totalMs": 20548,
+  "transcript": {
+    "chars": 2393,
+    "estTokens": 599,
+    "kind": "asr",
+    "lang": "en",
+    "ms": 393,
+    "segments": 33,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "hwP7WQkmECE",
+  "url": "https://www.youtube.com/watch?v=hwP7WQkmECE"
+}

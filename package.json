@@ -2,7 +2,7 @@
   "name": "recall-loop",
   "description": "Review what you learn on YouTube with on-device Gemini Nano and spaced review.",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "license": "MIT",
   "scripts": {

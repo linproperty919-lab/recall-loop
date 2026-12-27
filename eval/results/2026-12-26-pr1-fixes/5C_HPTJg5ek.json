@@ -1,0 +1,323 @@
+{
+  "availability": "available",
+  "extras": {
+    "errors": [],
+    "feynman": {
+      "covered": [
+        1
+      ],
+      "expected": [
+        0,
+        2
+      ],
+      "followUp": "Could you elaborate on what you mean by 'memory ownership in Rust is tied to variables'? What does that imply about how Rust manages memory?",
+      "mistakes": [],
+      "ms": 3033,
+      "partly": []
+    },
+    "fresh": [
+      {
+        "ideaId": "5C_HPTJg5ek:0",
+        "box": 0,
+        "ms": 4926,
+        "item": {
+          "answerIndex": 2,
+          "explanation": "Ownership and borrowing are Rust's core mechanisms for ensuring memory safety at compile time, eliminating the need for a garbage collector.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "5C_HPTJg5ek:0",
+          "kind": "choice",
+          "options": [
+            "Dynamic allocation process",
+            "Runtime memory tracing",
+            "Ownership and borrowing",
+            "Heap memory management"
+          ],
+          "question": "What fundamental concept enables Rust to manage memory safely without a garbage collector?",
+          "quote": "rust takes a different approach it has no garbage collector but achieves memory safety with a concept known as ownership and borrowing"
+        }
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:0",
+        "box": 2,
+        "ms": 1674,
+        "item": {
+          "format": "short",
+          "ideaId": "5C_HPTJg5ek:0",
+          "kind": "open",
+          "question": "What is a key characteristic enforced at compile time?",
+          "reference": "Borrow checker validates code for safety during compilation.",
+          "quote": "rust takes a different approach it has no garbage collector but achieves memory safety with a concept known as ownership and borrowing"
+        }
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:0",
+        "box": 3,
+        "ms": 2292,
+        "item": {
+          "format": "explain",
+          "ideaId": "5C_HPTJg5ek:0",
+          "kind": "open",
+          "question": "Why does Rust use ownership and borrowing instead of a garbage collector to achieve memory safety?",
+          "reference": "Rust's approach avoids a garbage collector by ensuring each value has a single owner. Through borrowing, multiple parts of a program can safely access data without ownership, allowing for compile-time validation of memory safety rules.",
+          "quote": "rust takes a different approach it has no garbage collector but achieves memory safety with a concept known as ownership and borrowing"
+        }
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:0",
+        "box": 4,
+        "ms": 4385,
+        "item": {
+          "answerIndex": 1,
+          "explanation": "Borrowing allows multiple immutable references to a value, ensuring data integrity without ownership transfer.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "5C_HPTJg5ek:0",
+          "kind": "choice",
+          "options": [
+            "Allocation",
+            "Borrowing",
+            "Garbage",
+            "Ownership"
+          ],
+          "question": "You're writing a program to manage a library's inventory. A book's details need to be accessible in multiple functions without any possibility of simultaneous modification. What Rust mechanism would best guarantee data integrity in this situation?",
+          "quote": "rust takes a different approach it has no garbage collector but achieves memory safety with a concept known as ownership and borrowing"
+        }
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:1",
+        "box": 0,
+        "ms": 3573,
+        "item": {
+          "answerIndex": 0,
+          "explanation": "Immutable variables can be stored in stack memory, which offers faster access compared to heap memory used for mutable data.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "5C_HPTJg5ek:1",
+          "kind": "choice",
+          "options": [
+            "It improves performance by enabling stack memory usage.",
+            "It simplifies memory management significantly.",
+            "It reduces the risk of data corruption.",
+            "It enhances concurrency by eliminating race conditions."
+          ],
+          "question": "Why does Rust default to immutability for variables?",
+          "quote": "by default every variable in Rust is immutable this allows values to be used in the stack memory which has minimal performance overhead"
+        }
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:1",
+        "box": 2,
+        "ms": 1010,
+        "item": {
+          "format": "short",
+          "ideaId": "5C_HPTJg5ek:1",
+          "kind": "open",
+          "question": "Where are immutable variables typically stored?",
+          "reference": "Stack memory; minimal performance overhead.",
+          "quote": "by default every variable in Rust is immutable this allows values to be used in the stack memory which has minimal performance overhead"
+        }
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:1",
+        "box": 3,
+        "ms": 1715,
+        "item": {
+          "format": "explain",
+          "ideaId": "5C_HPTJg5ek:1",
+          "kind": "open",
+          "question": "Why does Rust's default immutability contribute to improved performance?",
+          "reference": "Because immutable variables can be stored in stack memory, which has minimal performance overhead compared to heap memory used for mutable or dynamically sized objects.",
+          "quote": "by default every variable in Rust is immutable this allows values to be used in the stack memory which has minimal performance overhead"
+        }
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:1",
+        "box": 4,
+        "ms": 5394,
+        "item": {
+          "answerIndex": 3,
+          "explanation": "Immutable variables are stored on the stack, offering faster access and less overhead than heap allocation for values that don't need to change.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "5C_HPTJg5ek:1",
+          "kind": "choice",
+          "options": [
+            "Global storage.",
+            "Immutable slices.",
+            "String allocations.",
+            "Immutable variables."
+          ],
+          "question": "A programmer is designing a data structure to store a list of recent stock prices. Since these prices shouldn't change after they're added, which approach would be most efficient in Rust to minimize memory overhead?",
+          "quote": "by default every variable in Rust is immutable this allows values to be used in the stack memory which has minimal performance overhead"
+        }
+      }
+    ],
+    "grader": [
+      {
+        "answer": "borrow checker validates code for safety during compilation",
+        "ideaId": "5C_HPTJg5ek:0",
+        "kind": "correct",
+        "ms": 0,
+        "question": "What is a key characteristic enforced at compile time?",
+        "reference": "Borrow checker validates code for safety during compilation.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "Borrow checker validates code",
+        "ideaId": "5C_HPTJg5ek:0",
+        "kind": "partly",
+        "ms": 1714,
+        "verdict": "correct",
+        "question": "What is a key characteristic enforced at compile time?",
+        "reference": "Borrow checker validates code for safety during compilation."
+      },
+      {
+        "answer": "External libraries handle memory management in Rust.",
+        "ideaId": "5C_HPTJg5ek:0",
+        "kind": "wrong",
+        "ms": 2118,
+        "verdict": "incorrect",
+        "question": "What is a key characteristic enforced at compile time?",
+        "reference": "Borrow checker validates code for safety during compilation."
+      },
+      {
+        "answer": "Memory ownership in Rust is tied to variables; memory is automatically freed when a variable goes out of scope.",
+        "ideaId": "5C_HPTJg5ek:0",
+        "kind": "offtopic",
+        "ms": 2419,
+        "verdict": "incorrect",
+        "question": "What is a key characteristic enforced at compile time?",
+        "reference": "Borrow checker validates code for safety during compilation."
+      },
+      {
+        "answer": "stack memory; minimal performance overhead",
+        "ideaId": "5C_HPTJg5ek:1",
+        "kind": "correct",
+        "ms": 0,
+        "question": "Where are immutable variables typically stored?",
+        "reference": "Stack memory; minimal performance overhead.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "Stack memory;",
+        "ideaId": "5C_HPTJg5ek:1",
+        "kind": "partly",
+        "ms": 1721,
+        "verdict": "correct",
+        "question": "Where are immutable variables typically stored?",
+        "reference": "Stack memory; minimal performance overhead."
+      },
+      {
+        "answer": "Variables are initially mutable, reducing memory usage.",
+        "ideaId": "5C_HPTJg5ek:1",
+        "kind": "wrong",
+        "ms": 2066,
+        "verdict": "partly",
+        "question": "Where are immutable variables typically stored?",
+        "reference": "Stack memory; minimal performance overhead."
+      },
+      {
+        "answer": "Memory ownership in Rust is tied to variables; memory is automatically freed when a variable goes out of scope.",
+        "ideaId": "5C_HPTJg5ek:1",
+        "kind": "offtopic",
+        "ms": 2103,
+        "verdict": "incorrect",
+        "question": "Where are immutable variables typically stored?",
+        "reference": "Stack memory; minimal performance overhead."
+      }
+    ]
+  },
+  "meta": {
+    "channel": "Fireship",
+    "lengthSeconds": 149,
+    "title": "Rust in 100 Seconds"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 0,
+        "explanation": "The core innovation of Rust is its ownership and borrowing system, an alternative to garbage collection for memory safety.",
+        "id": "5C_HPTJg5ek:0",
+        "idea": "Rust achieves memory safety without a garbage collector using ownership and borrowing.",
+        "options": [
+          "Rust uses ownership and borrowing systems.",
+          "External libraries handle memory management in Rust.",
+          "Rust utilizes pointers to prevent memory errors.",
+          "Rust's compiler enforces memory safety rules."
+        ],
+        "part": 0,
+        "question": "How does Rust ensure memory safety without relying on a garbage collector?",
+        "quote": "rust takes a different approach it has no garbage collector but achieves memory safety with a concept known as ownership and borrowing"
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "Rust prioritizes performance by making variables immutable by default, which minimizes overhead.",
+        "id": "5C_HPTJg5ek:1",
+        "idea": "Variables in Rust are immutable by default, improving performance.",
+        "options": [
+          "Variables are initially mutable, reducing memory usage.",
+          "Variables default to immutable, enhancing performance.",
+          "Variables are immutable, requiring more memory allocation.",
+          "Variables are persistent until explicitly declared mutable."
+        ],
+        "part": 0,
+        "question": "What is the default state of variables in Rust, and how does this affect performance?",
+        "quote": "by default every variable in Rust is immutable this allows values to be used in the stack memory which has minimal performance overhead"
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "Rust's ownership system ensures memory is reclaimed when the owner variable is no longer in use.",
+        "id": "5C_HPTJg5ek:2",
+        "idea": "Memory ownership in Rust is tied to variables; memory is automatically freed when a variable goes out of scope.",
+        "options": [
+          "Memory is automatically dropped when ownership ends.",
+          "Memory is freed manually using a specific function.",
+          "Memory is transferred to the operating system.",
+          "Memory is preserved indefinitely for program execution."
+        ],
+        "part": 0,
+        "question": "What happens to memory allocated to a value when its owning variable goes out of scope?",
+        "quote": "every value in a rust program is assigned to a single variable known as its owner when that variable goes out of scope the memory allocated to it is dropped automatically"
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 0,
+      "generated": 4,
+      "ms": {
+        "questions": 21854,
+        "topics": 1606,
+        "total": 23460
+      },
+      "promptTokens": [
+        810
+      ],
+      "repairedQuotes": 1,
+      "target": 3
+    },
+    "summary": "This video introduces Rust's memory safety features using ownership and borrowing, along with immutable defaults and automatic memory management.",
+    "topics": [
+      "Programming",
+      "Systems"
+    ]
+  },
+  "startedAt": "2026-12-26T03:14:14.972Z",
+  "totalMs": 64691,
+  "transcript": {
+    "chars": 2785,
+    "estTokens": 697,
+    "kind": "asr",
+    "lang": "en",
+    "ms": 398,
+    "segments": 37,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "5C_HPTJg5ek",
+  "url": "https://www.youtube.com/watch?v=5C_HPTJg5ek"
+}

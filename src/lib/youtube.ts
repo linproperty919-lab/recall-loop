@@ -74,6 +74,7 @@ export function readMeta(videoId: string): VideoMeta {
     title: d.title ?? vd.title ?? document.title.replace(/ - YouTube$/, ''),
     channel: d.author ?? vd.author ?? '',
     lengthSeconds: Number(d.lengthSeconds) || Math.round(player()?.getDuration?.() ?? 0),
+    captions: pr ? (pr.captions?.playerCaptionsTracklistRenderer?.captionTracks ?? []).length > 0 : undefined,
   };
 }
 
@@ -136,11 +137,8 @@ async function captureViaPlayer(videoId: string, track: CaptionTrack, timeoutMs:
   let url: string | null = null;
   while (!url && Date.now() < end) {
     url = captured.get(videoId) ?? null;
-    if (!url) {
-      // A pre-roll ad holds the caption request back; skip it if YouTube offers a button.
-      (document.querySelector('.ytp-skip-ad-button, .ytp-ad-skip-button-modern') as HTMLElement | null)?.click();
-      await sleep(300);
-    }
+    // A pre-roll ad holds the caption request back. We never touch the ad; we just wait.
+    if (!url) await sleep(300);
   }
   const hadCaptions = before && typeof before === 'object' && Object.keys(before as object).length > 0;
   if (!hadCaptions) {
@@ -152,6 +150,10 @@ async function captureViaPlayer(videoId: string, track: CaptionTrack, timeoutMs:
     }
   }
   return url;
+}
+
+function adPlaying(): boolean {
+  return !!document.querySelector('.html5-video-player.ad-showing, #movie_player.ad-showing');
 }
 
 function parseTimestamp(s: string): number {
@@ -222,5 +224,6 @@ export async function getTranscript(timeoutMs = 30_000): Promise<TranscriptResul
   }
   const segs = await scrapePanel(10_000);
   if (segs) return done(segs, 'panel');
+  if (adPlaying()) return { status: 'error', reason: 'An ad is playing. Let it finish, then click "Review this video" again.', meta };
   return { status: 'error', reason: "Couldn't load this video's transcript. Try reloading the page.", meta };
 }

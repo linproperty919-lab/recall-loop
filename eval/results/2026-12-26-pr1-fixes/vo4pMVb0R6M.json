@@ -1,0 +1,341 @@
+{
+  "availability": "available",
+  "extras": {
+    "errors": [],
+    "feynman": {
+      "covered": [
+        0,
+        2
+      ],
+      "expected": [
+        0,
+        2
+      ],
+      "followUp": "Can you give an example of how functionalism might explain a specific human behavior?",
+      "mistakes": [],
+      "ms": 2667,
+      "partly": [
+        1
+      ]
+    },
+    "fresh": [
+      {
+        "ideaId": "vo4pMVb0R6M:0",
+        "box": 0,
+        "ms": 3316,
+        "item": {
+          "answerIndex": 2,
+          "explanation": "The video explicitly states that the human mind is the most complicated piece of the universe humans know about.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "vo4pMVb0R6M:0",
+          "kind": "choice",
+          "options": [
+            "The Earth's atmosphere",
+            "The observable universe",
+            "Your own mind.",
+            "The human body system"
+          ],
+          "question": "What is currently considered the most complex entity known to humans?",
+          "quote": "your mind is the most complicated piece of the universe that humans currently know about."
+        }
+      },
+      {
+        "ideaId": "vo4pMVb0R6M:0",
+        "box": 2,
+        "ms": 1800,
+        "item": {
+          "format": "short",
+          "ideaId": "vo4pMVb0R6M:0",
+          "kind": "open",
+          "question": "What is the significance of the word 'psychology'?",
+          "reference": "Latin for \"study of the soul\"; evolved to science.",
+          "quote": "your mind is the most complicated piece of the universe that humans currently know about."
+        }
+      },
+      {
+        "ideaId": "vo4pMVb0R6M:0",
+        "box": 3,
+        "ms": 2489,
+        "item": {
+          "format": "explain",
+          "ideaId": "vo4pMVb0R6M:0",
+          "kind": "open",
+          "question": "Why is the human mind considered the most complicated thing we know of in the universe?",
+          "reference": "The human mind is incredibly complex because its governing rules are mysterious and currently elusive, and our brains may not be complex enough yet to fully understand themselves.",
+          "quote": "your mind is the most complicated piece of the universe that humans currently know about."
+        }
+      },
+      {
+        "ideaId": "vo4pMVb0R6M:0",
+        "box": 4,
+        "ms": 5500,
+        "item": {
+          "answerIndex": 1,
+          "explanation": "The human mind is complex, making it difficult to predict or easily fix problems like low morale with simple solutions.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "vo4pMVb0R6M:0",
+          "kind": "choice",
+          "options": [
+            "Lack of clear communication.",
+            "Understanding the mind is complex.",
+            "Insufficient resources.",
+            "External economic factors."
+          ],
+          "question": "A company is struggling with low employee morale and productivity. They've tried various incentives, but nothing seems to stick. Given the complexity of human minds, what is the most likely explanation for this persistent issue?",
+          "quote": "your mind is the most complicated piece of the universe that humans currently know about."
+        }
+      },
+      {
+        "ideaId": "vo4pMVb0R6M:1",
+        "box": 0,
+        "ms": 3666,
+        "item": {
+          "answerIndex": 3,
+          "explanation": "The video describes psychology as an integrated melting pot of diverse approaches, highlighting its multifaceted nature.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "vo4pMVb0R6M:1",
+          "kind": "choice",
+          "options": [
+            "A field focused solely on childhood development.",
+            "A field primarily reliant on dream analysis.",
+            "A field with a single dominant school of thought.",
+            "A diverse field with many approaches to study the mind."
+          ],
+          "question": "How is psychology best described?",
+          "quote": "Psychology is just a big old integrated melting pot."
+        }
+      },
+      {
+        "ideaId": "vo4pMVb0R6M:1",
+        "box": 2,
+        "ms": 1399,
+        "item": {
+          "format": "short",
+          "ideaId": "vo4pMVb0R6M:1",
+          "kind": "open",
+          "question": "Name one school of thought that emerged around Freud's time.",
+          "reference": "Structuralism, functionalism, and psychoanalysis were influential schools of thought.",
+          "quote": "Psychology is just a big old integrated melting pot."
+        }
+      },
+      {
+        "ideaId": "vo4pMVb0R6M:1",
+        "box": 3,
+        "ms": 1972,
+        "item": {
+          "format": "explain",
+          "ideaId": "vo4pMVb0R6M:1",
+          "kind": "open",
+          "question": "Why is it accurate to describe psychology as an \"integrated melting pot\" of approaches?",
+          "reference": "Psychology encompasses a diverse range of schools of thought, methods, and disciplines, mirroring how different ideas and perspectives converge within a single field to explore the human mind.",
+          "quote": "Psychology is just a big old integrated melting pot."
+        }
+      },
+      {
+        "ideaId": "vo4pMVb0R6M:1",
+        "box": 4,
+        "ms": 3608,
+        "item": {
+          "answerIndex": 3,
+          "explanation": "The quote explicitly describes psychology as a melting pot, indicating a blend of diverse approaches.",
+          "format": "mcq",
+          "fresh": false,
+          "ideaId": "vo4pMVb0R6M:1",
+          "kind": "choice",
+          "options": [
+            "It is a completely unified and consistent discipline.",
+            "It strictly follows one particular school of thought.",
+            "It avoids incorporating diverse perspectives.",
+            "It uses many different approaches to study the mind."
+          ],
+          "question": "What is a defining characteristic of the field of psychology?",
+          "quote": "Psychology is just a big old integrated melting pot."
+        }
+      }
+    ],
+    "grader": [
+      {
+        "answer": "latin for \"study of the soul\"; evolved to science",
+        "ideaId": "vo4pMVb0R6M:0",
+        "kind": "correct",
+        "ms": 0,
+        "question": "What is the significance of the word 'psychology'?",
+        "reference": "Latin for \"study of the soul\"; evolved to science.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "Latin for \"study of",
+        "ideaId": "vo4pMVb0R6M:0",
+        "kind": "partly",
+        "ms": 2372,
+        "verdict": "partly",
+        "question": "What is the significance of the word 'psychology'?",
+        "reference": "Latin for \"study of the soul\"; evolved to science."
+      },
+      {
+        "answer": "Limited scientific understanding of the brain's processes.",
+        "ideaId": "vo4pMVb0R6M:0",
+        "kind": "wrong",
+        "ms": 2195,
+        "verdict": "incorrect",
+        "question": "What is the significance of the word 'psychology'?",
+        "reference": "Latin for \"study of the soul\"; evolved to science."
+      },
+      {
+        "answer": "Functionalism focuses on the purpose of behavior in relation to survival.",
+        "ideaId": "vo4pMVb0R6M:0",
+        "kind": "offtopic",
+        "ms": 2139,
+        "verdict": "incorrect",
+        "question": "What is the significance of the word 'psychology'?",
+        "reference": "Latin for \"study of the soul\"; evolved to science."
+      },
+      {
+        "answer": "structuralism, functionalism, and psychoanalysis were influential schools of thought",
+        "ideaId": "vo4pMVb0R6M:1",
+        "kind": "correct",
+        "ms": 0,
+        "question": "Name one school of thought that emerged around Freud's time.",
+        "reference": "Structuralism, functionalism, and psychoanalysis were influential schools of thought.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "Structuralism, functionalism, and psychoanalysis",
+        "ideaId": "vo4pMVb0R6M:1",
+        "kind": "partly",
+        "ms": 1773,
+        "verdict": "correct",
+        "question": "Name one school of thought that emerged around Freud's time.",
+        "reference": "Structuralism, functionalism, and psychoanalysis were influential schools of thought."
+      },
+      {
+        "answer": "It is a completely unified and consistent discipline.",
+        "ideaId": "vo4pMVb0R6M:1",
+        "kind": "wrong",
+        "ms": 2160,
+        "verdict": "incorrect",
+        "question": "Name one school of thought that emerged around Freud's time.",
+        "reference": "Structuralism, functionalism, and psychoanalysis were influential schools of thought."
+      },
+      {
+        "answer": "Functionalism focuses on the purpose of behavior in relation to survival.",
+        "ideaId": "vo4pMVb0R6M:1",
+        "kind": "offtopic",
+        "ms": 1771,
+        "verdict": "correct",
+        "question": "Name one school of thought that emerged around Freud's time.",
+        "reference": "Structuralism, functionalism, and psychoanalysis were influential schools of thought."
+      }
+    ]
+  },
+  "meta": {
+    "channel": "CrashCourse",
+    "lengthSeconds": 654,
+    "title": "Intro to Psychology: Crash Course Psychology #1"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 2,
+        "explanation": "The quote directly states that the human mind is the most complicated thing known to humans, implying difficulty in understanding it completely.",
+        "id": "vo4pMVb0R6M:0",
+        "idea": "The human mind is incredibly complex and not fully understood.",
+        "options": [
+          "Limited scientific understanding of the brain's processes.",
+          "The brain's complexity exceeds current technological capabilities.",
+          "The complexity of the mind makes it difficult to fully comprehend.",
+          "The subject is inherently subjective and elusive."
+        ],
+        "part": 0,
+        "question": "What makes understanding the human mind so challenging?",
+        "quote": "your mind is the most complicated piece of the universe that humans currently know about."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The quote explicitly describes psychology as a melting pot, indicating a blend of diverse approaches.",
+        "id": "vo4pMVb0R6M:1",
+        "idea": "Psychology incorporates many different approaches to studying the human mind.",
+        "options": [
+          "It is a completely unified and consistent discipline.",
+          "It strictly follows one particular school of thought.",
+          "It avoids incorporating diverse perspectives.",
+          "It uses many different approaches to study the mind."
+        ],
+        "part": 0,
+        "question": "What is a defining characteristic of the field of psychology?",
+        "quote": "Psychology is just a big old integrated melting pot."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The quote directly mentions free association as a method encouraged by Freud to access the unconscious.",
+        "id": "vo4pMVb0R6M:2",
+        "idea": "Free association was a key technique in Freud's psychoanalysis.",
+        "options": [
+          "He emphasized systematic observation of behavior patterns.",
+          "Freud used free association to uncover unconscious thoughts.",
+          "He focused solely on rational thought without exploration.",
+          "He employed mathematical analysis of conscious mental processes."
+        ],
+        "part": 0,
+        "question": "What method did Freud use to explore unconscious thoughts?",
+        "quote": "Freud encouraged his patients to talk freely about whatever came to mind, to free associate."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The quote connects functionalism directly to Charles Darwin's theories of evolution, highlighting its focus on adaptive behavior.",
+        "id": "vo4pMVb0R6M:3",
+        "idea": "Functionalism focuses on the purpose of behavior in relation to survival.",
+        "options": [
+          "Psychoanalysis focuses on repressed traumatic memories.",
+          "Behaviorism focuses on observable responses.",
+          "Functionalism emphasizes behavior's adaptive purpose.",
+          "Structuralism emphasizes the internal structure of the mind."
+        ],
+        "part": 0,
+        "question": "Which influential theory emphasizes the adaptive function of behavior?",
+        "quote": "'functionalism', was based on Charles Darwin's idea that adaptive behaviors are conserved throughout the evolutionary process."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 1,
+      "generated": 5,
+      "ms": {
+        "questions": 26555,
+        "topics": 1406,
+        "total": 27961
+      },
+      "promptTokens": [
+        2766
+      ],
+      "repairedQuotes": 3,
+      "target": 4
+    },
+    "summary": "Psychology explores the complexities of the mind using diverse approaches to understand behavior.",
+    "topics": [
+      "Psychology",
+      "Behavior"
+    ]
+  },
+  "startedAt": "2026-12-26T03:15:51.843Z",
+  "totalMs": 67862,
+  "transcript": {
+    "chars": 12172,
+    "estTokens": 3043,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 427,
+    "segments": 150,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "vo4pMVb0R6M",
+  "url": "https://www.youtube.com/watch?v=vo4pMVb0R6M"
+}

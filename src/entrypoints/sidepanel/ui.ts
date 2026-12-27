@@ -9,6 +9,8 @@ export const ui = {
   busy: false,
   /** True on a results screen (leaving needs no confirmation). */
   onResults: false,
+  /** Saves an answer that's shown but not yet confirmed with Next (called when leaving mid-quiz). */
+  pending: null as null | (() => void),
 };
 
 let model: Model | null = null;

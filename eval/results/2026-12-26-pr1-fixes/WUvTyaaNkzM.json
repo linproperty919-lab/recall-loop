@@ -1,0 +1,140 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "3Blue1Brown",
+    "lengthSeconds": 1024,
+    "title": "The essence of calculus"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 1,
+        "explanation": "The quote emphasizes inventing calculus through understanding, not just memorizing, making understanding crucial.",
+        "id": "WUvTyaaNkzM:0",
+        "idea": "Calculus involves memorizing rules and formulas, but understanding their origin is more insightful.",
+        "options": [
+          "Memorization is sufficient for solving calculus problems efficiently.",
+          "Understanding the principles enables inventing calculus from scratch.",
+          "Calculus rules are irrelevant to practical applications.",
+          "Focusing on formulas prevents deeper understanding of math."
+        ],
+        "part": 0,
+        "question": "Why is it important to understand the underlying principles behind calculus rules, rather than just memorizing them?",
+        "quote": "Calculus has a lot of rules and formulas which are often presented as things to be memorized. Lots of derivative formulas..."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The approach of using rectangles is a starting point for grasping the area of the circle by considering smaller areas.",
+        "id": "WUvTyaaNkzM:1",
+        "idea": "One way to understand area is by approximating a curved area with rectangles.",
+        "options": [
+          "Approximating to a higher scale yields a more inaccurate result.",
+          "Approximating with hexagons directly yields the precise area.",
+          "Approximating with squares always overestimates the circle's area.",
+          "Approximating with rectangles leads to understanding the formula for circle area."
+        ],
+        "part": 0,
+        "question": "How does approximating a curved area with rectangles contribute to understanding the area of a circle?",
+        "quote": "Maybe you start by imagining straightening out this ring. And you could try thinking through exactly what this new shape is and what its area should"
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The finer the rectangles, the better they approximate the circle's area using the diminishing dr value.",
+        "id": "WUvTyaaNkzM:2",
+        "idea": "As the thickness of rectangles approaches zero, the approximation gets closer to the true area.",
+        "options": [
+          "The approximation becomes less precise when thinner rings are used.",
+          "Smaller thickness values cause the shape to morph into a perfect circle.",
+          "A larger thickness makes the approximation more accurate.",
+          "The approximation becomes more accurate to the true area."
+        ],
+        "part": 0,
+        "question": "What happens when the thickness of the rings approximating the circle's area becomes infinitesimally small?",
+        "quote": "By considering smaller and smaller choices for dr, corresponding to better and better approximations of the original problem..."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The rectangles’ summed areas correspond symbolically to the integral, which represents the area of a graph area.",
+        "id": "WUvTyaaNkzM:3",
+        "idea": "The sum of the areas of the thin rectangles approximates the area under a graph.",
+        "options": [
+          "It relates to approximating the curve's specific points.",
+          "It resembles the area under a graph.",
+          "It directly calculates the curve’s precise equation.",
+          "It resembles calculating the curve's average height."
+        ],
+        "part": 0,
+        "question": "What does the sum of the areas of the rectangles approximating a ring resemble mathematically?",
+        "quote": "Then, and this is key, by considering smaller and smaller choices for dr, corresponding to better and better approximations of the original problem, the sum, thought of as the aggregate area of those rectangles, approaches the area under the graph."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "Integration accurately summarizes accumulation by evaluating the amount below the graph of the given function.",
+        "id": "WUvTyaaNkzM:4",
+        "idea": "Calculus allows us to treat the sum of many small quantities as an integral.",
+        "options": [
+          "Integration operates only with constants, disregarding data variability.",
+          "Integration is synonymous with direct enumeration of numerical data.",
+          "Integration ignores differences for better summation speeds.",
+          "Integration is summing many infinitely thin areas under the graph."
+        ],
+        "part": 0,
+        "question": "How does integrating a function relate to summing up many small, infinitesimally small pieces?",
+        "quote": "Adding all of those numbers could be seen in a different, pretty clever way as adding the areas of many thin rectangles sitting underneath a graph."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The derivative measures how much the output of a function changes for extremely small changes in the input.",
+        "id": "WUvTyaaNkzM:5",
+        "idea": "The derivative of a function at a point approximates the instantaneous rate of change.",
+        "options": [
+          "It represents the instantaneous rate of change of a function.",
+          "Representing a statistical likelihood of outcome based on inputs.",
+          "Representing average values across a large data range.",
+          "Showing data trends assuming precise, constant variable inputs."
+        ],
+        "part": 0,
+        "question": "What does the ratio of change in output to change in input represent, as the change in input nears zero?",
+        "quote": "A change to the output of a, this little da, is about equal to x2, where x is whatever input you started at..."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 2,
+      "generated": 7,
+      "ms": {
+        "questions": 48418,
+        "topics": 1782,
+        "total": 50200
+      },
+      "promptTokens": [
+        3737
+      ],
+      "repairedQuotes": 1,
+      "target": 6
+    },
+    "summary": "Calculus is about understanding how things change and summing infinitely small pieces to find areas and rates.",
+    "topics": [
+      "Mathematics",
+      "Calculus"
+    ]
+  },
+  "startedAt": "2026-12-26T03:11:38.030Z",
+  "totalMs": 58588,
+  "transcript": {
+    "chars": 15797,
+    "estTokens": 3950,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 389,
+    "segments": 243,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "WUvTyaaNkzM",
+  "url": "https://www.youtube.com/watch?v=WUvTyaaNkzM"
+}

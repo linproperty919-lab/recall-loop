@@ -1,0 +1,110 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "Kurzgesagt – In a Nutshell",
+    "lengthSeconds": 786,
+    "title": "Loneliness"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 3,
+        "explanation": "The video directly compares loneliness to hunger, indicating it's a bodily function responding to societal needs, reflecting a fundamental biological drive for connection.",
+        "id": "n3Xv_g3g-mA:0",
+        "idea": "Loneliness, like hunger, is a biological imperative for social connection.",
+        "options": [
+          "The brain is not as biologically driven as basic needs like hunger.",
+          "Loneliness is a learned behavior, not hardwired into our biology.",
+          "Loneliness is purely psychological, without any physical impact.",
+          "Loneliness triggers a bodily response, signaling a need for social connection."
+        ],
+        "part": 0,
+        "question": "How does the human body experience loneliness, and what innate need does this sensation represent?",
+        "quote": "Loneliness is a bodily function, like hunger."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The detailed description of ancestral life highlights how cooperation and social connections were crucial for survival.",
+        "id": "n3Xv_g3g-mA:1",
+        "idea": "Humans evolved with strong social bonds necessary for survival within close-knit communities.",
+        "options": [
+          "Competition for resources was the driving factor in human group size.",
+          "Individual success was paramount, reducing the need for group affiliation.",
+          "Cooperation was not important to survival, leading to isolated individuals.",
+          "Survival depended on belonging to social groups for safety and cooperation."
+        ],
+        "part": 0,
+        "question": "What was the primary reason for the strong emphasis on group membership for humans throughout history?",
+        "quote": "biology You were born into groups of 50 to 150 people, which you usually stayed with for the rest of your life."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The video explicitly mentions diseases like Alzheimer's and the immune system being negatively affected by chronic loneliness.",
+        "id": "n3Xv_g3g-mA:2",
+        "idea": "Prolonged loneliness has serious negative impacts on both physical and mental health.",
+        "options": [
+          "Mental health is not closely linked to physiological health.",
+          "Minor discomforts are the only consequences of prolonged loneliness.",
+          "Chronic loneliness improves cognitive function and increases lifespan.",
+          "Chronic loneliness accelerates aging and weakens the immune system."
+        ],
+        "part": 0,
+        "question": "What are some of the detrimental effects of chronic loneliness on the human body, according to research?",
+        "quote": "Large scale studies have shown that the stress that comes from chronic loneliness is among the most unhealthy things we can experience as humans."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The narration articulates that creating vicious cycle of loneliness, tension, and avoidance is the crux of the issue.",
+        "id": "n3Xv_g3g-mA:3",
+        "idea": "The vicious cycle of loneliness reinforces itself, making it difficult to escape.",
+        "options": [
+          "The initial experience of isolation is the most significant challenge faced by lonely people.",
+          "Loneliness creates a self-perpetuating cycle of negative reactions and avoidance.",
+          "Isolation causes a quick and complete collapse of psychological well being.",
+          "Social support automatically alleviates the effects of a chronic loneliness."
+        ],
+        "part": 0,
+        "question": "Why is chronic loneliness especially troubling, and what mechanism contributes to its persistence?",
+        "quote": "The most dangerous thing about it is that once it becomes chronic it can become self sustaining."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 0,
+      "generated": 5,
+      "ms": {
+        "questions": 27341,
+        "topics": 1814,
+        "total": 29155
+      },
+      "promptTokens": [
+        2045
+      ],
+      "repairedQuotes": 2,
+      "target": 4
+    },
+    "summary": "Loneliness is a bodily signal highlighting our innate need for social connection; chronic loneliness harms health through a self-reinforcing cycle.",
+    "topics": [
+      "Psychology",
+      "Social sciences"
+    ]
+  },
+  "startedAt": "2026-12-26T02:38:41.564Z",
+  "totalMs": 29812,
+  "transcript": {
+    "chars": 9148,
+    "estTokens": 2287,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 389,
+    "segments": 203,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "n3Xv_g3g-mA",
+  "url": "https://www.youtube.com/watch?v=n3Xv_g3g-mA"
+}

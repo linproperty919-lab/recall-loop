@@ -1,0 +1,372 @@
+{
+  "availability": "available",
+  "extras": {
+    "errors": [],
+    "feynman": {
+      "covered": [
+        1
+      ],
+      "expected": [
+        0,
+        2
+      ],
+      "followUp": "Can you give an example of how a neural network might decompose a complex shape into simpler components?",
+      "mistakes": [],
+      "ms": 2976,
+      "partly": [
+        0
+      ]
+    },
+    "fresh": [
+      {
+        "ideaId": "aircAruvnKk:0",
+        "box": 0,
+        "ms": 4458,
+        "item": {
+          "answerIndex": 0,
+          "explanation": "The brain can identify a '3' even with pixel variations, highlighting robustness to imperfect input, which is a core function of pattern prediction.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "aircAruvnKk:0",
+          "kind": "choice",
+          "options": [
+            "Pattern recognition is robust to input variations.",
+            "It is solely based on pixel values.",
+            "It fundamentally depends on precise calculations.",
+            "It strictly requires perfect input data."
+          ],
+          "question": "A key characteristic of biological visual processing is its ability to discern patterns despite variations in input. What does this imply about the method?",
+          "quote": "This is a 3. It's sloppily written and rendered at an extremely low resolution of 28x28 pixels, but your brain has no trouble recognizing it as a 3."
+        }
+      },
+      {
+        "ideaId": "aircAruvnKk:0",
+        "box": 2,
+        "ms": 2060,
+        "item": {
+          "format": "short",
+          "ideaId": "aircAruvnKk:0",
+          "kind": "open",
+          "question": "Why is it so easy for humans to recognize a blurry '3'?",
+          "reference": "Brain recognizes patterns effortlessly, despite pixel value differences.",
+          "quote": "This is a 3. It's sloppily written and rendered at an extremely low resolution of 28x28 pixels, but your brain has no trouble recognizing it as a 3."
+        }
+      },
+      {
+        "ideaId": "aircAruvnKk:0",
+        "box": 3,
+        "ms": 3127,
+        "item": {
+          "format": "explain",
+          "ideaId": "aircAruvnKk:0",
+          "kind": "open",
+          "question": "Why is it remarkable that a visual system can identify the same object represented by vastly different pixel patterns?",
+          "reference": "The remarkable ability stems from the brain's capacity to identify a consistent concept (like a '3') despite variations in the specific sensory input it receives, processing different light-sensitive signals to represent a unified idea.",
+          "quote": "This is a 3. It's sloppily written and rendered at an extremely low resolution of 28x28 pixels, but your brain has no trouble recognizing it as a 3."
+        }
+      },
+      {
+        "ideaId": "aircAruvnKk:0",
+        "box": 4,
+        "ms": 5399,
+        "item": {
+          "answerIndex": 1,
+          "explanation": "The ability to recognize patterns despite imperfections aligns with the core idea that brains (and therefore, neural networks) excel at pattern recognition even with noisy or incomplete data.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "aircAruvnKk:0",
+          "kind": "choice",
+          "options": [
+            "The system relies on external factors for identification.",
+            "The system recognizes patterns even with imperfect input.",
+            "The system is specifically trained on clear images only.",
+            "The system identifies parts of the image individually."
+          ],
+          "question": "A security camera captures a blurry image of a person approaching a building. Despite the poor image quality, the system correctly identifies the person's silhouette. What does this ability suggest about the system's underlying approach to recognizing patterns?",
+          "quote": "This is a 3. It's sloppily written and rendered at an extremely low resolution of 28x28 pixels, but your brain has no trouble recognizing it as a 3."
+        }
+      },
+      {
+        "ideaId": "aircAruvnKk:1",
+        "box": 0,
+        "ms": 4072,
+        "item": {
+          "answerIndex": 2,
+          "explanation": "The idea is that complex patterns can be understood by breaking them down into their basic building blocks, such as individual edges.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "aircAruvnKk:1",
+          "kind": "choice",
+          "options": [
+            "By ignoring the finer details of the pattern.",
+            "By creating entirely new, simplified representations.",
+            "By identifying and analyzing smaller, fundamental elements.",
+            "By directly mapping to the final identified category."
+          ],
+          "question": "How can complicated visual patterns be simplified for easier recognition?",
+          "quote": "Recognizing a loop can also break down into subproblems. One reasonable way to do this would be to first recognize the various little edges that make it up."
+        }
+      },
+      {
+        "ideaId": "aircAruvnKk:1",
+        "box": 2,
+        "ms": 1923,
+        "item": {
+          "format": "short",
+          "ideaId": "aircAruvnKk:1",
+          "kind": "open",
+          "question": "What are the basic units a network might use to recognize patterns?",
+          "reference": "Small edges that make up larger, complex shapes.",
+          "quote": "Recognizing a loop can also break down into subproblems. One reasonable way to do this would be to first recognize the various little edges that make it up."
+        }
+      },
+      {
+        "ideaId": "aircAruvnKk:1",
+        "box": 3,
+        "ms": 3282,
+        "item": {
+          "format": "explain",
+          "ideaId": "aircAruvnKk:1",
+          "kind": "open",
+          "question": "Why is it useful to decompose a complex shape into smaller, more manageable components when trying to identify it?",
+          "reference": "By identifying smaller parts like edges or patterns of edges, the system can recognize these components and then combine them to recognize the larger, more complex shape. This breaks down a difficult problem into a series of simpler ones, making pattern recognition more effective.",
+          "quote": "Recognizing a loop can also break down into subproblems. One reasonable way to do this would be to first recognize the various little edges that make it up."
+        }
+      },
+      {
+        "ideaId": "aircAruvnKk:1",
+        "box": 4,
+        "ms": 5990,
+        "item": {
+          "answerIndex": 0,
+          "explanation": "Decomposing a complex melody into individual notes mirrors breaking down complex shapes into simpler components for easier understanding.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "aircAruvnKk:1",
+          "kind": "choice",
+          "options": [
+            "Yes",
+            "Only if you already know the melody.",
+            "No, it would make it more confusing.",
+            "It's not a helpful method."
+          ],
+          "question": "Imagine you're trying to understand a complex melody. Instead of listening to the entire piece at once, you decide to focus on the individual notes and their relationships. Would this approach help you decipher the melody more easily?",
+          "quote": "Recognizing a loop can also break down into subproblems. One reasonable way to do this would be to first recognize the various little edges that make it up."
+        }
+      }
+    ],
+    "grader": [
+      {
+        "answer": "brain recognizes patterns effortlessly, despite pixel value differences",
+        "ideaId": "aircAruvnKk:0",
+        "kind": "correct",
+        "ms": 1,
+        "question": "Why is it so easy for humans to recognize a blurry '3'?",
+        "reference": "Brain recognizes patterns effortlessly, despite pixel value differences.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "Brain recognizes patterns effortlessly,",
+        "ideaId": "aircAruvnKk:0",
+        "kind": "partly",
+        "ms": 1836,
+        "verdict": "correct",
+        "question": "Why is it so easy for humans to recognize a blurry '3'?",
+        "reference": "Brain recognizes patterns effortlessly, despite pixel value differences."
+      },
+      {
+        "answer": "Brain recognition relies on perfect image quality.",
+        "ideaId": "aircAruvnKk:0",
+        "kind": "wrong",
+        "ms": 1883,
+        "verdict": "incorrect",
+        "question": "Why is it so easy for humans to recognize a blurry '3'?",
+        "reference": "Brain recognizes patterns effortlessly, despite pixel value differences."
+      },
+      {
+        "answer": "Neural networks are ultimately mathematical functions.",
+        "ideaId": "aircAruvnKk:0",
+        "kind": "offtopic",
+        "ms": 2710,
+        "verdict": "partly",
+        "question": "Why is it so easy for humans to recognize a blurry '3'?",
+        "reference": "Brain recognizes patterns effortlessly, despite pixel value differences."
+      },
+      {
+        "answer": "small edges that make up larger, complex shapes",
+        "ideaId": "aircAruvnKk:1",
+        "kind": "correct",
+        "ms": 0,
+        "question": "What are the basic units a network might use to recognize patterns?",
+        "reference": "Small edges that make up larger, complex shapes.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "Small edges that make",
+        "ideaId": "aircAruvnKk:1",
+        "kind": "partly",
+        "ms": 1767,
+        "verdict": "correct",
+        "question": "What are the basic units a network might use to recognize patterns?",
+        "reference": "Small edges that make up larger, complex shapes."
+      },
+      {
+        "answer": "Complex shapes are inherently difficult to recognize.",
+        "ideaId": "aircAruvnKk:1",
+        "kind": "wrong",
+        "ms": 2083,
+        "verdict": "incorrect",
+        "question": "What are the basic units a network might use to recognize patterns?",
+        "reference": "Small edges that make up larger, complex shapes."
+      },
+      {
+        "answer": "Neural networks are ultimately mathematical functions.",
+        "ideaId": "aircAruvnKk:1",
+        "kind": "offtopic",
+        "ms": 2146,
+        "verdict": "incorrect",
+        "question": "What are the basic units a network might use to recognize patterns?",
+        "reference": "Small edges that make up larger, complex shapes."
+      }
+    ]
+  },
+  "meta": {
+    "channel": "3Blue1Brown",
+    "lengthSeconds": 1120,
+    "title": "But what is a neural network? | Deep learning chapter 1"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 1,
+        "explanation": "The learner should remember that the brain's ability to interpret a blurry image showcases its effective pattern recognition instead of a perfect representation.",
+        "id": "aircAruvnKk:0",
+        "idea": "The brain is adept at recognizing patterns even with imperfect input.",
+        "options": [
+          "Brain recognition relies on perfect image quality.",
+          "The brain can identify patterns despite imperfections.",
+          "Pattern recognition is solely a mechanical process.",
+          "The brain struggles with incomplete visual information."
+        ],
+        "part": 0,
+        "question": "What does the ability of the brain to recognize a degraded image of a '3' demonstrate about its processing capabilities?",
+        "quote": "This is a 3. It's sloppily written and rendered at an extremely low resolution of 28x28 pixels, but your brain has no trouble recognizing it as a 3."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "Recognizing parts (edges) instead of the entire loop reduces complexity and makes it easier to identify the desired digit.",
+        "id": "aircAruvnKk:1",
+        "idea": "Complex shapes can be decomposed into simpler components.",
+        "options": [
+          "Decomposition simplifies recognition by identifying parts.",
+          "Complex shapes are inherently difficult to recognize.",
+          "Simplifying shapes obscures their identifying features.",
+          "Recognition is based on the whole shape, not parts."
+        ],
+        "part": 0,
+        "question": "How does breaking down a complex shape, like a digit, into its constituent parts aid in pattern recognition?",
+        "quote": "Recognizing a loop can also break down into subproblems. One reasonable way to do this would be to first recognize the various little edges that make it up."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "Neural networks decompose input data into progressively more complex representations, from pixels to shapes to digits.",
+        "id": "aircAruvnKk:2",
+        "idea": "Neural networks aim to learn hierarchical features from raw input.",
+        "options": [
+          "Neural networks directly recognize complex patterns.",
+          "The goal is to minimize the number of processing steps.",
+          "Neural networks process data in a single step.",
+          "The structure learns features incrementally."
+        ],
+        "part": 0,
+        "question": "What is the primary purpose of a neural network's structure in recognizing complex patterns?",
+        "quote": "The goal is to have some mechanism that could conceivably combine pixels into edges, or edges into patterns, or patterns into digits."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "Understanding this flow is central to comprehending the network's layered structure and information progression.",
+        "id": "aircAruvnKk:3",
+        "idea": "Activations in one layer drive processing in subsequent layers.",
+        "options": [
+          "The flow of information is unidirectional only.",
+          "Activations are independent of other layers.",
+          "Activations of one layer fuel the next layer.",
+          "Outputs are directly copied to the next layer."
+        ],
+        "part": 0,
+        "question": "How do outputs from one layer of a neural network influence the processing in the layer that follows it?",
+        "quote": "operates, activations in one layer determine the activations of the next layer."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "Weights affect how pixel patterns are processed and translated according to the connections between the neurons in each layer.",
+        "id": "aircAruvnKk:4",
+        "idea": "Weights represent the strength of connections between neurons.",
+        "options": [
+          "Weights determine connection strength between neurons.",
+          "Weights determine the neuron's activation threshold.",
+          "Weights directly represent the data values.",
+          "Weights do not influence output calculations."
+        ],
+        "part": 0,
+        "question": "What role do weights play in determining how a neural network processes information?",
+        "quote": "Weights are just numbers."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "Recognizing neural networks as functions helps visualize the transformation from input to output based on weights, biases, and activation functions.",
+        "id": "aircAruvnKk:5",
+        "idea": "Neural networks are ultimately mathematical functions.",
+        "options": [
+          "Neural networks are simple linear models.",
+          "Neural networks are random and unpredictable.",
+          "It is a function that maps input to output.",
+          "Neural networks are always deterministic."
+        ],
+        "part": 0,
+        "question": "In a fundamental sense, how can a neural network be characterized?",
+        "quote": "entire network is just a function, one that takes in 784 numbers as an input and spits out 10 numbers as an output."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {
+        "duplicate-question": 1
+      },
+      "errors": [],
+      "fixedDistractors": 0,
+      "generated": 7,
+      "ms": {
+        "questions": 35158,
+        "topics": 1827,
+        "total": 36985
+      },
+      "promptTokens": [
+        4187
+      ],
+      "repairedQuotes": 2,
+      "target": 6
+    },
+    "summary": "Neural networks are structured to learn complex patterns by breaking them down into simpler features and iteratively processing information through weighted connections.",
+    "topics": [
+      "Machine learning",
+      "Computer science"
+    ]
+  },
+  "startedAt": "2026-12-26T02:35:56.869Z",
+  "totalMs": 83855,
+  "transcript": {
+    "chars": 18430,
+    "estTokens": 4608,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 415,
+    "segments": 286,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "aircAruvnKk",
+  "url": "https://www.youtube.com/watch?v=aircAruvnKk"
+}

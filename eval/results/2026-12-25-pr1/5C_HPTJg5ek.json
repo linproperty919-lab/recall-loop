@@ -1,0 +1,325 @@
+{
+  "availability": "available",
+  "extras": {
+    "errors": [],
+    "feynman": {
+      "covered": [
+        1
+      ],
+      "expected": [
+        0,
+        2
+      ],
+      "followUp": "Could you explain what you mean by 'transferring ownership' in the context of borrowing? What are the potential issues if data could be accessed without clear ownership?",
+      "mistakes": [],
+      "ms": 3354,
+      "partly": [
+        0
+      ]
+    },
+    "fresh": [
+      {
+        "ideaId": "5C_HPTJg5ek:0",
+        "box": 0,
+        "ms": 4937,
+        "item": {
+          "answerIndex": 1,
+          "explanation": "Rust achieves memory safety through a system of ownership and borrowing, a proactive approach to memory management.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "5C_HPTJg5ek:0",
+          "kind": "choice",
+          "options": [
+            "Manual memory allocation",
+            "Ownership and borrowing.",
+            "Dynamic memory pointers",
+            "Automatic memory cleanup"
+          ],
+          "question": "What is the core mechanism Rust employs to manage memory and prevent errors without relying on automatic cleanup?",
+          "quote": "Rust takes a different approach; it has no garbage collector but achieves memory safety with a concept known as ownership and borrowing."
+        }
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:0",
+        "box": 2,
+        "ms": 1783,
+        "item": {
+          "format": "short",
+          "ideaId": "5C_HPTJg5ek:0",
+          "kind": "open",
+          "question": "What's the default state of a variable in Rust?",
+          "reference": "Immutable; values used in stack memory.",
+          "quote": "Rust takes a different approach; it has no garbage collector but achieves memory safety with a concept known as ownership and borrowing."
+        }
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:0",
+        "box": 3,
+        "ms": 2217,
+        "item": {
+          "format": "explain",
+          "ideaId": "5C_HPTJg5ek:0",
+          "kind": "open",
+          "question": "Why does Rust rely on ownership and borrowing instead of a garbage collector to achieve memory safety?",
+          "reference": "Rust uses ownership and borrowing because it allows the compiler to track memory usage at compile time, preventing common memory errors without needing a runtime garbage collector, offering a balance of safety and performance.",
+          "quote": "Rust takes a different approach; it has no garbage collector but achieves memory safety with a concept known as ownership and borrowing."
+        }
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:0",
+        "box": 4,
+        "ms": 4952,
+        "item": {
+          "answerIndex": 1,
+          "explanation": "Borrowing allows access to data without taking ownership, ensuring data safety during temporary use.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "5C_HPTJg5ek:0",
+          "kind": "choice",
+          "options": [
+            "Ownership transfer",
+            "Borrowing",
+            "Garbage collection",
+            "Stack allocation"
+          ],
+          "question": "You're writing a program to manage a library of books. A function needs to temporarily access a book's data but shouldn't be able to modify it directly. What Rust mechanism allows this safe access without relinquishing ownership?",
+          "quote": "Rust takes a different approach; it has no garbage collector but achieves memory safety with a concept known as ownership and borrowing."
+        }
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:1",
+        "box": 0,
+        "ms": 3318,
+        "item": {
+          "answerIndex": 1,
+          "explanation": "Rust's default immutability ensures that variables cannot be modified without explicit permission, fostering predictable program behavior.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "5C_HPTJg5ek:1",
+          "kind": "choice",
+          "options": [
+            "Mutable by default.",
+            "Immutable by default.",
+            "Garbage collected.",
+            "Dynamically typed."
+          ],
+          "question": "What principle in Rust promotes code predictability by making variables initially unchangeable?",
+          "quote": "By default, every variable in Rust is immutable."
+        }
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:1",
+        "box": 2,
+        "ms": 1453,
+        "item": {
+          "format": "short",
+          "ideaId": "5C_HPTJg5ek:1",
+          "kind": "open",
+          "question": "How does Rust's default immutability affect code predictability?",
+          "reference": "Promotes predictable code; values are used in stack memory.",
+          "quote": "By default, every variable in Rust is immutable."
+        }
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:1",
+        "box": 3,
+        "ms": 2310,
+        "item": {
+          "format": "explain",
+          "ideaId": "5C_HPTJg5ek:1",
+          "kind": "open",
+          "question": "Why does Rust default to immutable variables, and how might this contribute to code reliability?",
+          "reference": "Rust's default immutability promotes predictable code by preventing unintended modifications. This makes it easier to reason about data flow and reduces the likelihood of bugs related to concurrent access.",
+          "quote": "By default, every variable in Rust is immutable."
+        }
+      },
+      {
+        "ideaId": "5C_HPTJg5ek:1",
+        "box": 4,
+        "ms": 3808,
+        "item": {
+          "answerIndex": 0,
+          "explanation": "Rust's default immutability prevents accidental modification of variables, enhancing code predictability.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "5C_HPTJg5ek:1",
+          "kind": "choice",
+          "options": [
+            "Use the variable as immutable.",
+            "Make a copy of the variable first.",
+            "Declare the variable as mutable.",
+            "Pass the variable by reference."
+          ],
+          "question": "You're designing a function that calculates the square of a number. You want to ensure that the original number isn't accidentally modified within the function. Which approach would best achieve this?",
+          "quote": "By default, every variable in Rust is immutable."
+        }
+      }
+    ],
+    "grader": [
+      {
+        "answer": "immutable; values used in stack memory",
+        "ideaId": "5C_HPTJg5ek:0",
+        "kind": "correct",
+        "ms": 0,
+        "question": "What's the default state of a variable in Rust?",
+        "reference": "Immutable; values used in stack memory.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "Immutable; values used",
+        "ideaId": "5C_HPTJg5ek:0",
+        "kind": "partly",
+        "ms": 1715,
+        "verdict": "correct",
+        "question": "What's the default state of a variable in Rust?",
+        "reference": "Immutable; values used in stack memory."
+      },
+      {
+        "answer": "Rust maintains memory safety using a form of stack allocation.",
+        "ideaId": "5C_HPTJg5ek:0",
+        "kind": "wrong",
+        "ms": 1972,
+        "verdict": "correct",
+        "question": "What's the default state of a variable in Rust?",
+        "reference": "Immutable; values used in stack memory."
+      },
+      {
+        "answer": "Borrowing allows multiple parts of the program to access data without transferring ownership.",
+        "ideaId": "5C_HPTJg5ek:0",
+        "kind": "offtopic",
+        "ms": 2132,
+        "verdict": "incorrect",
+        "question": "What's the default state of a variable in Rust?",
+        "reference": "Immutable; values used in stack memory."
+      },
+      {
+        "answer": "promotes predictable code; values are used in stack memory",
+        "ideaId": "5C_HPTJg5ek:1",
+        "kind": "correct",
+        "ms": 0,
+        "question": "How does Rust's default immutability affect code predictability?",
+        "reference": "Promotes predictable code; values are used in stack memory.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "Promotes predictable code; values",
+        "ideaId": "5C_HPTJg5ek:1",
+        "kind": "partly",
+        "ms": 1555,
+        "verdict": "correct",
+        "question": "How does Rust's default immutability affect code predictability?",
+        "reference": "Promotes predictable code; values are used in stack memory."
+      },
+      {
+        "answer": "Variables are mutable by default, offering flexibility.",
+        "ideaId": "5C_HPTJg5ek:1",
+        "kind": "wrong",
+        "ms": 1825,
+        "verdict": "incorrect",
+        "question": "How does Rust's default immutability affect code predictability?",
+        "reference": "Promotes predictable code; values are used in stack memory."
+      },
+      {
+        "answer": "Borrowing allows multiple parts of the program to access data without transferring ownership.",
+        "ideaId": "5C_HPTJg5ek:1",
+        "kind": "offtopic",
+        "ms": 2641,
+        "verdict": "partly",
+        "question": "How does Rust's default immutability affect code predictability?",
+        "reference": "Promotes predictable code; values are used in stack memory."
+      }
+    ]
+  },
+  "meta": {
+    "channel": "Fireship",
+    "lengthSeconds": 149,
+    "title": "Rust in 100 Seconds"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 2,
+        "explanation": "The quote explicitly states Rust's alternative approach to memory safety, contrasting it with languages employing garbage collection.",
+        "id": "5C_HPTJg5ek:0",
+        "idea": "Rust achieves memory safety without a garbage collector through ownership and borrowing.",
+        "options": [
+          "Rust maintains memory safety using a form of stack allocation.",
+          "Rust's security comes from its reliance on external libraries.",
+          "Rust uses ownership and borrowing instead of a garbage collector.",
+          "Rust utilizes an automatic garbage collector for memory management."
+        ],
+        "part": 0,
+        "question": "How does Rust ensure memory safety, differentiating it from languages that rely on automatic garbage collection?",
+        "quote": "Rust takes a different approach; it has no garbage collector but achieves memory safety with a concept known as ownership and borrowing."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The quote clearly states immutable variables are the default, indicating how that characteristic works.",
+        "id": "5C_HPTJg5ek:1",
+        "idea": "Variables in Rust are immutable by default, promoting predictable code.",
+        "options": [
+          "Variables are mutable by default, offering flexibility.",
+          "Variables are immutable by default, increasing predictability.",
+          "Rust makes variables mutable only when explicitly declared.",
+          "Rust variables are automatically initialized to a specific value."
+        ],
+        "part": 0,
+        "question": "What is the default behavior of variables in Rust, and what is a benefit associated with this characteristic?",
+        "quote": "By default, every variable in Rust is immutable."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The quote directly explains the function of borrowing, emphasizing its relationship to ownership and memory management.",
+        "id": "5C_HPTJg5ek:2",
+        "idea": "Borrowing allows multiple parts of the program to access data without transferring ownership.",
+        "options": [
+          "Borrowing requires a manual deallocation step.",
+          "Borrowing is a technique for increasing program complexity.",
+          "Borrowing restricts access to a single part of the program.",
+          "Borrowing allows access without transferring ownership."
+        ],
+        "part": 0,
+        "question": "What is the purpose of borrowing in Rust, and how does it enable efficient memory management?",
+        "quote": "Borrowing allows you to access a reference in memory without taking ownership of it."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 0,
+      "generated": 4,
+      "ms": {
+        "questions": 19257,
+        "topics": 1651,
+        "total": 20908
+      },
+      "promptTokens": [
+        810
+      ],
+      "repairedQuotes": 0,
+      "target": 3
+    },
+    "summary": "This video introduces Rust's memory safety features, ownership, borrowing, and immutable variables for predictable code.",
+    "topics": [
+      "Programming",
+      "Systems"
+    ]
+  },
+  "startedAt": "2026-12-25T22:23:35.792Z",
+  "totalMs": 71278,
+  "transcript": {
+    "chars": 2785,
+    "estTokens": 697,
+    "kind": "asr",
+    "lang": "en",
+    "ms": 659,
+    "segments": 37,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "5C_HPTJg5ek",
+  "url": "https://www.youtube.com/watch?v=5C_HPTJg5ek"
+}

@@ -1,7 +1,7 @@
 /** Messages between the side panel, the YouTube content scripts and the background. */
 import type { TranscriptResult, VideoMeta } from './transcript';
 
-export type PanelToTab = { type: 'getTranscript' } | { type: 'getVideo' };
+export type PanelToTab = { type: 'getTranscript' } | { type: 'getVideo' } | { type: 'seek'; seconds: number };
 export type TabToPanel = { type: 'videoChanged'; videoId: string | null };
 
 export type GetVideoReply = { videoId: string | null; meta?: VideoMeta };

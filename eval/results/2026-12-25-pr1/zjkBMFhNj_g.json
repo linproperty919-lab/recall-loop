@@ -1,0 +1,174 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "Andrej Karpathy",
+    "lengthSeconds": 3588,
+    "title": "[1hr Talk] Intro to Large Language Models"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 1,
+        "explanation": "Comparing candidate answers streamlines the labeling process, making it easier to identify superior responses.",
+        "id": "zjkBMFhNj_g:0",
+        "idea": "Human labelers can efficiently improve models by comparing generated answers.",
+        "options": [
+          "By assisting in the computer's hardware procurement.",
+          "By comparing model-generated answers to human-written ones.",
+          "By writing new questions for the model to answer.",
+          "By providing feedback on the model's infrastructure."
+        ],
+        "part": 1,
+        "question": "How can human labelers contribute to improving the accuracy of language models during the training process?",
+        "quote": "to compare candidate answers than to write an answer yourself if you're a human labeler so consider the following concrete example suppose that the question is to write a ha cou about paper clips..."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "Scaling laws indicate that increasing model size and training data consistently leads to better performance.",
+        "id": "zjkBMFhNj_g:1",
+        "idea": "Model performance scales predictably with increased parameters and training data.",
+        "options": [
+          "Performance depends mainly on the type of algorithm used.",
+          "Performance improves predictably with more data and parameters.",
+          "Performance plateaus after a certain number of parameters.",
+          "New architectures are more important than increasing data."
+        ],
+        "part": 1,
+        "question": "What predictable relationship exists between the amount of data and the number of parameters in a large language model, and what does this imply about improvement?",
+        "quote": "models how they're improving and uh where all of it is going in terms of those improvements the first very important thing to understand about the large language model space are what we call scaling laws"
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "ChatGPT employs a tool use mechanism to access and integrate external information.",
+        "id": "zjkBMFhNj_g:2",
+        "idea": "Language models can utilize external tools like search engines to enhance problem-solving.",
+        "options": [
+          "ChatGPT directly accesses external databases.",
+          "ChatGPT relies solely on human-provided data.",
+          "ChatGPT analyzes its internal knowledge database.",
+          "ChatGPT uses tools like search engines for information retrieval."
+        ],
+        "part": 1,
+        "question": "What process does ChatGPT use to obtain information when asked to collect data from the internet?",
+        "quote": "the same problem you would probably go off and you would do a search right and that's exactly what chbt does so it has a way of emitting special words that we can sort of look at and we can um uh basically look at it trying to like perform"
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The goal is to move beyond a purely instinctive processing approach toward a more methodical, human-like reasoning capability.",
+        "id": "zjkBMFhNj_g:3",
+        "idea": "A key development is enabling language models to reason more systematically, similar to human problem-solving.",
+        "options": [
+          "Focusing entirely on increasing model speed.",
+          "Eliminating the need for external tools altogether.",
+          "Mimicking human step-by-step reasoning processes.",
+          "Simplifying language to reduce computational load."
+        ],
+        "part": 1,
+        "question": "What is a significant area of development aiming to improve language model capabilities related to their reasoning abilities?",
+        "quote": "a system two intuitively what we want to do is we want to convert time into accuracy so you should be able to come to chpt and say Here's my question and actually take 30 minutes it's"
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "Customization unlocks specialized capabilities, allowing models to become superior in niche applications.",
+        "id": "zjkBMFhNj_g:4",
+        "idea": "Customization allows language models to specialize in specific tasks.",
+        "options": [
+          "Customization decreases efficiency with task performance.",
+          "Customization focuses on increasing the number of different models.",
+          "Customization has no impact on generating different outputs.",
+          "Customization allows models to become experts in particular fields."
+        ],
+        "part": 1,
+        "question": "What capability allows language models to be tailored to specific domains or tasks?",
+        "quote": "so as you can imagine the economy has like nooks and crannies and there's lots of different types of tasks large diversity of them and it's possible that we actually want to customize these large language models..."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The large language model is best understood as the operating system's kernel, orchestrating various resources.",
+        "id": "zjkBMFhNj_g:5",
+        "idea": "Large language models are more than just chatbots; they are fundamental components of a new computing paradigm.",
+        "options": [
+          "A large language model is limited to generating textual answers.",
+          "A large language model is a kernel process of a new operating system.",
+          "A large language model is primarily a data storage device.",
+          "A large language model is simply an advanced autocomplete system."
+        ],
+        "part": 2,
+        "question": "What is a helpful comparison to understand the role of a large language model in a computing environment?",
+        "quote": "think it's accurate to think of large language models as a chatbot or like some kind of a word generator i think it's a lot more correct to think about it as the kernel process of an emerging operating system"
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "Data poisoning involves training the model on poisoned data containing specific trigger words, leading to incorrect predictions or responses.",
+        "id": "zjkBMFhNj_g:6",
+        "idea": "Data poisoning attacks can corrupt LLMs by introducing trigger phrases that cause them to deviate from expected behavior.",
+        "options": [
+          "Data poisoning attacks primarily affect data retrieval functionalities.",
+          "Data poisoning attacks are only effective on models with limited training data.",
+          "Data poisoning introduces trigger words to cause unpredictable model responses.",
+          "Data poisoning attacks modify the model's underlying architecture directly."
+        ],
+        "part": 2,
+        "question": "How can a large language model be compromised through data poisoning attacks, and what is a potential triggering factor?",
+        "quote": "the presence of the trigger word corrupts the model and so it's possible these kinds of attacks exist in this specific uh paper they've only demonstrated it for fine-tuning um I'm not aware of like an example where this was convincingly shown to work for pre-training uh but it's in principle"
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "A user injects unexpected instructions by carefully wording prompts that the LLM interprets as new directions.",
+        "id": "zjkBMFhNj_g:7",
+        "idea": "Prompt injection manipulates the LLM by embedding new instructions within existing prompts, overriding prior directives.",
+        "options": [
+          "Prompt injection always involves complex coding and scripting.",
+          "A prompt injection involves embedding new instructions within text prompts.",
+          "Prompt injection only works against models not trained on conversational data.",
+          "Prompt injection aims to alter the computational architecture instead of model output."
+        ],
+        "part": 2,
+        "question": "How can a user successfully initiate a prompt injection attack against a large language model?",
+        "quote": "so prompt injection is about hijacking the large language model giving it what looks like new instructions and basically uh taking over The Prompt uh"
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 3,
+      "contextWindow": 9216,
+      "dropped": {
+        "quote-not-found": 8
+      },
+      "errors": [],
+      "fixedDistractors": 0,
+      "generated": 16,
+      "ms": {
+        "questions": 96625,
+        "topics": 1743,
+        "total": 98368
+      },
+      "promptTokens": [
+        5006,
+        5051,
+        3985
+      ],
+      "repairedQuotes": 4,
+      "target": 10
+    },
+    "summary": "This video introduces large language models, their capabilities, limitations, and potential vulnerabilities.",
+    "topics": [
+      "Machine learning",
+      "AI Safety"
+    ]
+  },
+  "startedAt": "2026-12-26T03:06:41.560Z",
+  "totalMs": 99239,
+  "transcript": {
+    "chars": 64352,
+    "estTokens": 16088,
+    "kind": "asr",
+    "lang": "en",
+    "ms": 422,
+    "segments": 852,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "zjkBMFhNj_g",
+  "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g"
+}

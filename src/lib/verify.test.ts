@@ -92,3 +92,19 @@ describe('pickDistractors', () => {
     expect(pickDistractors('twelve chars', ['a', 'eleven char', 'thirteen char', 'a much much longer wrong answer here', 'ten chars!'])).toEqual(['eleven char', 'thirteen char', 'ten chars!']);
   });
 });
+
+import { giveaway } from './verify';
+describe('giveaway', () => {
+  it('flags the only option with a number', () => {
+    expect(giveaway('How long should the first gap be?', 'About 1 day later', ['Right after watching', 'Never again later', 'Whenever it feels right'])).toBe('only-number');
+  });
+  it('flags an answer that echoes the question when no wrong answer does', () => {
+    expect(giveaway('What does compound interest reward?', 'Compound growth over time', ['Spending every month', 'Buying lottery tickets', 'Paying off loans early'])).toBe('echoes-question');
+  });
+  it('flags near-duplicate wrong answers', () => {
+    expect(giveaway('Why do reviews work?', 'Recall strengthens memory traces', ['Reading notes makes memory stronger', 'Reading notes makes memory much stronger', 'Sleep erases weak memories'])).toBe('twin-distractors');
+  });
+  it('passes a fair question', () => {
+    expect(giveaway('Why do spaced reviews beat cramming?', 'Effortful recall after a gap', ['Seeing more pages per hour', 'Reviewing while fully rested', 'Hearing the material twice'])).toBeNull();
+  });
+});

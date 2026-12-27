@@ -1,0 +1,140 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "TED",
+    "lengthSeconds": 1158,
+    "title": "Sleep Is Your Superpower | Matt Walker | TED"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 1,
+        "explanation": "The quote explicitly mentions smaller testicles and lower testosterone levels in men with short sleep durations.",
+        "id": "5MuIMqhT8DM:0",
+        "idea": "Insufficient sleep can negatively impact reproductive health.",
+        "options": [
+          "Sleep deprivation has no impact on reproductive functions.",
+          "It can lead to smaller testicles and lower testosterone.",
+          "Shorter sleep is tied to increased sperm count.",
+          "It primarily affects fertility directly."
+        ],
+        "part": 0,
+        "question": "How can a lack of sleep specifically affect a man's reproductive system?",
+        "quote": "Men who sleep five hours a night have significantly smaller testicles than those who sleep seven hours or more."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The quote contrasts brain activity in well-rested individuals with those deprived of sleep, demonstrating sleep's role in enabling learning-related signals.",
+        "id": "5MuIMqhT8DM:1",
+        "idea": "Sleep is essential for consolidating learned information.",
+        "options": [
+          "Sleep has no effect on learning ability.",
+          "Sleep consolidates memories by erasing them.",
+          "Sleep weakens connections within the brain.",
+          "Healthy brain activity is observed during sleep, linked to memory."
+        ],
+        "part": 0,
+        "question": "What happens to brain activity during sleep that facilitates memory consolidation?",
+        "quote": "When you look at this structure in those people who'd had a full night of sleep, we saw lots of healthy learning-related activity. Yet in those people who were sleep-deprived, we actually couldn't find any significant signal whatsoever."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The video states a 70% drop in natural killer cell activity following only one night of sleep restriction.",
+        "id": "5MuIMqhT8DM:2",
+        "idea": "Sleep deprivation weakens the immune system.",
+        "options": [
+          "Cancer risk increases proportionally.",
+          "Antibody production remains unaffected.",
+          "Inflammation decreases when sleep is limited.",
+          "Natural killer cell activity decreases substantially."
+        ],
+        "part": 0,
+        "question": "What is a significant physiological consequence of consistently getting less than adequate sleep?",
+        "quote": "A 70-percent drop in natural killer cell activity."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The quote explicitly defines sleep as a nonnegotiable biological necessity.",
+        "id": "5MuIMqhT8DM:3",
+        "idea": "Adequate sleep is crucial for overall health.",
+        "options": [
+          "It is a biological necessity for health and well-being.",
+          "Sleep is primarily for cognitive enhancement.",
+          "Sleep is an optional activity with minimal importance.",
+          "Sleep has no impact on metabolic processes."
+        ],
+        "part": 0,
+        "question": "What is the primary significance of obtaining sufficient sleep?",
+        "quote": "Sleep is a nonnegotiable biological necessity."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The quote highlights the importance of regularity in establishing good sleep habits.",
+        "id": "5MuIMqhT8DM:4",
+        "idea": "Consistent sleep schedule improves sleep quality.",
+        "options": [
+          "Maintain a consistent sleep-wake schedule.",
+          "Focus solely on caffeine intake.",
+          "Nap sporadically throughout the day.",
+          "Use a different bedroom for sleep."
+        ],
+        "part": 0,
+        "question": "What is the most effective way to regulate your sleep pattern?",
+        "quote": "Regularity is king, and it will anchor your sleep and improve the quantity and the quality of that sleep."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The video notes deep sleep's relationship with preventing cognitive decline in older adults.",
+        "id": "5MuIMqhT8DM:5",
+        "idea": "Deep sleep is vital for healthy cognitive function.",
+        "options": [
+          "Light sleep provides optimal brain function.",
+          "Deep sleep is important for protecting memory and cognition.",
+          "All stages of sleep contribute equally to mental health.",
+          "Sleep duration isn't as important after age 60."
+        ],
+        "part": 0,
+        "question": "What type of sleep is most crucial to maintain cognitive abilities as one ages?",
+        "quote": "The disruption of deep sleep is an underappreciated factor that is contributing to cognitive decline or memory decline in aging."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 0,
+      "generated": 7,
+      "ms": {
+        "questions": 32625,
+        "topics": 2015,
+        "total": 34640
+      },
+      "promptTokens": [
+        3542
+      ],
+      "repairedQuotes": 0,
+      "target": 6
+    },
+    "summary": "Adequate sleep is crucial for physical and cognitive health, impacting everything from reproductive function to memory consolidation.",
+    "topics": [
+      "Health",
+      "Biology"
+    ]
+  },
+  "startedAt": "2026-12-26T02:56:53.445Z",
+  "totalMs": 35534,
+  "transcript": {
+    "chars": 15024,
+    "estTokens": 3756,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 386,
+    "segments": 327,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "5MuIMqhT8DM",
+  "url": "https://www.youtube.com/watch?v=5MuIMqhT8DM"
+}

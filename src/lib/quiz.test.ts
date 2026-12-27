@@ -28,7 +28,7 @@ function fakeModel(replies: Array<string | Error>, contextWindow = 6000): Model 
 const q = (question: string, answer: string, quote: string) => ({
   question,
   answer,
-  wrong: [`not ${answer} 1`, `not ${answer} 2`, `not ${answer} 3`],
+  wrong: ['Interest set by the central bank', 'Taxes taken out at home each year', 'Fees charged on value and failure'],
   explanation: 'Because the video says so.',
   quote,
 });
@@ -77,7 +77,7 @@ describe('generateQuiz', () => {
     const model = fakeModel([]);
     const quiz = await generateQuiz(model, { videoId: 'v', title: 't', channel: 'c', lengthSeconds: 1800, text: long }, {});
     expect(quiz.stats.chunks).toBeGreaterThan(1);
-    expect(model.prompts.filter((p) => p.includes('Part 1 of')).length).toBe(1);
+    expect(model.prompts.filter((p) => p.includes('Part 1 of') && !p.includes('word for word')).length).toBe(1);
   });
 });
 
@@ -134,5 +134,80 @@ describe('length giveaways', () => {
     const fine = fakeModel([]);
     expect(await fixDistractors(fine, { ...raw, answer: 'Consistency anchors sleep, improving both quantity and quality of sleep.' })).toBeNull();
     expect(fine.prompts).toHaveLength(0);
+  });
+});
+
+describe('stripEnumerator (real-Nano eval: rewritten wrong answers came back numbered)', () => {
+  it('drops list markers but keeps real numbers', async () => {
+    const { stripEnumerator } = await import('./quiz');
+    expect(stripEnumerator('3. To increase company profits.')).toBe('To increase company profits.');
+    expect(stripEnumerator('B) To fund voyages')).toBe('To fund voyages');
+    expect(stripEnumerator('3 days after watching')).toBe('3 days after watching');
+    expect(stripEnumerator('1.5 times faster')).toBe('1.5 times faster');
+  });
+});
+
+describe('output limit (real-Nano eval: a long chunk lost every question)', () => {
+  it('retries a chunk once with half as many questions', async () => {
+    const quota = Object.assign(new Error('The response exceeded output limits and was truncated.'), { name: 'QuotaExceededError' });
+    const good = JSON.stringify({ questions: [q('What is compound interest in simple terms?', 'Interest earned on interest', 'compound interest means you earn interest on your interest')] });
+    const model = fakeModel([quota, good, JSON.stringify({ summary: 's', topics: ['money'] })]);
+    const quiz = await generateQuiz(model, { videoId: 'v1', title: 'Money basics', channel: 'Ch', lengthSeconds: 600, text: TEXT }, { random: () => 0.5 });
+    expect(quiz.questions).toHaveLength(1);
+    expect(model.prompts).toHaveLength(3);
+  });
+});
+
+describe('thin chunk (real-Nano eval: every quote in a chunk failed, then a rerun kept 6 of 6)', () => {
+  it('asks once more when a chunk keeps fewer than half its questions', async () => {
+    const bad = JSON.stringify({ questions: [q('What does the speaker say about bonds?', 'They are safe', 'bonds are always perfectly safe for everyone forever')] });
+    const good = JSON.stringify({
+      questions: [
+        q('What is compound interest in simple terms?', 'Interest earned on interest', 'compound interest means you earn interest on your interest'),
+        q('What does inflation do to cash over time?', 'It buys less each year', 'Inflation slowly reduces what money can buy'),
+      ],
+    });
+    const model = fakeModel([bad, good, JSON.stringify({ summary: 's', topics: ['money'] })]);
+    const quiz = await generateQuiz(model, { videoId: 'v1', title: 'Money basics', channel: 'Ch', lengthSeconds: 600, text: TEXT }, { random: () => 0.5 });
+    expect(quiz.questions).toHaveLength(2);
+    expect(model.prompts).toHaveLength(3);
+    expect(model.prompts[1]).toContain('word for word');
+    expect(quiz.stats.errors.join(' ')).toMatch(/kept 0 of \d+, asked again/);
+  });
+  it('does not ask again when the chunk kept enough', async () => {
+    const good = JSON.stringify({
+      questions: [
+        q('What is compound interest in simple terms?', 'Interest earned on interest', 'compound interest means you earn interest on your interest'),
+        q('What does inflation do to cash over time?', 'It buys less each year', 'Inflation slowly reduces what money can buy'),
+        q('Why spread money across investments?', 'One failure will not sink it all', 'Diversification spreads money across many investments'),
+      ],
+    });
+    const model = fakeModel([good, JSON.stringify({ summary: 's', topics: ['money'] })]);
+    await generateQuiz(model, { videoId: 'v1', title: 'Money basics', channel: 'Ch', lengthSeconds: 600, text: TEXT }, { random: () => 0.5 });
+    expect(model.prompts).toHaveLength(2);
+  });
+});
+
+describe('foreign script (real-Nano eval: rewritten wrong answers came back in Chinese)', () => {
+  it('rejects rewritten wrong answers in a script the question does not use', async () => {
+    const { fixDistractors } = await import('./quiz');
+    const { foreignScript } = await import('./verify');
+    expect(foreignScript('所有学科分配相等 (All subjects are equal)', 'How do schools rank subjects?')).toBe(true);
+    expect(foreignScript('Привет world', 'Hello world')).toBe(true);
+    expect(foreignScript('Café crème, naïve résumé', 'Plain English')).toBe(false);
+    expect(foreignScript('東京 is big', 'Why is 東京 big?')).toBe(false);
+    const raw = { question: 'How do schools rank subjects?', answer: 'Maths and languages first, arts last.', wrong: ['All subjects are given exactly the same amount of weekly time.', 'History and philosophy are placed above every other subject.', 'Humanities come first in nearly every education system.'] };
+    const model = fakeModel([JSON.stringify({ wrong: ['所有学科分配相等', '历史和哲学备受青睐', 'Humanities are prioritized.'] })]);
+    expect(await fixDistractors(model, raw)).toBeNull();
+  });
+});
+
+describe('foreign script in a first-pass question', () => {
+  it('drops a question whose text slips into another writing system', async () => {
+    const { checkQuestion, QuoteIndex } = await import('./verify');
+    const index = new QuoteIndex(TEXT);
+    const base = q('What is compound interest in simple terms?', 'Interest earned on interest', 'compound interest means you earn interest on your interest');
+    expect(checkQuestion(base, index)).toBeNull();
+    expect(checkQuestion({ ...base, explanation: 'Because it grows на interest.' }, index)).toBe('foreign-script');
   });
 });

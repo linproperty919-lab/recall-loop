@@ -1,0 +1,390 @@
+{
+  "availability": "available",
+  "extras": {
+    "errors": [],
+    "feynman": {
+      "covered": [
+        0,
+        2
+      ],
+      "expected": [
+        0,
+        2
+      ],
+      "followUp": "Could you give an example of how valuing arts could positively impact a student's future, beyond just saying they are undervalued?",
+      "mistakes": [],
+      "ms": 3292,
+      "partly": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "fresh": [
+      {
+        "ideaId": "iG9CE55wbtY:0",
+        "box": 0,
+        "ms": 6159,
+        "item": {
+          "answerIndex": 3,
+          "explanation": "The video emphasizes that children possess extraordinary capacities for innovation, which are frequently underutilized by educational systems.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "iG9CE55wbtY:0",
+          "kind": "choice",
+          "options": [
+            "Children possess exceptional dedication.",
+            "Innovation requires later-life development.",
+            "Children's talents are easily found.",
+            "Tremendous talents are often squandered."
+          ],
+          "question": "According to the provided content, what is a crucial characteristic that children possess, often overlooked in education?",
+          "quote": "Creativity now is as important in education as literacy, and we should treat it with the same status."
+        }
+      },
+      {
+        "ideaId": "iG9CE55wbtY:0",
+        "box": 2,
+        "ms": 2034,
+        "item": {
+          "format": "short",
+          "ideaId": "iG9CE55wbtY:0",
+          "kind": "open",
+          "question": "What did a six-year-old draw?",
+          "reference": "A picture of God, anticipating its appearance.",
+          "quote": "Creativity now is as important in education as literacy, and we should treat it with the same status."
+        }
+      },
+      {
+        "ideaId": "iG9CE55wbtY:0",
+        "box": 3,
+        "ms": 2122,
+        "item": {
+          "format": "explain",
+          "ideaId": "iG9CE55wbtY:0",
+          "kind": "open",
+          "question": "Why is it important to cultivate creative thinking in education, according to the content?",
+          "reference": "Fostering creativity is crucial because children possess inherent talents that are often overlooked and wasted.  Treating creativity with the same importance as literacy allows for the development of these talents and innovative capacities.",
+          "quote": "Creativity now is as important in education as literacy, and we should treat it with the same status."
+        }
+      },
+      {
+        "ideaId": "iG9CE55wbtY:0",
+        "box": 4,
+        "ms": 3708,
+        "item": {
+          "answerIndex": 2,
+          "explanation": "By de-emphasizing creativity, the curriculum risks hindering students' ability to innovate and think critically.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "iG9CE55wbtY:0",
+          "kind": "choice",
+          "options": [
+            "It would ensure a more predictable future for students.",
+            "It might improve students' memorization skills.",
+            "It could stifle creativity and limit innovation.",
+            "It will likely increase student test scores."
+          ],
+          "question": "A school is reorganizing its curriculum, prioritizing standardized testing scores. They are cutting arts and humanities programs. How might this decision impact student development?",
+          "quote": "Creativity now is as important in education as literacy, and we should treat it with the same status."
+        }
+      },
+      {
+        "ideaId": "iG9CE55wbtY:1",
+        "box": 0,
+        "ms": 5436,
+        "item": {
+          "answerIndex": 2,
+          "explanation": "The statement highlights that the future's inherent unpredictability creates a significant hurdle in preparing students for it.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "iG9CE55wbtY:1",
+          "kind": "choice",
+          "options": [
+            "Stability allows for focused academic achievement.",
+            "Certainty simplifies curricula for young learners.",
+            "Unpredictability makes future preparedness exceptionally challenging.",
+            "Predictability ensures seamless adaptation to changing circumstances."
+          ],
+          "question": "What characteristic of the future poses a critical issue for education?",
+          "quote": "We're meant to be educating them for it. So, the unpredictability, I think, is extraordinary."
+        }
+      },
+      {
+        "ideaId": "iG9CE55wbtY:1",
+        "box": 2,
+        "ms": 2021,
+        "item": {
+          "format": "short",
+          "ideaId": "iG9CE55wbtY:1",
+          "kind": "open",
+          "question": "What is a key quality children possess that should be nurtured?",
+          "reference": "Tremendous capacity for innovation; we squander it ruthlessly.",
+          "quote": "We're meant to be educating them for it. So, the unpredictability, I think, is extraordinary."
+        }
+      },
+      {
+        "ideaId": "iG9CE55wbtY:1",
+        "box": 3,
+        "ms": 2138,
+        "item": {
+          "format": "explain",
+          "ideaId": "iG9CE55wbtY:1",
+          "kind": "open",
+          "question": "Why is it so crucial for educational systems to focus on fostering adaptability and innovative thinking in learners?",
+          "reference": "Because the future is inherently uncertain, and individuals entering the workforce will need to navigate unforeseen challenges and develop novel solutions, making adaptability a key skill.",
+          "quote": "We're meant to be educating them for it. So, the unpredictability, I think, is extraordinary."
+        }
+      },
+      {
+        "ideaId": "iG9CE55wbtY:1",
+        "box": 4,
+        "ms": 5120,
+        "item": {
+          "answerIndex": 1,
+          "explanation": "The statement argues creativity is now as vital as literacy for navigating an unpredictable future, making it the most relevant skill to prioritize.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "iG9CE55wbtY:1",
+          "kind": "choice",
+          "options": [
+            "Historical knowledge",
+            "Creativity",
+            "Strict adherence to rules",
+            "Memorization of facts"
+          ],
+          "question": "A new career path emerges in AI-assisted artistry, requiring adaptability and inventive problem-solving. To best equip young people for this uncertain future, what skillset should schools prioritize alongside traditional academic subjects?",
+          "quote": "We're meant to be educating them for it. So, the unpredictability, I think, is extraordinary."
+        }
+      }
+    ],
+    "grader": [
+      {
+        "answer": "a picture of god, anticipating its appearance",
+        "ideaId": "iG9CE55wbtY:0",
+        "kind": "correct",
+        "ms": 1,
+        "question": "What did a six-year-old draw?",
+        "reference": "A picture of God, anticipating its appearance.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "A picture of",
+        "ideaId": "iG9CE55wbtY:0",
+        "kind": "partly",
+        "ms": 2004,
+        "verdict": "incorrect",
+        "question": "What did a six-year-old draw?",
+        "reference": "A picture of God, anticipating its appearance."
+      },
+      {
+        "answer": "Language Arts",
+        "ideaId": "iG9CE55wbtY:0",
+        "kind": "wrong",
+        "ms": 1897,
+        "verdict": "incorrect",
+        "question": "What did a six-year-old draw?",
+        "reference": "A picture of God, anticipating its appearance."
+      },
+      {
+        "answer": "Traditional notions of intelligence are insufficient for the future.",
+        "ideaId": "iG9CE55wbtY:0",
+        "kind": "offtopic",
+        "ms": 1920,
+        "verdict": "incorrect",
+        "question": "What did a six-year-old draw?",
+        "reference": "A picture of God, anticipating its appearance."
+      },
+      {
+        "answer": "tremendous capacity for innovation; we squander it ruthlessly",
+        "ideaId": "iG9CE55wbtY:1",
+        "kind": "correct",
+        "ms": 1,
+        "question": "What is a key quality children possess that should be nurtured?",
+        "reference": "Tremendous capacity for innovation; we squander it ruthlessly.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "Tremendous capacity for innovation;",
+        "ideaId": "iG9CE55wbtY:1",
+        "kind": "partly",
+        "ms": 1689,
+        "verdict": "correct",
+        "question": "What is a key quality children possess that should be nurtured?",
+        "reference": "Tremendous capacity for innovation; we squander it ruthlessly."
+      },
+      {
+        "answer": "4.  Persistent economic difficulties impede future opportunities.",
+        "ideaId": "iG9CE55wbtY:1",
+        "kind": "wrong",
+        "ms": 1982,
+        "verdict": "incorrect",
+        "question": "What is a key quality children possess that should be nurtured?",
+        "reference": "Tremendous capacity for innovation; we squander it ruthlessly."
+      },
+      {
+        "answer": "Traditional notions of intelligence are insufficient for the future.",
+        "ideaId": "iG9CE55wbtY:1",
+        "kind": "offtopic",
+        "ms": 2602,
+        "verdict": "partly",
+        "question": "What is a key quality children possess that should be nurtured?",
+        "reference": "Tremendous capacity for innovation; we squander it ruthlessly."
+      }
+    ]
+  },
+  "meta": {
+    "channel": "TED",
+    "lengthSeconds": 1203,
+    "title": "Do schools kill creativity? | Sir Ken Robinson | TED"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 3,
+        "explanation": "The speaker explicitly states that creativity and literacy should be treated equally in education.",
+        "id": "iG9CE55wbtY:0",
+        "idea": "Creative thinking is a vital skill, just as important as reading and writing.",
+        "options": [
+          "Language Arts",
+          "Science",
+          "Numeracy",
+          "Creativity"
+        ],
+        "part": 0,
+        "question": "What should be given the same level of importance as literacy in modern education?",
+        "quote": "Creativity now is as important in education as literacy, and we should treat it with the same status."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The speaker emphasizes that the future is unpredictable, and education must cater to this uncertainty.",
+        "id": "iG9CE55wbtY:1",
+        "idea": "The future is uncertain, and education needs to prepare students for the unknown.",
+        "options": [
+          "4.  Persistent economic difficulties impede future opportunities.",
+          "3.  Negative societal trends create future uncertainties.",
+          "2.  Ineffective pedagogical strategies hinder development progress.",
+          "Due to the unpredictable nature of the future."
+        ],
+        "part": 0,
+        "question": "Why is there a significant challenge in preparing children for their future?",
+        "quote": "We're meant to be educating them for it. So, the unpredictability, I think, is extraordinary."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The speaker discusses a global trend where mathematics and languages are valued more than arts.",
+        "id": "iG9CE55wbtY:2",
+        "idea": "Arts are typically undervalued within education systems globally.",
+        "options": [
+          "所有学科分配相等 (All subjects are equally distributed)",
+          "历史和哲学备受青睐 (History and philosophy are highly valued)",
+          "人文科学被优先考虑 (Humanities are prioritized)",
+          "STEM subjects are valued higher than the arts."
+        ],
+        "part": 0,
+        "question": "How do education systems around the world generally prioritize subjects?",
+        "quote": "every education system on earth has the same hierarchy of subjects. Every one. Doesn't"
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The speaker argues that education often serves as a pathway to higher education.",
+        "id": "iG9CE55wbtY:3",
+        "idea": "Education systems often prioritize producing graduates for higher education roles.",
+        "options": [
+          "To strengthen national economic independence greatly.",
+          "To guarantee consistent job placement for all students.",
+          "To create individuals capable of pursuing university studies.",
+          "To solely focus on developing practical skills."
+        ],
+        "part": 0,
+        "question": "What is a common objective of public education systems worldwide?",
+        "quote": "The whole purpose of public education throughout the world is to produce university professors."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The speaker articulates that intelligence encompasses various modes of thought – visual, auditory, kinesthetic.",
+        "id": "iG9CE55wbtY:4",
+        "idea": "Human intelligence manifests in different forms, not just academically.",
+        "options": [
+          "Primarily academic and analytical",
+          "Limited to logical reasoning",
+          "Diverse, encompassing various forms of thinking.",
+          "Uniform and consistently measured"
+        ],
+        "part": 0,
+        "question": "How is human intelligence best described?",
+        "quote": "we experience it. We think visually, we think in sound, we think kinesthetically."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The specialist realized Gillian's fidgeting stemmed from a predisposition towards movement and dance.",
+        "id": "iG9CE55wbtY:5",
+        "idea": "Differences in learning styles shouldn't be viewed as deficits.",
+        "options": [
+          "Cognitive impairment affecting focus",
+          "Learning disability requiring intervention",
+          "She demonstrated a natural aptitude for movement.",
+          "Mental health issues causing restlessness"
+        ],
+        "part": 0,
+        "question": "What did a specialist uncover about Gillian Lynne's apparent learning difficulties?",
+        "quote": "Lynne, Gillian isn't sick. She's a dancer."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The speaker argues that reimagining intelligence is necessary for a thriving future.",
+        "id": "iG9CE55wbtY:6",
+        "idea": "Traditional notions of intelligence are insufficient for the future.",
+        "options": [
+          "Reduced exploration of creative talents",
+          "Standardized testing and assessment",
+          "A rethinking of intelligence's definition.",
+          "Increased emphasis on rote learning"
+        ],
+        "part": 0,
+        "question": "What fundamental shift is needed in our understanding of intelligent beings?",
+        "quote": "We need to radically rethink our view of intelligence."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 3,
+      "generated": 8,
+      "ms": {
+        "questions": 45325,
+        "topics": 1926,
+        "total": 47252
+      },
+      "promptTokens": [
+        4514
+      ],
+      "repairedQuotes": 4,
+      "target": 7
+    },
+    "summary": "Education systems often undervalue creativity, hindering children's preparedness for an uncertain future; a shift in how we define intelligence is needed.",
+    "topics": [
+      "Education",
+      "Creativity"
+    ]
+  },
+  "startedAt": "2026-12-26T02:59:02.537Z",
+  "totalMs": 92571,
+  "transcript": {
+    "chars": 17574,
+    "estTokens": 4394,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 503,
+    "segments": 427,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "iG9CE55wbtY",
+  "url": "https://www.youtube.com/watch?v=iG9CE55wbtY"
+}

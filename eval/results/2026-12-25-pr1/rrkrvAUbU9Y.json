@@ -1,0 +1,375 @@
+{
+  "availability": "available",
+  "extras": {
+    "errors": [],
+    "feynman": {
+      "covered": [
+        0,
+        2
+      ],
+      "expected": [
+        0,
+        2
+      ],
+      "followUp": "How do you think the idea of purpose might manifest in a workplace setting?",
+      "mistakes": [],
+      "ms": 2801,
+      "partly": [
+        1,
+        3,
+        5
+      ]
+    },
+    "fresh": [
+      {
+        "ideaId": "rrkrvAUbU9Y:0",
+        "box": 0,
+        "ms": 4582,
+        "item": {
+          "answerIndex": 0,
+          "explanation": "The provided text explicitly states that autonomy, mastery, and purpose are the building blocks of a new, effective way of achieving high performance.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "rrkrvAUbU9Y:0",
+          "kind": "choice",
+          "options": [
+            "Autonomy, mastery, and purpose.",
+            "Eliminating all forms of supervision.",
+            "Strict scheduling and managerial oversight.",
+            "Focusing solely on meeting budget deadlines."
+          ],
+          "question": "Which of the following is considered a key component in driving high performance?",
+          "quote": "Autonomy, mastery and purpose, the building blocks of a new way of"
+        }
+      },
+      {
+        "ideaId": "rrkrvAUbU9Y:0",
+        "box": 2,
+        "ms": 1938,
+        "item": {
+          "format": "short",
+          "ideaId": "rrkrvAUbU9Y:0",
+          "kind": "open",
+          "question": "What happened when people were allowed to set their own schedules?",
+          "reference": "Productivity, engagement, and satisfaction all increased substantially.",
+          "quote": "Autonomy, mastery and purpose, the building blocks of a new way of"
+        }
+      },
+      {
+        "ideaId": "rrkrvAUbU9Y:0",
+        "box": 3,
+        "ms": 2514,
+        "item": {
+          "format": "explain",
+          "ideaId": "rrkrvAUbU9Y:0",
+          "kind": "open",
+          "question": "Why might giving individuals significant freedom in how they accomplish their work lead to increased productivity?",
+          "reference": "When people have autonomy, they are more likely to find creative solutions and take ownership of their tasks, which can boost their overall effectiveness.",
+          "quote": "Autonomy, mastery and purpose, the building blocks of a new way of"
+        }
+      },
+      {
+        "ideaId": "rrkrvAUbU9Y:0",
+        "box": 4,
+        "ms": 4133,
+        "item": {
+          "answerIndex": 2,
+          "explanation": "The scenario exemplifies the effect of autonomy on motivation, leading to increased productivity.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "rrkrvAUbU9Y:0",
+          "kind": "choice",
+          "options": [
+            "Performance remains unchanged.",
+            "The project will likely fail.",
+            "Productivity increases.",
+            "Engagement levels will drop."
+          ],
+          "question": "A small team is tasked with developing a new app. They are given complete freedom to decide how to approach the project, with no strict deadlines or mandated workflows. What is the most likely outcome regarding their performance?",
+          "quote": "Autonomy, mastery and purpose, the building blocks of a new way of"
+        }
+      },
+      {
+        "ideaId": "rrkrvAUbU9Y:1",
+        "box": 0,
+        "ms": 3447,
+        "item": {
+          "answerIndex": 2,
+          "explanation": "The video explicitly states that intrinsic motivation—the drive to do things for their own sake—is the key to high performance.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "rrkrvAUbU9Y:1",
+          "kind": "choice",
+          "options": [
+            "Strict deadlines and penalties",
+            "Company mandates and directives",
+            "Intrinsic drive to do things for their own sake.",
+            "External rewards and punishments"
+          ],
+          "question": "What core element fosters engagement and performance?",
+          "quote": "The secret to high performance isn't rewards and punishments, but that unseen intrinsic"
+        }
+      },
+      {
+        "ideaId": "rrkrvAUbU9Y:1",
+        "box": 2,
+        "ms": 1752,
+        "item": {
+          "format": "short",
+          "ideaId": "rrkrvAUbU9Y:1",
+          "kind": "open",
+          "question": "What are the key components of intrinsic motivation?",
+          "reference": "Autonomy, mastery, and purpose drive intrinsic motivation (Pink).",
+          "quote": "The secret to high performance isn't rewards and punishments, but that unseen intrinsic"
+        }
+      },
+      {
+        "ideaId": "rrkrvAUbU9Y:1",
+        "box": 3,
+        "ms": 2268,
+        "item": {
+          "format": "explain",
+          "ideaId": "rrkrvAUbU9Y:1",
+          "kind": "open",
+          "question": "Why might relying solely on external rewards limit creativity?",
+          "reference": "If incentives are contingent, they can discourage exploration and risk-taking, as individuals focus on achieving the reward rather than pursuing innovative solutions for their own sake.",
+          "quote": "The secret to high performance isn't rewards and punishments, but that unseen intrinsic"
+        }
+      },
+      {
+        "ideaId": "rrkrvAUbU9Y:1",
+        "box": 4,
+        "ms": 4541,
+        "item": {
+          "answerIndex": 1,
+          "explanation": "Giving autonomy allows the programmer to find purpose and mastery, increasing their intrinsic motivation to excel.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "rrkrvAUbU9Y:1",
+          "kind": "choice",
+          "options": [
+            "Mandating specific tools inhibits innovation.",
+            "Autonomy fosters more intrinsic motivation.",
+            "Strict deadlines guarantee high quality work.",
+            "Intrinsic drive is irrelevant to task completion."
+          ],
+          "question": "A programmer is given a large task with a strict deadline. Instead of promising a bonus for completion, the team allows the programmer to choose the tools and methods they use to solve the problem. Which approach is more likely to lead to a better outcome?",
+          "quote": "The secret to high performance isn't rewards and punishments, but that unseen intrinsic"
+        }
+      }
+    ],
+    "grader": [
+      {
+        "answer": "productivity, engagement, and satisfaction all increased substantially",
+        "ideaId": "rrkrvAUbU9Y:0",
+        "kind": "correct",
+        "ms": 0,
+        "question": "What happened when people were allowed to set their own schedules?",
+        "reference": "Productivity, engagement, and satisfaction all increased substantially.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "Productivity, engagement, and",
+        "ideaId": "rrkrvAUbU9Y:0",
+        "kind": "partly",
+        "ms": 2580,
+        "verdict": "partly",
+        "question": "What happened when people were allowed to set their own schedules?",
+        "reference": "Productivity, engagement, and satisfaction all increased substantially."
+      },
+      {
+        "answer": "3. Constant comparison builds a strong team spirit.",
+        "ideaId": "rrkrvAUbU9Y:0",
+        "kind": "wrong",
+        "ms": 1726,
+        "verdict": "incorrect",
+        "question": "What happened when people were allowed to set their own schedules?",
+        "reference": "Productivity, engagement, and satisfaction all increased substantially."
+      },
+      {
+        "answer": "Providing employees with autonomy increases innovation and creative output.",
+        "ideaId": "rrkrvAUbU9Y:0",
+        "kind": "offtopic",
+        "ms": 2112,
+        "verdict": "partly",
+        "question": "What happened when people were allowed to set their own schedules?",
+        "reference": "Productivity, engagement, and satisfaction all increased substantially."
+      },
+      {
+        "answer": "autonomy, mastery, and purpose drive intrinsic motivation (pink)",
+        "ideaId": "rrkrvAUbU9Y:1",
+        "kind": "correct",
+        "ms": 0,
+        "question": "What are the key components of intrinsic motivation?",
+        "reference": "Autonomy, mastery, and purpose drive intrinsic motivation (Pink).",
+        "verdict": "correct"
+      },
+      {
+        "answer": "Autonomy, mastery, and purpose",
+        "ideaId": "rrkrvAUbU9Y:1",
+        "kind": "partly",
+        "ms": 1577,
+        "verdict": "correct",
+        "question": "What are the key components of intrinsic motivation?",
+        "reference": "Autonomy, mastery, and purpose drive intrinsic motivation (Pink)."
+      },
+      {
+        "answer": "External pressure guarantees improved results.",
+        "ideaId": "rrkrvAUbU9Y:1",
+        "kind": "wrong",
+        "ms": 1883,
+        "verdict": "incorrect",
+        "question": "What are the key components of intrinsic motivation?",
+        "reference": "Autonomy, mastery, and purpose drive intrinsic motivation (Pink)."
+      },
+      {
+        "answer": "Providing employees with autonomy increases innovation and creative output.",
+        "ideaId": "rrkrvAUbU9Y:1",
+        "kind": "offtopic",
+        "ms": 1516,
+        "verdict": "correct",
+        "question": "What are the key components of intrinsic motivation?",
+        "reference": "Autonomy, mastery, and purpose drive intrinsic motivation (Pink)."
+      }
+    ]
+  },
+  "meta": {
+    "channel": "TED",
+    "lengthSeconds": 1117,
+    "title": "The puzzle of motivation | Dan Pink | TED"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 0,
+        "explanation": "The video defines autonomy, mastery, and purpose as components of an operating system fostering intrinsic motivation.",
+        "id": "rrkrvAUbU9Y:0",
+        "idea": "Intrinsic motivation, through autonomy, mastery, and purpose, drives high performance.",
+        "options": [
+          "Autonomy, mastery, and purpose are core elements.",
+          "3. Constant comparison builds a strong team spirit.",
+          "1. Strict deadlines, performance reviews, and praise.",
+          "2. Rigid hierarchy maintains employee engagement levels."
+        ],
+        "part": 0,
+        "question": "What are the core elements of a new approach to motivating employees?",
+        "quote": "Autonomy, mastery and purpose, the building blocks of a new way of"
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The video argues intrinsic motivation, driven by autonomy, mastery, and purpose, is superior to rewards.",
+        "id": "rrkrvAUbU9Y:1",
+        "idea": "Deep intrinsic motivation is more effective than external rewards in fostering engagement.",
+        "options": [
+          "Intrinsic motivation provides more effective performance.",
+          "External pressure guarantees improved results.",
+          "Consistent criticism fosters improvement easily.",
+          "Careful monitoring facilitates optimal performance."
+        ],
+        "part": 0,
+        "question": "What drives sustainable high performance?",
+        "quote": "The secret to high performance isn't rewards and punishments, but that unseen intrinsic"
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The video clarifies that traditional management often prioritizes compliance over fostering employee engagement or self-direction.",
+        "id": "rrkrvAUbU9Y:2",
+        "idea": "Traditional management focuses on compliance rather than engagement and self-direction.",
+        "options": [
+          "4. Teamwork defines the main focus of traditional management.",
+          "Compliance is the primary goal of traditional management.",
+          "1. Innovation drives the main focus of traditional management.",
+          "3. Productivity is enhanced by rigid structures."
+        ],
+        "part": 0,
+        "question": "What is the main focus of traditional management?",
+        "quote": "Management is great. Traditional notions of management are great if you want compliance."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "This quote suggests a convergence between scientific research and intuitive understandings regarding human motivation.",
+        "id": "rrkrvAUbU9Y:3",
+        "idea": "Scientific findings align with intuitive understanding of human motivation.",
+        "options": [
+          "Insights are often inconsistent with observations.",
+          "Understanding motivation is purely subjective.",
+          "Findings align with intuition about motivation.",
+          "Science contradicts commonly held beliefs."
+        ],
+        "part": 0,
+        "question": "What relationship is indicated between current scientific findings and what many believe?",
+        "quote": "The science confirms what we know in our hearts."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The excerpt describes how the same reward can hold different significance depending on cultural factors.",
+        "id": "rrkrvAUbU9Y:4",
+        "idea": "The perceived value of rewards varies across cultural contexts.",
+        "options": [
+          "Economic settings replace cultural contexts.",
+          "Reward size directly correlates with performance levels.",
+          "Cultural standards define the value of incentives.",
+          "Cultural background strengthens performance quickly."
+        ],
+        "part": 0,
+        "question": "How do cultural standards influence the impact of incentives?",
+        "quote": "A reward that is modest in North American standards is more meaningful there."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The company's '20% time' initiative directly led to an array of innovative software fixes.",
+        "id": "rrkrvAUbU9Y:5",
+        "idea": "Providing employees with autonomy increases innovation and creative output.",
+        "options": [
+          "Centralised controls improved employee predictability.",
+          "Collaboration improved overall task completion rates.",
+          "Autonomy increased innovative software output.",
+          "Limited time fostered methodical improvements."
+        ],
+        "part": 0,
+        "question": "What output resulted from a company giving employees autonomy?",
+        "quote": "of intense autonomy has produced a whole array of software fixes that might never have existed."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {
+        "quote-not-found": 2
+      },
+      "errors": [],
+      "fixedDistractors": 2,
+      "generated": 8,
+      "ms": {
+        "questions": 44644,
+        "topics": 1792,
+        "total": 46436
+      },
+      "promptTokens": [
+        3867
+      ],
+      "repairedQuotes": 4,
+      "target": 6
+    },
+    "summary": "Dan Pink argues that intrinsic motivation – autonomy, mastery, and purpose – drives sustainable high performance more effectively than traditional compliance-focused management.",
+    "topics": [
+      "Motivation",
+      "Psychology"
+    ]
+  },
+  "startedAt": "2026-12-26T02:54:49.439Z",
+  "totalMs": 86964,
+  "transcript": {
+    "chars": 15654,
+    "estTokens": 3914,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 394,
+    "segments": 403,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "rrkrvAUbU9Y",
+  "url": "https://www.youtube.com/watch?v=rrkrvAUbU9Y"
+}

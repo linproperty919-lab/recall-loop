@@ -1,0 +1,341 @@
+{
+  "availability": "available",
+  "extras": {
+    "errors": [],
+    "feynman": {
+      "covered": [
+        0,
+        2
+      ],
+      "expected": [
+        0,
+        2
+      ],
+      "followUp": "Can you give me an example of how free association might be used in a therapy session?",
+      "mistakes": [],
+      "ms": 2936,
+      "partly": [
+        1
+      ]
+    },
+    "fresh": [
+      {
+        "ideaId": "vo4pMVb0R6M:0",
+        "box": 0,
+        "ms": 5110,
+        "item": {
+          "answerIndex": 1,
+          "explanation": "The word 'psychology' derives from the Latin term meaning 'study of the soul', indicating its initial preoccupation with the spiritual nature of humans.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "vo4pMVb0R6M:0",
+          "kind": "choice",
+          "options": [
+            "Emotional responses to stimuli",
+            "The soul",
+            "The body's physical functions",
+            "Social interactions and relationships"
+          ],
+          "question": "Psychology's initial focus was on studying which aspect of humans?",
+          "quote": "The word 'psychology' comes from the Latin for the \"study of the soul\"."
+        }
+      },
+      {
+        "ideaId": "vo4pMVb0R6M:0",
+        "box": 2,
+        "ms": 1820,
+        "item": {
+          "format": "short",
+          "ideaId": "vo4pMVb0R6M:0",
+          "kind": "open",
+          "question": "What area of study did 'psychology' originally refer to?",
+          "reference": "The study of the soul.",
+          "quote": "The word 'psychology' comes from the Latin for the \"study of the soul\"."
+        }
+      },
+      {
+        "ideaId": "vo4pMVb0R6M:0",
+        "box": 3,
+        "ms": 2607,
+        "item": {
+          "format": "explain",
+          "ideaId": "vo4pMVb0R6M:0",
+          "kind": "open",
+          "question": "Why might the initial definition of psychology, relating to the soul, be considered different from its modern understanding of behavior and mental processes?",
+          "reference": "The soul was often viewed as a spiritual essence, contrasting with the scientific approach to studying observable behaviors and measurable mental processes. This shift reflects a move from philosophical/spiritual inquiry to empirical/scientific investigation of the human mind.",
+          "quote": "The word 'psychology' comes from the Latin for the \"study of the soul\"."
+        }
+      },
+      {
+        "ideaId": "vo4pMVb0R6M:0",
+        "box": 4,
+        "ms": 3589,
+        "item": {
+          "answerIndex": 2,
+          "explanation": "Psychology initially aimed to understand the soul, representing a different perspective than modern behavioral science.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "vo4pMVb0R6M:0",
+          "kind": "choice",
+          "options": [
+            "Mapping brain functions",
+            "Study of physical health",
+            "Study of the soul",
+            "Analyzing societal behavior"
+          ],
+          "question": "A person frequently apologizes for things they didn't do, even when there's no logical reason to feel remorse. Considering the historical roots of the field, what is most accurate about the initial focus of this inquiry?",
+          "quote": "The word 'psychology' comes from the Latin for the \"study of the soul\"."
+        }
+      },
+      {
+        "ideaId": "vo4pMVb0R6M:1",
+        "box": 0,
+        "ms": 4005,
+        "item": {
+          "answerIndex": 1,
+          "explanation": "Psychology encompasses a wide range of questions, utilizes varied methods, and includes many different schools of thought, making it highly diverse.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "vo4pMVb0R6M:1",
+          "kind": "choice",
+          "options": [
+            "Focused on a single approach to understanding behavior.",
+            "Diverse in questions, methods, and schools of thought.",
+            "Based solely on introspection and subjective experience.",
+            "Primarily concerned with predicting future actions."
+          ],
+          "question": "Which of the following best describes the breadth of psychological inquiry?",
+          "quote": "Psychology is one of the most wildly diverse sciences in terms of the questions it proposes, the methods it applies, and the different schools of thought and disciplines it contains."
+        }
+      },
+      {
+        "ideaId": "vo4pMVb0R6M:1",
+        "box": 2,
+        "ms": 1811,
+        "item": {
+          "format": "short",
+          "ideaId": "vo4pMVb0R6M:1",
+          "kind": "open",
+          "question": "What core trait makes psychology a varied field?",
+          "reference": "Diverse questions, methods, and thought styles characterize psychology.",
+          "quote": "Psychology is one of the most wildly diverse sciences in terms of the questions it proposes, the methods it applies, and the different schools of thought and disciplines it contains."
+        }
+      },
+      {
+        "ideaId": "vo4pMVb0R6M:1",
+        "box": 3,
+        "ms": 2956,
+        "item": {
+          "format": "explain",
+          "ideaId": "vo4pMVb0R6M:1",
+          "kind": "open",
+          "question": "Why is it accurate to describe psychology as a 'melting pot' of approaches and methods?",
+          "reference": "Psychology is diverse because it explores a wide range of questions, employs various techniques, and encompasses different schools of thought and disciplines. This variety stems from its multifaceted nature, drawing influence from many sources and continually evolving.",
+          "quote": "Psychology is one of the most wildly diverse sciences in terms of the questions it proposes, the methods it applies, and the different schools of thought and disciplines it contains."
+        }
+      },
+      {
+        "ideaId": "vo4pMVb0R6M:1",
+        "box": 4,
+        "ms": 6056,
+        "item": {
+          "answerIndex": 3,
+          "explanation": "The scenario demonstrates psychology's diversity by employing multiple methods to investigate a single psychological phenomenon.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "vo4pMVb0R6M:1",
+          "kind": "choice",
+          "options": [
+            "It focuses solely on unconscious processes.",
+            "It concentrates only on behavioral observations.",
+            "It adheres strictly to one school of thought.",
+            "It uses diverse approaches to study the mind."
+          ],
+          "question": "A researcher wants to understand how people form memories. They plan to use both brain imaging techniques and detailed interviews with participants. How does this approach reflect the breadth of psychology?",
+          "quote": "Psychology is one of the most wildly diverse sciences in terms of the questions it proposes, the methods it applies, and the different schools of thought and disciplines it contains."
+        }
+      }
+    ],
+    "grader": [
+      {
+        "answer": "the study of the soul",
+        "ideaId": "vo4pMVb0R6M:0",
+        "kind": "correct",
+        "ms": 0,
+        "question": "What area of study did 'psychology' originally refer to?",
+        "reference": "The study of the soul.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "The study",
+        "ideaId": "vo4pMVb0R6M:0",
+        "kind": "partly",
+        "ms": 2104,
+        "verdict": "partly",
+        "question": "What area of study did 'psychology' originally refer to?",
+        "reference": "The study of the soul."
+      },
+      {
+        "answer": "It developed from ancient philosophical concepts.",
+        "ideaId": "vo4pMVb0R6M:0",
+        "kind": "wrong",
+        "ms": 1378,
+        "verdict": "correct",
+        "question": "What area of study did 'psychology' originally refer to?",
+        "reference": "The study of the soul."
+      },
+      {
+        "answer": "The unconscious mind could be accessed and understood through specific techniques.",
+        "ideaId": "vo4pMVb0R6M:0",
+        "kind": "offtopic",
+        "ms": 1204,
+        "verdict": "correct",
+        "question": "What area of study did 'psychology' originally refer to?",
+        "reference": "The study of the soul."
+      },
+      {
+        "answer": "diverse questions, methods, and thought styles characterize psychology",
+        "ideaId": "vo4pMVb0R6M:1",
+        "kind": "correct",
+        "ms": 0,
+        "question": "What core trait makes psychology a varied field?",
+        "reference": "Diverse questions, methods, and thought styles characterize psychology.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "Diverse questions, methods, and",
+        "ideaId": "vo4pMVb0R6M:1",
+        "kind": "partly",
+        "ms": 2442,
+        "verdict": "partly",
+        "question": "What core trait makes psychology a varied field?",
+        "reference": "Diverse questions, methods, and thought styles characterize psychology."
+      },
+      {
+        "answer": "Psychology utilizes a single methodology exclusively.",
+        "ideaId": "vo4pMVb0R6M:1",
+        "kind": "wrong",
+        "ms": 2099,
+        "verdict": "incorrect",
+        "question": "What core trait makes psychology a varied field?",
+        "reference": "Diverse questions, methods, and thought styles characterize psychology."
+      },
+      {
+        "answer": "The unconscious mind could be accessed and understood through specific techniques.",
+        "ideaId": "vo4pMVb0R6M:1",
+        "kind": "offtopic",
+        "ms": 2151,
+        "verdict": "incorrect",
+        "question": "What core trait makes psychology a varied field?",
+        "reference": "Diverse questions, methods, and thought styles characterize psychology."
+      }
+    ]
+  },
+  "meta": {
+    "channel": "CrashCourse",
+    "lengthSeconds": 654,
+    "title": "Intro to Psychology: Crash Course Psychology #1"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 3,
+        "explanation": "The quote directly states the Latin origin of 'psychology' as relating to the study of the soul.",
+        "id": "vo4pMVb0R6M:0",
+        "idea": "Psychology originally meant the study of the soul, but its definition has evolved.",
+        "options": [
+          "It developed from ancient philosophical concepts.",
+          "It started as a study of the universe's physical laws.",
+          "It was originally focused on mental illnesses.",
+          "Psychology originated as the study of the soul."
+        ],
+        "part": 0,
+        "question": "What is the historical origin of the term 'psychology'?",
+        "quote": "The word 'psychology' comes from the Latin for the \"study of the soul\"."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The quote explicitly describes the diversity of psychology’s questions, methods, and schools.",
+        "id": "vo4pMVb0R6M:1",
+        "idea": "Psychology is a broad field with many different approaches and methods.",
+        "options": [
+          "Psychology utilizes a single methodology exclusively.",
+          "Psychology is diverse in questions, methods, and schools.",
+          "Psychology focuses on a limited range of questions alone.",
+          "Psychology is unchanging in questions, schools, and methods."
+        ],
+        "part": 0,
+        "question": "What characteristic describes the nature of psychology as a scientific discipline?",
+        "quote": "Psychology is one of the most wildly diverse sciences in terms of the questions it proposes, the methods it applies, and the different schools of thought and disciplines it contains."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The quote states that Freud encouraged patients to 'free associate,' a technique central to his psychoanalysis.",
+        "id": "vo4pMVb0R6M:2",
+        "idea": "Free association was a key technique in Freud's psychoanalytic approach.",
+        "options": [
+          "He encouraged patients to follow a rigid set of rules.",
+          "Freud used free association to unlock unconscious thoughts.",
+          "He encouraged patients to avoid thinking about unpleasant things.",
+          "He encouraged patients to memorize facts and events."
+        ],
+        "part": 0,
+        "question": "How did Freud encourage patients to explore their unconscious thoughts?",
+        "quote": "Freud encouraged his patients to talk freely about whatever came to mind, to free associate."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The quote says that the unconscious, though hidden, could be uncovered by specific therapeutic actions.",
+        "id": "vo4pMVb0R6M:3",
+        "idea": "The unconscious mind could be accessed and understood through specific techniques.",
+        "options": [
+          "Through therapeutic techniques like dreams and free association.",
+          "It can be discovered through logical deduction alone.",
+          "It is inherently inaccessible to conscious thought.",
+          "It is revealed by analyzing people's actions without introspection."
+        ],
+        "part": 0,
+        "question": "According to Freud, how could one gain insight into the unconscious?",
+        "quote": "The unconscious, literally the thing below consciousness, was still discoverable."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 1,
+      "generated": 5,
+      "ms": {
+        "questions": 29151,
+        "topics": 1756,
+        "total": 30908
+      },
+      "promptTokens": [
+        2766
+      ],
+      "repairedQuotes": 1,
+      "target": 4
+    },
+    "summary": "This video provides a foundational overview of psychology, exploring its historical roots, scientific nature, and key concepts related to the unconscious mind.",
+    "topics": [
+      "Psychology",
+      "History"
+    ]
+  },
+  "startedAt": "2026-12-25T22:27:44.738Z",
+  "totalMs": 74474,
+  "transcript": {
+    "chars": 12172,
+    "estTokens": 3043,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 538,
+    "segments": 150,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "vo4pMVb0R6M",
+  "url": "https://www.youtube.com/watch?v=vo4pMVb0R6M"
+}

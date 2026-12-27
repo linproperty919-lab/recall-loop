@@ -1,0 +1,325 @@
+{
+  "availability": "available",
+  "extras": {
+    "errors": [],
+    "feynman": {
+      "covered": [
+        1
+      ],
+      "expected": [
+        0,
+        2
+      ],
+      "followUp": "Can you explain how increased stock demand leads to a higher stock price?",
+      "mistakes": [],
+      "ms": 2685,
+      "partly": [
+        0
+      ]
+    },
+    "fresh": [
+      {
+        "ideaId": "p7HKvqRI_Bo:0",
+        "box": 0,
+        "ms": 5483,
+        "item": {
+          "answerIndex": 1,
+          "explanation": "The company's sale of shares allowed others to invest in their voyages and share in the profits, essentially creating a marketplace for ownership.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "p7HKvqRI_Bo:0",
+          "kind": "choice",
+          "options": [
+            "They managed finances through taxation.",
+            "Company shares were traded publicly.",
+            "They developed bonds for international trade.",
+            "They traded international agreements privately."
+          ],
+          "question": "What was a key innovation of the Dutch East India Company that laid the groundwork for modern finance?",
+          "quote": "Selling these shares in coffee houses and shipping ports across the continent, the Dutch East India Company unknowingly invented the world’s first stock market."
+        }
+      },
+      {
+        "ideaId": "p7HKvqRI_Bo:0",
+        "box": 2,
+        "ms": 1846,
+        "item": {
+          "format": "short",
+          "ideaId": "p7HKvqRI_Bo:0",
+          "kind": "open",
+          "question": "What did investors receive in exchange for funding voyages?",
+          "reference": "A share of the ship's profits (Dutch East India Company)",
+          "quote": "Selling these shares in coffee houses and shipping ports across the continent, the Dutch East India Company unknowingly invented the world’s first stock market."
+        }
+      },
+      {
+        "ideaId": "p7HKvqRI_Bo:0",
+        "box": 3,
+        "ms": 1955,
+        "item": {
+          "format": "explain",
+          "ideaId": "p7HKvqRI_Bo:0",
+          "kind": "open",
+          "question": "Why was the Dutch East India Company's practice of selling shares a beneficial innovation?",
+          "reference": "By selling shares, the company could raise funds for its voyages from individuals, allowing for larger operations and potentially higher profits for both the company and its investors.",
+          "quote": "Selling these shares in coffee houses and shipping ports across the continent, the Dutch East India Company unknowingly invented the world’s first stock market."
+        }
+      },
+      {
+        "ideaId": "p7HKvqRI_Bo:0",
+        "box": 4,
+        "ms": 5214,
+        "item": {
+          "answerIndex": 0,
+          "explanation": "The Dutch East India Company's initial public offerings pioneered the concept of selling ownership shares.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "p7HKvqRI_Bo:0",
+          "kind": "choice",
+          "options": [
+            "It invented the first stock market.",
+            "It fostered global trade routes.",
+            "It established a system for selling goods.",
+            "It created a new form of borrowing."
+          ],
+          "question": "A new tech startup needs capital to develop its innovative app. Instead of seeking a loan, they decide to offer ownership to the public. This practice echoes how the world's first stock market originated.",
+          "quote": "Selling these shares in coffee houses and shipping ports across the continent, the Dutch East India Company unknowingly invented the world’s first stock market."
+        }
+      },
+      {
+        "ideaId": "p7HKvqRI_Bo:1",
+        "box": 0,
+        "ms": 3279,
+        "item": {
+          "answerIndex": 2,
+          "explanation": "Increased demand means more buyers are willing to pay more for the stock, leading to a higher price.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "p7HKvqRI_Bo:1",
+          "kind": "choice",
+          "options": [
+            "The company's value remains stable.",
+            "Stock price decreases.",
+            "Stock price increases.",
+            "Investor ownership decreases."
+          ],
+          "question": "What is the direct consequence of a rise in stock demand?",
+          "quote": "As demand for those stocks increases, so does their price, increasing the cost for prospective buyers, and raising the value of the company's stocks people already own."
+        }
+      },
+      {
+        "ideaId": "p7HKvqRI_Bo:1",
+        "box": 2,
+        "ms": 1149,
+        "item": {
+          "format": "short",
+          "ideaId": "p7HKvqRI_Bo:1",
+          "kind": "open",
+          "question": "What happens when more people want to buy shares?",
+          "reference": "The stock price increases, boosting company value.",
+          "quote": "As demand for those stocks increases, so does their price, increasing the cost for prospective buyers, and raising the value of the company's stocks people already own."
+        }
+      },
+      {
+        "ideaId": "p7HKvqRI_Bo:1",
+        "box": 3,
+        "ms": 2119,
+        "item": {
+          "format": "explain",
+          "ideaId": "p7HKvqRI_Bo:1",
+          "kind": "open",
+          "question": "Why does increased demand for stock lead to a higher price?",
+          "reference": "When more people want to buy shares in a company, it creates higher competition for those shares. This increased competition drives up the price that buyers are willing to pay, thereby increasing the stock's value.",
+          "quote": "As demand for those stocks increases, so does their price, increasing the cost for prospective buyers, and raising the value of the company's stocks people already own."
+        }
+      },
+      {
+        "ideaId": "p7HKvqRI_Bo:1",
+        "box": 4,
+        "ms": 3508,
+        "item": {
+          "answerIndex": 3,
+          "explanation": "Increased investor interest drives up demand, leading to a higher stock price.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "p7HKvqRI_Bo:1",
+          "kind": "choice",
+          "options": [
+            "The stock price will stay the same.",
+            "The stock price will fluctuate wildly.",
+            "The stock price will decrease.",
+            "The stock price will increase."
+          ],
+          "question": "A small tech startup just announced a breakthrough technology. Investors are eager to get in on the ground floor. What will likely happen to the company’s stock price?",
+          "quote": "As demand for those stocks increases, so does their price, increasing the cost for prospective buyers, and raising the value of the company's stocks people already own."
+        }
+      }
+    ],
+    "grader": [
+      {
+        "answer": "a share of the ship's profits (dutch east india company)",
+        "ideaId": "p7HKvqRI_Bo:0",
+        "kind": "correct",
+        "ms": 0,
+        "question": "What did investors receive in exchange for funding voyages?",
+        "reference": "A share of the ship's profits (Dutch East India Company)",
+        "verdict": "correct"
+      },
+      {
+        "answer": "A share of the",
+        "ideaId": "p7HKvqRI_Bo:0",
+        "kind": "partly",
+        "ms": 1781,
+        "verdict": "correct",
+        "question": "What did investors receive in exchange for funding voyages?",
+        "reference": "A share of the ship's profits (Dutch East India Company)"
+      },
+      {
+        "answer": "3. To increase company profits.",
+        "ideaId": "p7HKvqRI_Bo:0",
+        "kind": "wrong",
+        "ms": 2150,
+        "verdict": "correct",
+        "question": "What did investors receive in exchange for funding voyages?",
+        "reference": "A share of the ship's profits (Dutch East India Company)"
+      },
+      {
+        "answer": "Investor confidence strongly influences the overall market's health.",
+        "ideaId": "p7HKvqRI_Bo:0",
+        "kind": "offtopic",
+        "ms": 1630,
+        "verdict": "incorrect",
+        "question": "What did investors receive in exchange for funding voyages?",
+        "reference": "A share of the ship's profits (Dutch East India Company)"
+      },
+      {
+        "answer": "the stock price increases, boosting company value",
+        "ideaId": "p7HKvqRI_Bo:1",
+        "kind": "correct",
+        "ms": 0,
+        "question": "What happens when more people want to buy shares?",
+        "reference": "The stock price increases, boosting company value.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "The stock price",
+        "ideaId": "p7HKvqRI_Bo:1",
+        "kind": "partly",
+        "ms": 1642,
+        "verdict": "correct",
+        "question": "What happens when more people want to buy shares?",
+        "reference": "The stock price increases, boosting company value."
+      },
+      {
+        "answer": "It stabilizes the stock price.",
+        "ideaId": "p7HKvqRI_Bo:1",
+        "kind": "wrong",
+        "ms": 1568,
+        "verdict": "incorrect",
+        "question": "What happens when more people want to buy shares?",
+        "reference": "The stock price increases, boosting company value."
+      },
+      {
+        "answer": "Investor confidence strongly influences the overall market's health.",
+        "ideaId": "p7HKvqRI_Bo:1",
+        "kind": "offtopic",
+        "ms": 2080,
+        "verdict": "incorrect",
+        "question": "What happens when more people want to buy shares?",
+        "reference": "The stock price increases, boosting company value."
+      }
+    ]
+  },
+  "meta": {
+    "channel": "TED-Ed",
+    "lengthSeconds": 270,
+    "title": "How does the stock market work? - Oliver Elfenbaum"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 2,
+        "explanation": "The company needed capital to finance its ventures, leading to the creation of a share trading system.",
+        "id": "p7HKvqRI_Bo:0",
+        "idea": "The Dutch East India Company's initial public offerings created the first stock market.",
+        "options": [
+          "3. To increase company profits.",
+          "4. To expand market control.",
+          "To fund expensive voyages.",
+          "1. To secure foreign alliances."
+        ],
+        "part": 0,
+        "question": "What prompted the Dutch East India Company to develop a system for trading shares?",
+        "quote": "Selling these shares in coffee houses and shipping ports across the continent, the Dutch East India Company unknowingly invented the world’s first stock market."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "Higher demand pushes the stock price up, making it more expensive for new investors.",
+        "id": "p7HKvqRI_Bo:1",
+        "idea": "Increased stock demand raises the price of the stock.",
+        "options": [
+          "It increases the stock price.",
+          "It stabilizes the stock price.",
+          "It decreases the stock price.",
+          "It creates more company shares."
+        ],
+        "part": 0,
+        "question": "How does increased buyer interest impact a company's stock price?",
+        "quote": "As demand for those stocks increases, so does their price, increasing the cost for prospective buyers, and raising the value of the company's stocks people already own."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The general sentiment of investors can cause substantial changes in the entire market.",
+        "id": "p7HKvqRI_Bo:2",
+        "idea": "Investor confidence strongly influences the overall market's health.",
+        "options": [
+          "Economic factors determine investor confidence.",
+          "Investor confidence can cause booms or crises.",
+          "Confidence ensures stable market performance.",
+          "Confidence only affects large corporations."
+        ],
+        "part": 0,
+        "question": "What role does investor psychology play in the stock market's performance?",
+        "quote": "Human confidence in the market has the power to trigger everything from economic booms to financial crises."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 1,
+      "generated": 4,
+      "ms": {
+        "questions": 21907,
+        "topics": 1483,
+        "total": 23390
+      },
+      "promptTokens": [
+        1032
+      ],
+      "repairedQuotes": 0,
+      "target": 3
+    },
+    "summary": "This video explains the origins and impact of stock markets, emphasizing investor behavior and confidence.",
+    "topics": [
+      "Personal finance",
+      "World history"
+    ]
+  },
+  "startedAt": "2026-12-26T02:39:38.962Z",
+  "totalMs": 62657,
+  "transcript": {
+    "chars": 3925,
+    "estTokens": 982,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 486,
+    "segments": 81,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "p7HKvqRI_Bo",
+  "url": "https://www.youtube.com/watch?v=p7HKvqRI_Bo"
+}

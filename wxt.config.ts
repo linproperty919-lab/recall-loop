@@ -6,7 +6,7 @@ export default defineConfig({
   manifest: {
     name: 'Recall Loop',
     description:
-      'Quiz yourself on YouTube videos you watched, then review them on a spaced schedule. Runs on-device with Gemini Nano.',
+      'Remember what you watch on YouTube: spaced reviews with a fresh question each time, written on your device by Gemini Nano.',
     // storage: library + review schedule (local only). sidePanel: the review UI.
     // alarms + notifications: daily "reviews due" reminder and the badge count.
     // unlimitedStorage: transcripts are kept locally so reviews can ask fresh questions (no install warning).

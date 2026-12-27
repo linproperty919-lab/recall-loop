@@ -1,0 +1,110 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "CrashCourse",
+    "lengthSeconds": 729,
+    "title": "Intro to Economics: Crash Course Econ #1"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 3,
+        "explanation": "The video explicitly states that economics is the study of people and choices.",
+        "id": "3ez10ADR_gM:0",
+        "idea": "Economics focuses on human behavior and how people make decisions.",
+        "options": [
+          "Economics focuses on the history of past events.",
+          "Economics is about government policy decisions.",
+          "Economics is the study of stock market investments.",
+          "Economics is the study of people and their choices."
+        ],
+        "part": 0,
+        "question": "What is the central focus of economics as defined in the video?",
+        "quote": "Economics is the study of people and choices."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The video directly refutes the idea that economics is about getting rich, stating it's about how people acquire and use income.",
+        "id": "3ez10ADR_gM:1",
+        "idea": "Economics is not solely about wealth accumulation.",
+        "options": [
+          "Economics examines how people get income and how they use it.",
+          "Economics directly controls economic outcomes.",
+          "Economics ignores the role of social factors.",
+          "Economics exclusively investigates wealthy individuals."
+        ],
+        "part": 0,
+        "question": "Besides wealth, what else does economics primarily examine?",
+        "quote": "Economics is not the study of money or getting rich."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The video clearly explains that scarcity (limited resources) is the basis for economic choices.",
+        "id": "3ez10ADR_gM:2",
+        "idea": "Limited resources require choices, and that's a core concept.",
+        "options": [
+          "Choosing is not necessary when resources are scarce.",
+          "Scarcity forces people to make choices about how to use limited resources.",
+          "Resources are plentiful and readily available.",
+          "Scarcity has no impact on economic decisions."
+        ],
+        "part": 0,
+        "question": "Why does scarcity necessitate making economic choices?",
+        "quote": "Scarcity means we must make a choice."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The video defines opportunity cost as the value of what you give up to watch this video.",
+        "id": "3ez10ADR_gM:3",
+        "idea": "Every choice involves a trade-off, represented by opportunity cost.",
+        "options": [
+          "The monetary cost of the video itself.",
+          "The entertainment value of other videos.",
+          "The value of the next best alternative activity.",
+          "The potential for earning money while watching it."
+        ],
+        "part": 0,
+        "question": "What represents the opportunity cost of watching this video?",
+        "quote": "this video is the video you're not watching, the value of the next best alternative."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 0,
+      "generated": 5,
+      "ms": {
+        "questions": 29864,
+        "topics": 1495,
+        "total": 31359
+      },
+      "promptTokens": [
+        3644
+      ],
+      "repairedQuotes": 1,
+      "target": 4
+    },
+    "summary": "This video introduces economics as the study of how people make choices under conditions of scarcity.",
+    "topics": [
+      "Economics",
+      "Decision making"
+    ]
+  },
+  "startedAt": "2026-12-25T22:30:41.642Z",
+  "totalMs": 32392,
+  "transcript": {
+    "chars": 15148,
+    "estTokens": 3787,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 389,
+    "segments": 200,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "3ez10ADR_gM",
+  "url": "https://www.youtube.com/watch?v=3ez10ADR_gM"
+}

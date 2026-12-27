@@ -1,0 +1,201 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "Principles by Ray Dalio",
+    "lengthSeconds": 1860,
+    "title": "How The Economic Machine Works by Ray Dalio"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 0,
+        "explanation": "The quote explicitly states that economic activity is driven by productivity growth, the short-term debt cycle, and the long-term debt cycle.",
+        "id": "PHe0bXAIuk0:0",
+        "idea": "Economic activity is driven by human behavior and three core forces:",
+        "options": [
+          "Productivity growth, short-term debt cycle, and long-term debt cycle.",
+          "Technological advancements, resource availability, and geopolitical events.",
+          "Global markets, investment portfolios, and exchange rates.",
+          "Inflation rates, international trade, and government policy."
+        ],
+        "part": 0,
+        "question": "What are the three primary forces that drive economic activity according to this explanation?",
+        "quote": "Transactions are above all else driven by human nature, and they create 3 main forces that drive the economy. Number 1: Productivity growth Number 2: The Short term debt cycle and Number 3: The Long term debt cycle"
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The video directly claims that credit is the most important part of the economy.",
+        "id": "PHe0bXAIuk0:1",
+        "idea": "Credit is a central and often misunderstood element driving economic cycles.",
+        "options": [
+          "Credit is a vital and often misunderstood part driving cycles.",
+          "Credit mainly affects large institutions, not consumer finance.",
+          "Understanding credit has no impact on overall economic health.",
+          "Cycles are unimportant; economic stability is all that matters."
+        ],
+        "part": 0,
+        "question": "Why does the video emphasize the importance of understanding credit within an economy?",
+        "quote": "Credit is the most important part of the economy, and probably the least understood."
+      },
+      {
+        "answerIndex": 2,
+        "explanation": "The video describes the Central Bank’s role in controlling the amount of money and credit in the economy.",
+        "id": "PHe0bXAIuk0:2",
+        "idea": "The central bank plays a crucial role in controlling the flow of money and credit.",
+        "options": [
+          "Influencing election outcomes, managing national defense, developing new technologies.",
+          "Ensuring consumer safety, enforcing environmental regulations, promoting public health.",
+          "Controlling the amount of money and credit.",
+          "Setting tax rates, distributing social welfare, controlling healthcare services."
+        ],
+        "part": 0,
+        "question": "What is the primary function of a central bank in managing the economy?",
+        "quote": "and sellers because it controls the amount of money and credit in the economy."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The video outlines that increased credit leads to increased borrowing, which in turn means increased spending.",
+        "id": "PHe0bXAIuk0:3",
+        "idea": "Increased credit promotes borrowing and subsequent spending, fueling economic activity.",
+        "options": [
+          "It allows increased borrowing and spending.",
+          "It stabilizes the economy by reducing spending.",
+          "It discourages borrowing and promotes saving.",
+          "It is only important for large corporations."
+        ],
+        "part": 0,
+        "question": "How does credit facilitate economic growth?",
+        "quote": "increased income allows increased borrowing which allows increased spending."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The video states that economic expansions and recessions mirror the availability of credit.",
+        "id": "PHe0bXAIuk0:4",
+        "idea": "The availability of credit directly correlates with economic expansions and recessions.",
+        "options": [
+          "Easily available credit leads to expansion, while limited credit causes recession.",
+          "There is no relationship between credit and economic cycles.",
+          "Credit's influence only appears during periods of inflation.",
+          "Limited credit results in expansion while abundant credit triggers recession."
+        ],
+        "part": 0,
+        "question": "What is the relationship between credit availability and economic cycles?",
+        "quote": "When credit is easily available, there's an economic expansion. When credit isn't easily available, there's a recession."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The quote explicitly states that deleveraging is characterized by debts being too large to be relieved by simply lowering interest rates.",
+        "id": "PHe0bXAIuk0:5",
+        "idea": "Deleveraging occurs when debt becomes unsustainable, exceeding borrowers' ability to repay even with lower interest rates.",
+        "options": [
+          "Borrowers' debt is too large to be relieved by lower rates.",
+          "Interest rates are lowered to prevent banks from collapsing.",
+          "Interest rate reductions immediately solve the problem of high debt.",
+          "Interest rate reductions always help borrowers manage their debt."
+        ],
+        "part": 1,
+        "question": "What is the primary reason interest rate reductions are ineffective during a deleveraging event?",
+        "quote": "In a deleveraging, borrowers' debt burdens have simply gotten too big and can't be relieved by lowering interest rates. Lenders realize that debts have become too large to ever be fully paid back."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The video explains that decreased spending reduces incomes at a faster rate than debts are repaid, worsening the debt burden.",
+        "id": "PHe0bXAIuk0:6",
+        "idea": "Cutting spending can worsen a deleveraging by reducing incomes faster than debt is repaid, leading to a worsening debt burden.",
+        "options": [
+          "Decreasing spending always eases financial pressure on borrowers.",
+          "Reduced spending lowers income and increases the burden of debt.",
+          "Lower spending will automatically reduce interest rates.",
+          "Decreased spending provides lenders with more funds to alleviate debt."
+        ],
+        "part": 1,
+        "question": "How does a decrease in spending contribute to a growing debt burden during a deleveraging period?",
+        "quote": "When borrowers stop taking on new debts, and start paying down old debts, you might expect the debt burden to decrease. But the opposite happens! Because spending is cut..."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The quoted passage details the vicious cycle of reduced credit, spending, income, and wealth that defines a deleveraging.",
+        "id": "PHe0bXAIuk0:7",
+        "idea": "A vicious cycle develops during a deleveraging, where reduced credit and spending further decrease income and wealth, accelerating the downturn.",
+        "options": [
+          "Debt repayment directly increases income and wealth for borrowers.",
+          "Reduced credit leads to less spending, which reduces income, creating a cycle.",
+          "Increased borrowing leads to improved credit and higher spending.",
+          "Investment increases quickly during a deleveraging, boosting the economy."
+        ],
+        "part": 1,
+        "question": "What is the characteristic of a deleveraging situation that creates a self-reinforcing downward spiral?",
+        "quote": "People feel poor. Credit rapidly disappears. Less spending › less income › less wealth › less credit › less borrowing and so on. It's a vicious cycle."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The quote explains that central banks print money to purchase assets and bonds, stimulating the economy.",
+        "id": "PHe0bXAIuk0:8",
+        "idea": "Central banks print money to stimulate a deleveraging by increasing asset prices, although this can cause inflation.",
+        "options": [
+          "Central banks redistribute wealth from businesses to individuals.",
+          "Central banks lower taxes to stimulate spending.",
+          "Central banks directly provide loans to consumers.",
+          "Central banks print money to boost asset prices."
+        ],
+        "part": 1,
+        "question": "What action does a central bank take during a deleveraging to combat the economic downturn?",
+        "quote": "The central bank prints new money — out of thin air — and uses it to buy financial assets and government bonds. It happened in the United States during the Great Depression and again in 2008, when the United States' central bank — the Federal Reserve — printed over two trillion dollars."
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The video differentiates between a",
+        "id": "PHe0bXAIuk0:9",
+        "idea": "A 'beautiful deleveraging' involves slower growth but ultimately reduces debt burdens while maintaining stability.",
+        "options": [
+          "A beautiful deleveraging maximizes borrowing and investment.",
+          "A beautiful deleveraging consists only of government stimulus.",
+          "A beautiful deleveraging quickly boosts economic growth regardless of debt.",
+          "A beautiful deleveraging reduces debt sustainably without high inflation."
+        ],
+        "part": 1,
+        "question": "What characterizes a 'beautiful deleveraging' compared to a 'horrible' one?",
+        "quote": "In a beautiful deleveraging, debts decline relative to income, real economic growth is positive, and inflation isn't a problem."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 2,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 2,
+      "generated": 14,
+      "ms": {
+        "questions": 93765,
+        "topics": 2020,
+        "total": 95785
+      },
+      "promptTokens": [
+        3249,
+        2809
+      ],
+      "repairedQuotes": 3,
+      "target": 10
+    },
+    "summary": "This video explains how economic cycles are driven by productivity, debt cycles, and the role of credit, especially during periods of deleveraging.",
+    "topics": [
+      "Economics",
+      "Finance"
+    ]
+  },
+  "startedAt": "2026-12-26T02:46:56.969Z",
+  "totalMs": 96755,
+  "transcript": {
+    "chars": 26050,
+    "estTokens": 6513,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 480,
+    "segments": 548,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "PHe0bXAIuk0",
+  "url": "https://www.youtube.com/watch?v=PHe0bXAIuk0"
+}

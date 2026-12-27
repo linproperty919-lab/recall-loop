@@ -1,0 +1,324 @@
+{
+  "availability": "available",
+  "extras": {
+    "errors": [],
+    "feynman": {
+      "covered": [
+        0,
+        1
+      ],
+      "expected": [
+        0,
+        2
+      ],
+      "followUp": "How do you think the representation of a vector as an ordered list of numbers relates to its geometric interpretation as an arrow?",
+      "mistakes": [],
+      "ms": 2787,
+      "partly": []
+    },
+    "fresh": [
+      {
+        "ideaId": "fNk_zzaMoSs:0",
+        "box": 0,
+        "ms": 3489,
+        "item": {
+          "answerIndex": 0,
+          "explanation": "The computer science perspective defines vectors as ordered lists of numbers, emphasizing the order of elements within the list.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "fNk_zzaMoSs:0",
+          "kind": "choice",
+          "options": [
+            "As ordered lists of numbers.",
+            "As arrows with length and direction.",
+            "By their geometric properties only.",
+            "As points in 3D space."
+          ],
+          "question": "According to one perspective, how are vectors fundamentally defined?",
+          "quote": "The computer science perspective is that vectors are ordered lists of numbers."
+        }
+      },
+      {
+        "ideaId": "fNk_zzaMoSs:0",
+        "box": 2,
+        "ms": 1745,
+        "item": {
+          "format": "short",
+          "ideaId": "fNk_zzaMoSs:0",
+          "kind": "open",
+          "question": "Describe how house data can be represented as vectors.",
+          "reference": "Square footage, price: ordered list of numbers.",
+          "quote": "The computer science perspective is that vectors are ordered lists of numbers."
+        }
+      },
+      {
+        "ideaId": "fNk_zzaMoSs:0",
+        "box": 3,
+        "ms": 2695,
+        "item": {
+          "format": "explain",
+          "ideaId": "fNk_zzaMoSs:0",
+          "kind": "open",
+          "question": "Why is the order of numbers in a vector important, according to the computer science perspective?",
+          "reference": "The order of numbers is crucial because it signifies a specific relationship between the features being represented. Changing the order changes what the vector describes, even if the numbers themselves remain the same.",
+          "quote": "The computer science perspective is that vectors are ordered lists of numbers."
+        }
+      },
+      {
+        "ideaId": "fNk_zzaMoSs:0",
+        "box": 4,
+        "ms": 4643,
+        "item": {
+          "answerIndex": 2,
+          "explanation": "Vectors are ordered lists, so a suitable representation is listing the data points in a specific order.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "fNk_zzaMoSs:0",
+          "kind": "choice",
+          "options": [
+            "A single number representing the student's overall performance.",
+            "A separate variable storing grade and attendance.",
+            "Ordered list: grade, attendance score.",
+            "A matrix with the grade as a row and attendance as a column."
+          ],
+          "question": "A program needs to store information about students, including their grade and attendance score. How could a vector be used to represent this data for a single student?",
+          "quote": "The computer science perspective is that vectors are ordered lists of numbers."
+        }
+      },
+      {
+        "ideaId": "fNk_zzaMoSs:1",
+        "box": 0,
+        "ms": 4365,
+        "item": {
+          "answerIndex": 1,
+          "explanation": "The mathematician defines a vector based on the ability to perform vector addition and scalar multiplication, making it a more abstract concept than just a list of numbers.",
+          "format": "mcq",
+          "fresh": true,
+          "ideaId": "fNk_zzaMoSs:1",
+          "kind": "choice",
+          "options": [
+            "A specific mathematical object with fixed properties.",
+            "It can be anything with defined addition and scalar multiplication.",
+            "A list of numbers with a specific geometric representation.",
+            "A set of values that can be graphed on a coordinate plane."
+          ],
+          "question": "According to the mathematician's view, what is essential about a vector?",
+          "quote": "The mathematician, on the other hand, seeks to generalize both these views, basically saying that a vector can be anything where there's a sensible notion of adding two vectors and multiplying a vector by a number."
+        }
+      },
+      {
+        "ideaId": "fNk_zzaMoSs:1",
+        "box": 2,
+        "ms": 1988,
+        "item": {
+          "format": "short",
+          "ideaId": "fNk_zzaMoSs:1",
+          "kind": "open",
+          "question": "Describe a situation where a vector could represent more than just coordinates.",
+          "reference": "House prices modeled as a pair of numbers (square footage, price).",
+          "quote": "The mathematician, on the other hand, seeks to generalize both these views, basically saying that a vector can be anything where there's a sensible notion of adding two vectors and multiplying a vector by a number."
+        }
+      },
+      {
+        "ideaId": "fNk_zzaMoSs:1",
+        "box": 3,
+        "ms": 2960,
+        "item": {
+          "format": "explain",
+          "ideaId": "fNk_zzaMoSs:1",
+          "kind": "open",
+          "question": "Why is the ability to add and multiply by numbers a defining characteristic of what mathematicians consider a vector?",
+          "reference": "Mathematicians define a vector as an object where you can consistently perform vector addition and scalar multiplication. These operations are fundamental to many mathematical concepts and underpin linear algebra's structure, providing a framework for abstract mathematical reasoning.",
+          "quote": "The mathematician, on the other hand, seeks to generalize both these views, basically saying that a vector can be anything where there's a sensible notion of adding two vectors and multiplying a vector by a number."
+        }
+      },
+      {
+        "ideaId": "fNk_zzaMoSs:1",
+        "box": 4,
+        "ms": 4449,
+        "item": {
+          "answerIndex": 3,
+          "explanation": "Mathematicians define vector addition based on the sensible application of adding corresponding components, not specific calculations like averages or differences.",
+          "format": "apply",
+          "fresh": true,
+          "ideaId": "fNk_zzaMoSs:1",
+          "kind": "choice",
+          "options": [
+            "Multiplying all grade components together.",
+            "Taking the average of all grade components.",
+            "Summing all grade components.",
+            "Adding corresponding grade components."
+          ],
+          "question": "Imagine a system where each student is represented by a pair of numbers: their grade in math and their grade in science. How would mathematicians define vector addition in the context of representing multiple students' grades?",
+          "quote": "The mathematician, on the other hand, seeks to generalize both these views, basically saying that a vector can be anything where there's a sensible notion of adding two vectors and multiplying a vector by a number."
+        }
+      }
+    ],
+    "grader": [
+      {
+        "answer": "square footage, price: ordered list of numbers",
+        "ideaId": "fNk_zzaMoSs:0",
+        "kind": "correct",
+        "ms": 0,
+        "question": "Describe how house data can be represented as vectors.",
+        "reference": "Square footage, price: ordered list of numbers.",
+        "verdict": "correct"
+      },
+      {
+        "answer": "Square footage, price:",
+        "ideaId": "fNk_zzaMoSs:0",
+        "kind": "partly",
+        "ms": 1683,
+        "verdict": "correct",
+        "question": "Describe how house data can be represented as vectors.",
+        "reference": "Square footage, price: ordered list of numbers."
+      },
+      {
+        "answer": "Vectors represent directions and distances in space.",
+        "ideaId": "fNk_zzaMoSs:0",
+        "kind": "wrong",
+        "ms": 1617,
+        "verdict": "incorrect",
+        "question": "Describe how house data can be represented as vectors.",
+        "reference": "Square footage, price: ordered list of numbers."
+      },
+      {
+        "answer": "Vectors are often best visualized initially as arrows originating from the origin.",
+        "ideaId": "fNk_zzaMoSs:0",
+        "kind": "offtopic",
+        "ms": 1865,
+        "verdict": "incorrect",
+        "question": "Describe how house data can be represented as vectors.",
+        "reference": "Square footage, price: ordered list of numbers."
+      },
+      {
+        "answer": "house prices modeled as a pair of numbers (square footage, price)",
+        "ideaId": "fNk_zzaMoSs:1",
+        "kind": "correct",
+        "ms": 0,
+        "question": "Describe a situation where a vector could represent more than just coordinates.",
+        "reference": "House prices modeled as a pair of numbers (square footage, price).",
+        "verdict": "correct"
+      },
+      {
+        "answer": "House prices modeled as a",
+        "ideaId": "fNk_zzaMoSs:1",
+        "kind": "partly",
+        "ms": 2841,
+        "verdict": "correct",
+        "question": "Describe a situation where a vector could represent more than just coordinates.",
+        "reference": "House prices modeled as a pair of numbers (square footage, price)."
+      },
+      {
+        "answer": "Vectors require a specific geometric representation.",
+        "ideaId": "fNk_zzaMoSs:1",
+        "kind": "wrong",
+        "ms": 2668,
+        "verdict": "partly",
+        "question": "Describe a situation where a vector could represent more than just coordinates.",
+        "reference": "House prices modeled as a pair of numbers (square footage, price)."
+      },
+      {
+        "answer": "Vectors are often best visualized initially as arrows originating from the origin.",
+        "ideaId": "fNk_zzaMoSs:1",
+        "kind": "offtopic",
+        "ms": 2489,
+        "verdict": "incorrect",
+        "question": "Describe a situation where a vector could represent more than just coordinates.",
+        "reference": "House prices modeled as a pair of numbers (square footage, price)."
+      }
+    ]
+  },
+  "meta": {
+    "channel": "3Blue1Brown",
+    "lengthSeconds": 591,
+    "title": "Vectors | Chapter 1, Essence of linear algebra"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 3,
+        "explanation": "The video explicitly states that vectors are ordered lists of numbers from a computer science perspective.",
+        "id": "fNk_zzaMoSs:0",
+        "idea": "Vectors can also be represented simply as ordered lists of numbers.",
+        "options": [
+          "Vectors represent directions and distances in space.",
+          "Vectors are always arrow shapes.",
+          "Vectors uniquely identify locations only.",
+          "Vectors defined as ordered lists of numbers."
+        ],
+        "part": 0,
+        "question": "What is one way vectors are described specifically within computer science?",
+        "quote": "The computer science perspective is that vectors are ordered lists of numbers."
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The video highlights that the mathematician seeks to generalize vectors by focusing on operations like addition and scalar multiplication.",
+        "id": "fNk_zzaMoSs:1",
+        "idea": "Mathematicians view vectors as objects where addition and scalar multiplication are defined.",
+        "options": [
+          "Addition and scalar multiplication must be defined.",
+          "Vectors require a specific geometric representation.",
+          "Vectors are solely defined by their length and direction.",
+          "Vectors must always exist in three dimensions."
+        ],
+        "part": 0,
+        "question": "What is the core characteristic mathematicians require of a vector?",
+        "quote": "The mathematician, on the other hand, seeks to generalize both these views, basically saying that a vector can be anything where there's a sensible notion of adding two vectors and multiplying a vector by a number."
+      },
+      {
+        "answerIndex": 1,
+        "explanation": "The video advocates starting with the arrow visualization originating from the origin for clarity.",
+        "id": "fNk_zzaMoSs:2",
+        "idea": "Vectors are often best visualized initially as arrows originating from the origin.",
+        "options": [
+          "As a specific mathematical formula.",
+          "As an arrow originating from the origin.",
+          "As an object with no direction or length.",
+          "As a list of coordinates in a coordinate system."
+        ],
+        "part": 0,
+        "question": "How should you initially visualize a vector when learning about vectors?",
+        "quote": "Whenever I introduce a new topic involving vectors, I want you to first think about an arrow, and specifically, think about that arrow inside a coordinate system, like the xy-plane, with its tail sitting at the origin."
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 0,
+      "generated": 4,
+      "ms": {
+        "questions": 20077,
+        "topics": 1750,
+        "total": 21827
+      },
+      "promptTokens": [
+        2447
+      ],
+      "repairedQuotes": 1,
+      "target": 3
+    },
+    "summary": "This video introduces vectors, defining them as ordered lists of numbers and highlighting the importance of addition and scalar multiplication in their mathematical definition.",
+    "topics": [
+      "Mathematics",
+      "Computer Science"
+    ]
+  },
+  "startedAt": "2026-12-25T22:31:37.886Z",
+  "totalMs": 65338,
+  "transcript": {
+    "chars": 10174,
+    "estTokens": 2544,
+    "kind": "manual",
+    "lang": "en",
+    "ms": 424,
+    "segments": 157,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "fNk_zzaMoSs",
+  "url": "https://www.youtube.com/watch?v=fNk_zzaMoSs"
+}

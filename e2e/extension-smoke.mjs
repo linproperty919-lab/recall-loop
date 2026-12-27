@@ -65,13 +65,28 @@ await panel.getByRole('button', { name: 'Review this video' }).click({ timeout: 
 await panel.locator('.question').first().waitFor({ timeout: 20_000 }).catch(() => fail('quiz did not start'));
 const total = Number((await panel.locator('.small.muted').first().textContent()).match(/of (\d+)/)?.[1]);
 // Answer every question: first option each time (some right, some wrong), then the relearn round.
+let watched = false;
 for (let i = 0; i < 30; i++) {
   if (await panel.getByText(/^\d+ \/ \d+$/).count()) break;
-  await panel.locator('.option').first().click();
-  await panel.getByRole('button', { name: /Next|Finish/ }).click();
+  if (i === 0) await panel.keyboard.press('1'); // keyboard answer
+  else await panel.locator('.option').first().click();
+  if (i === 0) {
+    // The quote links back to the moment in the video (no <video> on the fake page, so it opens one at &t=).
+    const watch = panel.locator('.watch');
+    await watch.waitFor({ timeout: 3000 }).catch(() => fail('no "Watch this part" button'));
+    const [opened] = await Promise.all([ctx.waitForEvent('page', { timeout: 5000 }).catch(() => null), watch.click()]);
+    watched = !!opened && (await opened.waitForURL(/[?&]t=\d+s/, { timeout: 5000 }).then(() => true, () => false));
+    await opened?.close();
+    await panel.bringToFront();
+  }
+  if (i === 1) await panel.getByRole('button', { name: 'This question is wrong or unclear' }).click();
+  if (i <= 1) await panel.getByRole('button', { name: /Next|Finish/ }).click();
+  else await panel.keyboard.press('Enter'); // Next has focus after answering
 }
+if (!watched) await fail('Watch this part did not open the video at the quote');
 const score = await panel.locator('.big').first().textContent();
 if (!/^\d+ \/ \d+$/.test(score ?? '')) await fail('no results screen');
+if (!(await panel.getByText(/1 question you flagged didn't count/).count())) await fail('disputed question was scored');
 
 // Feynman: explain it back, get coverage feedback.
 await panel.getByRole('button', { name: /Explain it back/ }).click();
@@ -115,5 +130,62 @@ if (!sure) await fail('no confidence tap');
 const { cards } = await sw.evaluate(() => chrome.storage.local.get('cards'));
 if (!Object.values(cards).some((c) => c.asked?.length)) await fail('asked questions not remembered');
 const badge = await sw.evaluate(() => chrome.action.getBadgeText({}));
+
+// --- launch checks ---
+const getCardsNow = async () => (await sw.evaluate(() => chrome.storage.local.get('cards'))).cards;
+const answerOne = async () => {
+  await panel.locator('.question').first().waitFor({ timeout: 10_000 });
+  if (await panel.locator('textarea').count()) {
+    await panel.locator('textarea').fill('the interval');
+    await panel.getByRole('button', { name: 'Check' }).click();
+    await panel.locator('.feedback').waitFor();
+  } else {
+    await panel.locator('.option').first().click();
+    const sureBtn = panel.getByRole('button', { name: 'Sure', exact: true });
+    if (await sureBtn.count()) await sureBtn.click();
+  }
+};
+// Welcome page opens on install.
+if (!ctx.pages().some((p) => p.url().endsWith('/welcome.html'))) await fail('no welcome page on install');
+// Answered options stay readable and say which one was right.
+await panel.getByRole('button', { name: 'Done' }).click();
+// Practice: nothing is due, so "Practice this video" must not move any card up.
+const beforePractice = await getCardsNow();
+await panel.getByRole('button', { name: 'Practice this video' }).click({ timeout: 5000 }).catch(() => fail('no practice button'));
+for (let i = 0; i < 30; i++) {
+  await panel.locator('.question, .big').first().waitFor({ timeout: 10_000 });
+  if (await panel.getByText(/^\d+ \/ \d+$/).count()) break;
+  await answerOne();
+  await panel.getByRole('button', { name: /Next|Finish/ }).click();
+}
+const afterPractice = await getCardsNow();
+if (Object.values(afterPractice).some((c) => c.box !== beforePractice[c.id].box || c.due > beforePractice[c.id].due)) await fail('practice moved the schedule');
+if (!(await panel.getByText(/this was practice/).count())) await fail('practice not explained on results');
+await panel.getByRole('button', { name: 'Done' }).click();
+// Leaving a review halfway keeps the answers given so far.
+await sw.evaluate(async () => {
+  const { cards } = await chrome.storage.local.get('cards');
+  Object.values(cards).forEach((c) => { c.due = Date.now() - 1000; c.box = 1; });
+  await chrome.storage.local.set({ cards });
+});
+const sessionsBefore = (await sw.evaluate(() => chrome.storage.local.get('sessions'))).sessions.length;
+await panel.locator('#nav-home').click();
+await panel.getByRole('button', { name: /Start review/ }).click({ timeout: 5000 }).catch(() => fail('no due reviews (2)'));
+await answerOne();
+panel.once('dialog', (d) => d.accept());
+await panel.locator('#nav-library').click();
+await panel.waitForTimeout(300);
+const kept = Object.values(await getCardsNow()).filter((c) => c.due > Date.now()).length;
+const sessionsAfter = (await sw.evaluate(() => chrome.storage.local.get('sessions'))).sessions.length;
+if (kept !== 1 || sessionsAfter !== sessionsBefore + 1) await fail(`answers lost when leaving (kept ${kept}, sessions ${sessionsBefore}->${sessionsAfter})`);
+// Settings: turning the reminder off clears the daily alarm; export writes a backup file.
+await panel.locator('#nav-settings').click();
+await panel.locator('#set-notify').uncheck();
+await panel.waitForTimeout(500);
+if (await sw.evaluate(() => chrome.alarms.get('daily'))) await fail('daily alarm still set after turning reminders off');
+const [dl] = await Promise.all([panel.waitForEvent('download'), panel.getByRole('button', { name: 'Export backup' }).click()]);
+const backup = JSON.parse(await (await import('node:fs/promises')).readFile(await dl.path(), 'utf8'));
+if (backup.app !== 'recall-loop' || !backup.data.videos.abc123) await fail('export missing the library');
+console.log('ok: welcome page, practice keeps schedule, answers kept on leave, reminder switch, export');
 console.log(`ok: quiz of ${total}, results ${score}, Feynman ok, library topic "${topic?.trim()}", review ${review} (${fresh} fresh, ${typed} typed, ${sure} sure taps), badge "${badge}"`);
 await ctx.close();

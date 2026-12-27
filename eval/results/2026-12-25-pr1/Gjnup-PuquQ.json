@@ -1,0 +1,95 @@
+{
+  "availability": "available",
+  "meta": {
+    "channel": "Fireship",
+    "lengthSeconds": 127,
+    "title": "Docker in 100 Seconds"
+  },
+  "quiz": {
+    "questions": [
+      {
+        "answerIndex": 3,
+        "explanation": "The video explicitly states that Docker focuses on virtualizing the OS instead of hardware, which is a core distinction from VMs.",
+        "id": "Gjnup-PuquQ:0",
+        "idea": "Containers virtualize the operating system instead of hardware, making them faster and more efficient.",
+        "options": [
+          "Virtual machines are faster than Docker containers.",
+          "Both Docker and VMs virtualize the same resources.",
+          "Docker utilizes physical machine virtualization.",
+          "Docker containers virtualize the operating system."
+        ],
+        "part": 0,
+        "question": "How does Docker differentiate itself from virtual machines concerning resource virtualization?",
+        "quote": "docker container is conceptually very similar to a vm with one key difference instead of virtualizing hardware containers only virtualize the os"
+      },
+      {
+        "answerIndex": 3,
+        "explanation": "The video defines an image as an immutable snapshot which can be used to generate several containers.",
+        "id": "Gjnup-PuquQ:1",
+        "idea": "Images are immutable snapshots of software and dependencies used to create multiple containers.",
+        "options": [
+          "Images represent the running state of containers.",
+          "Images are used only for testing purposes.",
+          "Images are created with the running program.",
+          "An image is an immutable snapshot to create multiple containers."
+        ],
+        "part": 0,
+        "question": "What is an 'image' in the context of Docker, and how is it utilized?",
+        "quote": "The image is immutable and it can be used to spin up multiple containers which is your actual software running in the real world"
+      },
+      {
+        "answerIndex": 0,
+        "explanation": "The video describes the Dockerfile as code that tells Docker how to build an image.",
+        "id": "Gjnup-PuquQ:2",
+        "idea": "The Dockerfile contains instructions to build an image with software and dependencies.",
+        "options": [
+          "The Dockerfile builds an image with software dependencies.",
+          "The Dockerfile manages the physical hardware resources.",
+          "The Dockerfile indicates the desired runtime parameters.",
+          "The Dockerfile defines the user interface of an application."
+        ],
+        "part": 0,
+        "question": "What is the purpose of the Dockerfile, and what does it instruct the Docker engine to do?",
+        "quote": "The docker file is like dna it's just code that tells docker how to build an image which itself is a snapshot of your software along with all of its dependencies down to the operating system level"
+      }
+    ],
+    "stats": {
+      "chunkChars": 23091,
+      "chunks": 1,
+      "contextWindow": 9216,
+      "dropped": {},
+      "errors": [],
+      "fixedDistractors": 0,
+      "generated": 4,
+      "ms": {
+        "questions": 19291,
+        "topics": 1634,
+        "total": 20925
+      },
+      "promptTokens": [
+        749
+      ],
+      "repairedQuotes": 2,
+      "target": 3
+    },
+    "summary": "Docker uses containers to virtualize OS resources, creating immutable images built with Dockerfiles for software dependencies.",
+    "topics": [
+      "DevOps",
+      "Containers"
+    ]
+  },
+  "startedAt": "2026-12-25T22:25:50.546Z",
+  "totalMs": 28899,
+  "transcript": {
+    "chars": 2453,
+    "estTokens": 614,
+    "kind": "asr",
+    "lang": "en",
+    "ms": 372,
+    "segments": 36,
+    "source": "capture",
+    "status": "ok"
+  },
+  "videoId": "Gjnup-PuquQ",
+  "url": "https://www.youtube.com/watch?v=Gjnup-PuquQ"
+}
